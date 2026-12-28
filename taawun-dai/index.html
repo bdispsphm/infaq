@@ -2449,8 +2449,10 @@ const uid = () => 'id-' + Date.now().toString(36) + Math.random().toString(36).s
 const sum = (a, f) => a.reduce((t, x) => t + Number(f(x)), 0);
 const aliasNo = u => parseInt(String(u.kode_alias || '').replace(/\D/g,''), 10) || 9999;
 
+const TOAST = document.getElementById('toast');
 function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.style.display = 'block';
+  /* dialog modal ada di lapisan teratas: toast harus ikut di dalamnya agar terlihat */
+  const t = TOAST; (document.querySelector('dialog[open]') || document.body).appendChild(t); t.textContent = msg; t.style.display = 'block';
   clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 3500);
 }
 const store = {
@@ -3017,7 +3019,7 @@ function userForm(u, reg){
     {name:'nama_asli', label:'Nama Asli', value:u?.nama_asli ?? reg?.nama},
     {name:'email', label:'Email', type:'email', value:u?.email, required:false},
     {name:'no_wa', label:'No. WhatsApp', value:u?.no_wa ?? reg?.no_wa, required:false},
-    ...(IS_LIVE ? [] : [{name:'pin', label:'PIN (minimal 6 karakter)', type:'password', value:u?.pin}]),
+    ...(IS_LIVE ? [] : [{name:'pin', label:'PIN (minimal 6 karakter)', type:'password', value:u?.pin, required:!u}]),
     {name:'roles', label:'Peran (boleh lebih dari satu)', type:'checks', value:u?.roles ?? ['donatur'], options:Object.entries(ROLES)},
     {name:'kode_alias', label:'Kode Alias', value:u?.kode_alias ?? nextAlias(), required:false},
     {name:'komitmen_bulanan', label:'Komitmen Bulanan (Rp)', type:'number', value:u?.komitmen_bulanan ?? reg?.komitmen_bulanan ?? 100000},
@@ -3029,12 +3031,13 @@ function userForm(u, reg){
     row.kode_alias = row.kode_alias.toUpperCase().replace(/^DOA\s*/, 'DOA ');
     if(!row.roles.length) throw new Error('Pilih minimal satu peran.');
     if(row.roles.includes('donatur') && !row.kode_alias) throw new Error('Donatur wajib punya Kode Alias.');
-    if(!row.email && !row.no_wa) throw new Error('Isi email atau No. WA.');
+    /* Donatur hasil migrasi belum punya kontak: tetap boleh diedit */
+    if(!row.email && !row.no_wa && (!u || u.email || u.no_wa)) throw new Error('Isi email atau No. WA.');
     if(S.users.some(x => x.id !== u?.id && ((row.kode_alias && x.kode_alias === row.kode_alias) || (row.email && x.email === row.email) || (row.no_wa && x.no_wa === row.no_wa))))
       throw new Error('Kode alias, email, atau No. WA sudah dipakai.');
     if(u && u.id === S.me.id && (!row.status_aktif || !row.roles.includes('admin'))) throw new Error('Anda tidak bisa mencabut akses Admin milik sendiri.');
     if(IS_LIVE){ row.kode_alias ||= null; row.email ||= null; row.no_wa ||= null; }
-    else if(row.pin.length < 6) throw new Error('PIN minimal 6 karakter.');
+    else if((!u || row.pin) && row.pin.length < 6) throw new Error('PIN minimal 6 karakter.');
     const id = u?.id || (crypto.randomUUID ? crypto.randomUUID() : uid());
     await DB.save('users', {id, ...row}, !u);
     await DB.setMembers('user_id', id, programs);
