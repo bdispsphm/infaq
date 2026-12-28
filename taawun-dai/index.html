@@ -94,7 +94,7 @@ dialog.hub{padding:0;width:min(620px,94vw);border-radius:22px;background:var(--b
 @keyframes foldin{from{opacity:0;transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.foldbody{animation:none}.foldbtn *{transition:none}}
 .tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:5px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(6,44,34,.06)}
-.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;border:0;border-radius:14px;background:none;padding:9px 4px;font:inherit;font-size:12px;font-weight:700;line-height:1.25;color:var(--muted);text-align:center;cursor:pointer;transition:.2s}
+.tabbar button{overflow-wrap:break-word;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;border:0;border-radius:14px;background:none;padding:9px 4px;font:inherit;font-size:12px;font-weight:700;line-height:1.25;color:var(--muted);text-align:center;cursor:pointer;transition:.2s}
 .tabbar button:hover{background:var(--soft);color:var(--green)}
 .tabbar button[aria-selected=true]{background:linear-gradient(135deg,#065F46,#062C22);color:#fff;box-shadow:0 5px 14px rgba(6,95,70,.28)}
 .tabbar .ico{position:relative;display:block;height:22px}
@@ -103,6 +103,25 @@ dialog.hub{padding:0;width:min(620px,94vw);border-radius:22px;background:var(--b
 .freeze th:first-child,.freeze td:first-child{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--line),6px 0 8px -6px rgba(6,44,34,.25);white-space:nowrap}
 .freeze.limit thead th:first-child{z-index:3}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.datebox{position:relative;display:block}
+.datebox output{display:block;width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);color:var(--ink,#1f2937);font-weight:500;font-variant-numeric:tabular-nums}
+.datebox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+.datebox input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.datebox:focus-within output{outline:2px solid var(--green);outline-offset:1px}
+.years{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.years legend{font-size:13px;font-weight:600;margin-bottom:5px}
+.years label{position:relative;margin:0}
+.years input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.years span{display:block;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700;font-variant-numeric:tabular-nums}
+.years input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.years input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.sharetitle{margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-weight:700}
+.shares{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.share{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);text-decoration:none}
+.share span{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;color:#fff;box-shadow:0 4px 10px rgba(6,44,34,.18);transition:transform .2s}
+.share:hover span{transform:translateY(-2px)}
+.share svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share.wa span{background:#128C4A}.share.ig span{background:linear-gradient(135deg,#B45309,#BE185D,#6D28D9)}.share.fb span{background:#1D4ED8}.share.mail span{background:#062C22}
 .matrix-toggle{display:block;width:100%;margin-top:8px}
 /* Login */
 .links{display:flex;justify-content:space-between;gap:8px;margin:12px 0 0;flex-wrap:wrap}
@@ -2518,7 +2537,9 @@ const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp = n => (n < 0 ? '-' : '') + 'Rp' + Math.abs(Math.round(n)).toLocaleString('id-ID');
-const tgl = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('id-ID', {day:'2-digit', month:'short', year:'numeric'}) : '-';
+const tgl = d => { if(!d) return '-'; const [y,m,h] = String(d).slice(0,10).split('-'); return h + '-' + MONTHS[m-1] + '-' + y; };
+/* Kotak tanggal: tampil dd-mmm-yyyy, kalender bawaan perangkat tetap dipakai */
+const dateBox = (attr, value) => `<span class="datebox"><output>${value ? tgl(value) : 'Pilih tanggal'}</output><input type="date" ${attr} value="${value || ''}"></span>`;
 const periodLabel = p => p ? MONTHS[+p.slice(5) - 1] + ' ' + p.slice(0, 4) : '-';
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
 const uid = () => 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
@@ -2903,13 +2924,16 @@ function handleRecovery(){
 }
 
 const isDonor = () => S.me.roles.includes('donatur') && !!S.me.kode_alias;
-const canPay = () => UI.role === 'donatur' ? isDonor() : isStaff() || (S.me.roles.includes('donatur') && isDonor());
+/* Konfirmasi bayar & panduan transfer: Donatur dan Bendahara. Validasi: Bendahara saja. */
+const isTreasurer = () => UI.role === 'bendahara';
+const canPay = () => UI.role === 'donatur' ? isDonor() : isTreasurer();
 function tabs(){
   const n = inScope(S.donations).filter(d => d.status === 'MENUNGGU_VALIDASI').length;
   const t = [['dashboard','Laporan (Dashboard)']];
   if(canPay()) t.push(['konfirmasi','Konfirmasi Bayar']);
-  if(isStaff()) t.push(['antrean','Antrean Validasi' + (n ? ' (' + n + ')' : '')]);
-  t.push(['transfer','Panduan Transfer'],['campaign','Campaign &amp; Program']);
+  if(isTreasurer()) t.push(['antrean','Antrean Validasi' + (n ? ' (' + n + ')' : '')]);
+  if(UI.role === 'donatur' || isTreasurer()) t.push(['transfer','Panduan Transfer']);
+  t.push(['campaign','Campaign &amp; Program']);
   if(isStaff()) t.push(['laporan','Kirim Laporan WA']);
   if(isAdmin()) t.push(['kelola','Kelola User']);
   return t;
@@ -2984,20 +3008,19 @@ const VIEWS = {
     if(UI.role === 'donatur'){
       const rows = inScope(S.donations).filter(d => d.user_id === S.me.id)
         .sort((a,b) => String(b.periode_bulan?.[0]).localeCompare(String(a.periode_bulan?.[0])));
-      mine = `<div class="card"><div class="row"><div><h2>Iuran Saya</h2>
-          <span class="muted">Terakhir dibayar ${periodLabel(lastPaid(S.me.id))} · Total ${rp(sum(rows.filter(d => d.status === 'APPROVED'), d => d.nominal))}</span></div>
-        ${canPay() ? '<button class="btn gold" data-tab="konfirmasi">Konfirmasi Bayar</button>' : ''}</div>
-        <details class="more"><summary>Lihat riwayat (${rows.length})</summary><div style="max-height:300px;overflow:auto">${table(['Program','Periode','#Nominal','Status'], rows.map(d => `<tr>
+      mine = foldCard('iurOpen', HUB.konfirmasi[1], 'Iuran Saya', `Terakhir dibayar ${periodLabel(lastPaid(S.me.id))} · Total ${rp(sum(rows.filter(d => d.status === 'APPROVED'), d => d.nominal))}`, () => `
+        ${canPay() ? '<div class="row"><button class="btn gold" data-tab="konfirmasi">Konfirmasi Bayar</button></div>' : ''}
+        <h3>Riwayat (${rows.length})</h3><div style="max-height:300px;overflow:auto">${table(['Program','Periode','#Nominal','Status'], rows.map(d => `<tr>
           <td>${esc(S.programs.find(p => p.id === d.program_id)?.nama_santri)}</td>
           <td>${d.periode_bulan?.length ? d.periode_bulan.map(periodLabel).join(', ') : 'Donasi khusus'}</td>
           <td class="num">${rp(d.nominal)}</td>
           <td><span class="badge ${d.status === 'APPROVED' ? '' : d.status === 'DITOLAK' ? 'red' : 'gold'}">${d.status === 'APPROVED' ? 'LUNAS' : esc(d.status.replace('_',' '))}</span></td></tr>`),
-          'Belum ada pembayaran pada program ini.')}</div></details></div>`;
+          'Belum ada pembayaran pada program ini.')}</div>`);
     }
     return `<div class="card hero">
       <span>Saldo Akhir</span><b>${rp(t.saldo)}</b>
       <div class="flow"><div><span>Pemasukan</span><strong>${rp(t.masuk)}</strong></div><div><span>Pengeluaran</span><strong>${rp(t.keluar)}</strong></div></div></div>
-      ${isStaff() && t.antre ? `<div class="card row notice"><span><b>${t.antre}</b> pembayaran menunggu validasi</span><button class="btn sm primary" data-tab="antrean">Periksa</button></div>` : ''}
+      ${isTreasurer() && t.antre ? `<div class="card row notice"><span><b>${t.antre}</b> pembayaran menunggu validasi</span><button class="btn sm primary" data-tab="antrean">Periksa</button></div>` : ''}
       ${mine}
       ${VIEWS.matriks()}
       ${VIEWS.pengeluaran()}
@@ -3060,7 +3083,7 @@ const VIEWS = {
         Mandiri: ["Buka Livin' by Mandiri",'Transfer, lalu Transfer ke Penerima Baru',`Bank tujuan: ${bank}; metode BI-FAST / Online`,`Nomor rekening: ${va}`,'Masukkan nominal, konfirmasi dengan PIN'],
         BCA: ['Buka BCA Mobile atau myBCA','m-Transfer, lalu Transfer Antar Bank',`Bank tujuan: ${bank}`,`Nomor rekening: ${va}`,'Masukkan nominal, konfirmasi dengan PIN']
       };
-      const head = `<h2>${esc(p.nama_santri)}</h2>`;
+      const head = `<h2>Program Da'i : ${esc(p.nama_santri)}</h2>`;
       if(!hasVA(p)) return `<div class="card">${head}<p><span class="badge red">Rekening belum diisi</span> Jangan transfer sebelum Admin melengkapi data.</p></div>`;
       return `<div class="card">${head}<p class="muted">${bank} · a.n. ${esc(p.nama_rekening)}</p>
         <div class="va">${va}</div>${qrSvg(p.nomor_va)}<p class="muted" style="margin-bottom:8px">QR berisi nomor rekening/VA saja (bukan QRIS).</p>
@@ -3071,14 +3094,14 @@ const VIEWS = {
   },
 
   konfirmasi(){
-    const pay = UI.pay, self = UI.role === 'donatur' || !isStaff();
+    const pay = UI.pay, self = !isTreasurer();
     const donors = self ? [S.me] : S.users.filter(u => u.kode_alias && u.status_aktif).sort((a,b) => aliasNo(a) - aliasNo(b));
     const jamaah = !self && pay.jenis === 'khusus';
     if(!(jamaah && pay.user === 'jamaah') && !donors.some(u => u.id === pay.user)) pay.user = donors[0]?.id;
     const progs = activePrograms().filter(hasVA);
     if(!progs.some(p => p.id === pay.program)) pay.program = (progs.find(p => p.id === UI.program) || progs.find(p => S.members.some(m => m.user_id === pay.user && m.program_id === p.id)) || progs[0])?.id;
     if(!pay.program) return '<div class="card muted">Belum ada program dengan rekening yang lengkap.</div>';
-    pay.jenis ||= 'rutin'; pay.year ||= new Date().getFullYear();
+    pay.jenis ||= 'rutin'; if(!pay.years?.length) pay.years = [new Date().getFullYear()];
     const camps = S.campaigns.filter(c => c.program_id === pay.program && c.status === 'Aktif');
     const p = S.programs.find(x => x.id === pay.program);
     const opt = (v,t,sel) => `<option value="${esc(v)}" ${String(v) === String(sel) ? 'selected' : ''}>${esc(t)}</option>`;
@@ -3088,11 +3111,11 @@ const VIEWS = {
       <label>Program Calon Dai<select name="program">${progs.map(x => opt(x.id, x.nama_santri, pay.program)).join('')}</select></label>
       <p class="muted" style="margin:-4px 0 10px">Transfer ke ${esc(p.bank)} <b>${esc(p.nomor_va)}</b> a.n. ${esc(p.nama_rekening)}</p>
       <label>Jenis<select name="jenis">${opt('rutin','Iuran Rutin Bulanan',pay.jenis)}${opt('khusus','Donasi Khusus / Insidental',pay.jenis)}</select></label>
-      ${pay.jenis === 'rutin' ? `<label>Tahun Buku<select name="year">${[y-1,y,y+1,y+2].map(x => opt(x,x,pay.year)).join('')}</select></label>
-        <label style="margin-bottom:4px">Periode (boleh lebih dari satu bulan)</label><div class="months" id="monthBox">${monthChecks()}</div>`
+      ${pay.jenis === 'rutin' ? `<fieldset class="years"><legend>Tahun Buku (boleh lebih dari satu)</legend>${[y-1,y,y+1,y+2].map(x => `<label><input type="checkbox" name="years" value="${x}" ${pay.years.includes(x) ? 'checked' : ''}><span>${x}</span></label>`).join('')}</fieldset>
+        <label style="margin-bottom:4px">Periode (boleh lebih dari satu bulan)</label><div id="monthBox">${monthBoxes()}</div>`
       : `<label>Campaign<select name="campaign">${opt('','Tanpa campaign (infak umum)',pay.campaign || '')}${camps.map(c => opt(c.id, c.judul, pay.campaign)).join('')}</select></label>`}
       <label>Nominal Transfer (Rp)<input name="nominal" type="number" min="1" step="1" required></label>
-      <label>Tanggal Transfer<input name="tanggal" type="date" required value="${today()}" max="${today()}"></label>
+      <label>Tanggal Transfer${dateBox(`name="tanggal" required max="${today()}"`, today())}</label>
       <label>Bukti Transfer (JPG, PNG, PDF)<input name="bukti" type="file" accept="image/png,image/jpeg,application/pdf" required></label>
       <label>Catatan (opsional)<input name="catatan"></label>
       <button class="btn primary">Kirim Konfirmasi</button></form>`;
@@ -3144,10 +3167,13 @@ const VIEWS = {
 
   kelola(){
     const fresh = S.registrations.filter(r => r.status === 'BARU');
-    const subs = [['users','Daftar User',HUB.kelola[1],S.users.length],['calon','Calon Donatur Baru','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-1a6 6 0 0 1 12 0v1M19 8v6m-3-3h6',fresh.length],['audit','Riwayat Aktivitas',HUB.antrean[1],S.audit.length]];
+    const subs = [['users','Daftar User',HUB.kelola[1],S.users.length],['calon','Calon Donatur Baru','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-1a6 6 0 0 1 12 0v1M19 8v6m-3-3h6',fresh.length],['audit','Riwayat Aktivitas',HUB.antrean[1],S.audit.length],['program','Create Program Baru','M12 5v14M5 12h14',S.programs.length]];
     const bar = `<div class="tabbar" role="tablist" aria-label="Kelola User">${subs.map(x => `<button type="button" role="tab" aria-selected="${UI.sub === x[0]}" data-sub="${x[0]}">
       <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[2]}"/></svg><i>${x[3]}</i></span><span>${x[1]}</span></button>`).join('')}</div>`;
     const hide = '<span class="muted">disamarkan</span>';
+    if(UI.sub === 'program') return bar + `<div class="card"><div class="row"><h2>Program Calon Dai</h2><button class="btn primary sm" data-act="addProgram">+ Create Program Baru</button></div>
+      <div class="${S.programs.length > 5 ? 'limit' : ''}" data-rows="tbody tr">${table(['Nama Calon Dai','Lembaga','Semester','Status','Aksi'], S.programs.map(p => `<tr><td><b>${esc(p.nama_santri)}</b></td><td>${esc(p.lembaga_pendidikan)}</td>
+        <td>${esc(p.semester_aktif)}</td><td><span class="badge">${esc(p.status_program)}</span></td><td><button class="btn sm" data-edit-program="${esc(p.id)}">Edit</button></td></tr>`), 'Belum ada program.')}</div></div>`;
     if(UI.sub === 'calon') return bar + `<div class="card"><h2>Calon Donatur Baru</h2><div class="${S.registrations.length > 5 ? 'limit' : ''}" data-rows="tbody tr">${table(['Tanggal','Nama','No. WA','Program','#Komitmen','Status'], S.registrations.map(r => `<tr>
       <td>${tgl(String(r.created_at).slice(0,10))}</td><td>${UI.masked ? hide : esc(r.nama)}</td><td>${UI.masked ? hide : esc(r.no_wa)}</td>
       <td>${esc(S.programs.find(p => p.id === r.program_id)?.nama_santri)}</td><td class="num">${rp(r.komitmen_bulanan)}</td>
@@ -3181,6 +3207,7 @@ function field(f){
   if(f.type === 'checks') return `<div style="margin-bottom:8px"><label style="margin-bottom:4px">${f.label}</label>${f.options.map(([v,t]) =>
     `<label class="check"><input type="checkbox" name="${f.name}" value="${esc(v)}" ${f.value.includes(v) ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div>`;
   if(f.type === 'textarea') return `<label>${f.label}<textarea ${attr} rows="4">${esc(f.value)}</textarea></label>`;
+  if(f.type === 'date') return `<label>${f.label}${dateBox(attr, f.value)}</label>`;
   if(f.type === 'file') return `<label>${f.label}<input type="file" name="${f.name}" accept="image/png,image/jpeg,application/pdf"></label>`;
   return `<label>${f.label}<input type="${f.type || 'text'}" ${attr} value="${esc(f.value)}" ${f.type === 'number' ? 'min="0" step="1"' : ''}></label>`;
 }
@@ -3379,6 +3406,7 @@ document.addEventListener('input', ev => {
   if(t.classList.contains('waText')) t.parentElement.querySelector('.waLink').href = waUrl(t.dataset.phone, t.value);
 });
 document.addEventListener('click', ev => {
+  const ig = ev.target.closest('a.share[data-copy]'); if(ig) copyText(ig.dataset.copy);
   const b = ev.target.closest('[data-act=waCopy]');
   if(b) copyText(b.closest('.row').previousElementSibling.value);
 });
@@ -3465,8 +3493,12 @@ const lastPaidIn = (userId, programId) => S.donations.filter(d => d.user_id === 
 /* ---------- Konfirmasi bayar ---------- */
 const paidIn = (user, program, periode) => sum(S.donations.filter(d => d.user_id === user && d.program_id === program && d.status !== 'DITOLAK')
   .flatMap(allocations).filter(a => a.periode === periode), a => a.nominal);
-function monthChecks(){
-  const {user, program, year} = UI.pay, fee = userById(user)?.komitmen_bulanan || S.programs.find(p => p.id === program)?.komitmen_standar;
+function monthBoxes(){
+  const years = UI.pay.years;
+  return years.map(y => `${years.length > 1 ? `<h3>${y}</h3>` : ''}<div class="months">${monthChecks(y)}</div>`).join('');
+}
+function monthChecks(year){
+  const {user, program} = UI.pay, fee = userById(user)?.komitmen_bulanan || S.programs.find(p => p.id === program)?.komitmen_standar;
   return MONTHS.map((m,i) => {
     const per = year + '-' + String(i+1).padStart(2,'0'), done = paidIn(user, program, per) >= fee;
     return `<label class="${done ? 'done' : ''}"><input type="checkbox" name="periode" value="${per}" ${done ? 'disabled' : ''}>${m}${done ? ' ✓' : ''}</label>`;
@@ -3474,11 +3506,18 @@ function monthChecks(){
 }
 function payChanged(name){
   const f = $('#payForm');
-  if(name === 'periode'){
+  if(name === 'years'){
+    const years = [...f.querySelectorAll('[name=years]:checked')].map(x => +x.value);
+    if(!years.length){ f.querySelector(`[name=years][value="${UI.pay.years[0]}"]`).checked = true; toast('Pilih minimal satu tahun.'); return; }
+    const dipilih = [...f.querySelectorAll('[name=periode]:checked')].map(x => x.value);
+    UI.pay.years = years; $('#monthBox').innerHTML = monthBoxes();
+    f.querySelectorAll('[name=periode]').forEach(x => x.checked = dipilih.includes(x.value));
+    payChanged('periode'); /* nominal mengikuti bulan yang masih terpilih */
+  }else if(name === 'periode'){
     const fee = userById(UI.pay.user)?.komitmen_bulanan || S.programs.find(p => p.id === UI.pay.program)?.komitmen_standar;
     f.elements.nominal.value = f.querySelectorAll('[name=periode]:checked').length * fee || '';
-  }else if(['user','program','jenis','year','campaign'].includes(name)){
-    UI.pay[name] = name === 'year' ? +f.elements[name].value : f.elements[name].value;
+  }else if(['user','program','jenis','campaign'].includes(name)){
+    UI.pay[name] = f.elements[name].value;
     if(name !== 'campaign') render();
   }
 }
@@ -3494,7 +3533,7 @@ document.addEventListener('submit', async ev => {
   if(file.size > 5e6){ toast('Ukuran bukti maksimal 5 MB.'); return; }
   btn.disabled = true;
   try{
-    const user = fd.get('user'), program = fd.get('program'), tamu = user === 'jamaah' && jenis === 'khusus' && isStaff();
+    const user = fd.get('user'), program = fd.get('program'), tamu = user === 'jamaah' && jenis === 'khusus' && isTreasurer();
     const row = {user_id:tamu ? null : user, program_id:program, jenis, periode_bulan:periode, nominal, tanggal_transfer:fd.get('tanggal'),
       campaign_id: jenis === 'khusus' ? fd.get('campaign') || null : null,
       bukti_url: await DB.upload(file, 'bukti-transfer/' + user), status:'MENUNGGU_VALIDASI', catatan_donatur:String(fd.get('catatan')).trim()};
@@ -3528,7 +3567,7 @@ Mohon berkenan memperbaiki dan mengirim ulang lewat menu Konfirmasi Bayar.`;
 }
 async function setStatus(id, patch){
   const d = S.donations.find(x => x.id === id);
-  if(!isStaff() || d?.status !== 'MENUNGGU_VALIDASI') throw new Error('Transaksi ini sudah diproses.');
+  if(!isTreasurer() || d?.status !== 'MENUNGGU_VALIDASI') throw new Error('Transaksi ini sudah diproses.');
   await DB.save('donations', {id, ...patch, approved_by:S.me.id, approved_at:new Date().toISOString()});
 }
 async function approve(id){
@@ -3608,6 +3647,25 @@ function hubFilters(){
     ${S.programs.map(p => opt(p.id, p.nama_santri + (p.status_program === 'Aktif' ? '' : ' (Lulus)') + (mine.has(p.id) ? ' · diikuti' : ''), UI.program)).join('')}</select></label>
     <label>Masuk sebagai<select id="hubRole">${S.me.roles.map(r => opt(r, ROLES[r], UI.role)).join('')}</select></label></div>`;
 }
+const SHARE_ICON = {
+  wa:'M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z',
+  ig:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5h.01',
+  fb:'M14 21v-8h3l.5-3.5H14V7.5c0-1 .5-1.8 2-1.8h1.7V2.8C17 2.6 16 2.5 15 2.5c-2.7 0-4.5 1.6-4.5 4.5v2.5H7.5V13h3v8',
+  mail:'M3 5h18v14H3zM3 7l9 6 9-6'
+};
+/* Hanya berisi nama program dan tautan jamaah; tidak ada data donatur */
+function shareRow(){
+  const url = PUBLIC_URL + '#campaign', nama = scope().map(p => p.nama_santri).join(', ');
+  const teks = `Mari dukung Program Orang Tua Asuh Calon Dai${nama ? ' (' + nama + ')' : ''} BDI SPS PHM.`;
+  const enc = encodeURIComponent;
+  const btn = (k, label, href, extra = '') => `<a class="share ${k}" href="${esc(href)}" target="_blank" rel="noopener" ${extra}><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SHARE_ICON[k]}"/></svg></span>${label}</a>`;
+  return `<p class="sharetitle">Bagikan program</p><div class="shares">
+    ${btn('wa', 'WhatsApp', 'https://wa.me/?text=' + enc(teks + ' ' + url))}
+    ${btn('ig', 'Instagram', 'https://www.instagram.com/', `data-copy="${esc(teks + ' ' + url)}"`)}
+    ${btn('fb', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url))}
+    ${btn('mail', 'Email', 'mailto:?subject=' + enc('Program Orang Tua Asuh BDI SPS PHM') + '&body=' + enc(teks + '\n\n' + url))}
+  </div><p class="muted">Instagram: teks tersalin otomatis, tinggal tempel di postingan atau DM.</p>`;
+}
 function openHub(){
   if(!S) return;
   const d = $('#dlg'), list = tabs();
@@ -3619,7 +3677,7 @@ function openHub(){
       </div>
     <div class="hubbody">${hubFilters()}
     <p>Mau membuka menu apa?</p><div class="tiles">${list.map((t,i) => `<button type="button" class="tile ${t[0] === main ? 'main' : ''}" data-tab="${t[0]}" data-hubgo ${t[0] === main ? 'autofocus' : ''} style="animation-delay:${i*35}ms">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HUB[t[0]][1]}"/></svg><b>${t[1]}</b><small>${HUB[t[0]][0]}</small></button>`).join('')}</div></div>`;
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HUB[t[0]][1]}"/></svg><b>${t[1]}</b><small>${HUB[t[0]][0]}</small></button>`).join('')}</div>${shareRow()}</div>`;
   if(!d.open) d.showModal();
 }
 $('#dlg').addEventListener('close', () => $('#dlg').className = '');
@@ -3627,7 +3685,7 @@ $('#dlg').addEventListener('close', () => $('#dlg').className = '');
 function openDeepLink(){
   if(S && guestHash()){ UI.tab = 'campaign'; render(); }
   const m = location.hash.match(/^#transfer-(.+)$/);
-  if(S && m && S.programs.some(p => p.id === m[1])){ UI.program = m[1]; UI.tab = 'transfer'; render(); }
+  if(S && m && S.programs.some(p => p.id === m[1])){ UI.role = ['donatur','bendahara'].find(r => S.me.roles.includes(r)) || UI.role; UI.program = m[1]; UI.tab = 'transfer'; render(); }
 }
 
 /* ---------- Cetak A4 ---------- */
@@ -3691,7 +3749,7 @@ document.addEventListener('submit', async ev => {
   try{
     await DB.login(f.elements.user.value.trim(), f.elements.pin.value);
     const as = f.elements.as.value;
-    Object.assign(UI, {role:as || null, program:'all', tab:'dashboard', masked:false, matOpen:false, tplOpen:false, others:false, expOpen:false, akdOpen:false, cmpOpen:false, prgOpen:false, joinOpen:false, sub:'users', pay:{}});
+    Object.assign(UI, {role:as || null, program:'all', tab:'dashboard', masked:false, matOpen:false, tplOpen:false, iurOpen:false, others:false, expOpen:false, akdOpen:false, cmpOpen:false, prgOpen:false, joinOpen:false, sub:'users', pay:{}});
     await refresh();
     if(S && as && !S.me.roles.includes(as)) toast('Akun ini belum terdaftar sebagai ' + ROLES[as] + '. Ditampilkan sesuai peran akun.');
     openDeepLink();
@@ -3700,6 +3758,9 @@ document.addEventListener('submit', async ev => {
 });
 document.addEventListener('click', ev => {
   const m = document.querySelector('.menu[open]'); if(m && !m.contains(ev.target)) m.open = false;
+});
+document.addEventListener('input', ev => {
+  if(ev.target.type === 'date') ev.target.previousElementSibling.textContent = ev.target.value ? tgl(ev.target.value) : 'Pilih tanggal';
 });
 document.addEventListener('change', ev => {
   const {id, value} = ev.target;
