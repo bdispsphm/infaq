@@ -31,18 +31,32 @@ input[type=checkbox]{width:auto;margin:0 6px 0 0}
 .login .card{width:100%;max-width:390px;padding:26px;border:0}
 .login img{display:block;width:190px;margin:0 auto 12px}
 /* Header */
-header{background:var(--dark);color:#fff;padding:12px 16px}
-.head{max-width:1180px;margin:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.head img{height:52px}
-.head .title{flex:1;min-width:170px}
-.head .muted{color:#A7C4BA}
-.head label{margin:0;color:#A7C4BA;font-size:11px}
-.head select{min-width:170px;background:#0B3D30;border-color:#1D5C4A;color:#fff;font-weight:600}
-.head .btn{background:transparent;color:#fff;border-color:#2F6B59}
+header{background:var(--dark);color:#fff;padding:10px 16px}
+.head{max-width:1180px;margin:auto;display:flex;gap:12px;align-items:center}
+.head img{height:40px}
+.head .title{flex:1;min-width:0}
+.head h1{font-size:16px}
+.head .muted{display:block;color:#A7C4BA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;border:1px solid #2F6B59;border-radius:99px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.menu summary::-webkit-details-marker{display:none}
+.menu .panel{position:absolute;right:0;top:calc(100% + 8px);width:min(280px,86vw);background:var(--card);color:var(--text);border-radius:14px;padding:12px;box-shadow:0 14px 40px rgba(6,44,34,.28);z-index:30}
+.menu .item{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;font-weight:600;cursor:pointer}
 nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav div{max-width:1180px;margin:auto;display:flex;overflow-x:auto}
-nav button{background:none;border:0;border-bottom:3px solid transparent;padding:11px 14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
-nav button.on{color:var(--green);border-color:var(--gold)}
+nav div{max-width:1180px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav button{background:none;border:0;border-radius:99px;padding:7px 14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--green);color:#fff}
+.menu summary em{font-style:normal}
+@media (max-width:520px){header{padding:10px 12px}.head{gap:8px}.head img{height:32px}.head h1{font-size:15px}.menu summary{padding:6px 12px}.menu summary em{display:none}}
+/* Ringkasan */
+.hero{background:linear-gradient(135deg,var(--dark),var(--green));color:#fff;border:0;padding:20px}
+.hero span{font-size:12.5px;color:#BEE3D4}
+.hero>b{display:block;font-size:32px;font-weight:800;letter-spacing:-.01em}
+.hero .flow{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+.hero strong{display:block;font-size:16px}
+.notice{background:#FFFBEB;border-color:#FDE68A}
+.more summary{cursor:pointer;font-weight:600;color:var(--green)}
+.matrix td small{display:block;font-weight:400;font-size:11px;color:var(--muted);max-width:105px;overflow:hidden;text-overflow:ellipsis}
 main{max-width:1180px;margin:auto;padding:16px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:14px}
 .grid .card{margin:0}
@@ -56,7 +70,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px}
 th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 td.num,th.num{text-align:right;white-space:nowrap}
-.matrix th,.matrix td{text-align:center;border:1px solid var(--line);white-space:nowrap}
+.matrix th,.matrix td{text-align:center;vertical-align:middle;border-bottom:1px solid var(--line);white-space:nowrap}
 .matrix td:first-child,.matrix th:first-child{position:sticky;left:0;background:var(--card);text-align:left;font-weight:700;z-index:1}
 .matrix td.paid{background:var(--soft);color:var(--green);font-weight:600}
 .matrix td.off{background:#E5E7EB}
@@ -2722,7 +2736,7 @@ const isDonor = () => S.me.roles.includes('donatur') && !!S.me.kode_alias;
 const canPay = () => UI.role === 'donatur' ? isDonor() : isStaff() || (S.me.roles.includes('donatur') && isDonor());
 function tabs(){
   const n = inScope(S.donations).filter(d => d.status === 'MENUNGGU_VALIDASI').length;
-  const t = [['dashboard','Ringkasan &amp; Matriks DOA']];
+  const t = [['dashboard','Laporan (Dashboard)']];
   if(canPay()) t.push(['konfirmasi','Konfirmasi Bayar']);
   if(isStaff()) t.push(['antrean','Antrean Validasi' + (n ? ' (' + n + ')' : '')]);
   t.push(['pengeluaran','Pengeluaran'],['akademik','Akademik'],['transfer','Panduan Transfer'],['campaign','Campaign &amp; Program']);
@@ -2741,18 +2755,25 @@ function render(){
   <header><div class="head">
     <img src="${LOGO_PUTIH}" alt="BDI SPS">
     <div class="title"><h1>Taawun Dai BDI SPS PHM</h1>
-      <span class="muted">${UI.role === 'donatur' ? esc(who(S.me)) : isStaff() && !UI.masked ? esc(S.me.nama_asli) : esc(S.me.kode_alias || ROLES[UI.role])}</span></div>
-    <label>Program<select id="programSel">${opt('all','Semua Program (Gabungan)',UI.program)}
-      ${S.programs.map(p => opt(p.id, p.nama_santri + (p.status_program === 'Aktif' ? '' : ' (Lulus)'), UI.program)).join('')}
-      ${isAdmin() ? '<option value="__new">+ Tambah Calon Dai Baru</option>' : ''}</select></label>
-    <label>Peran<select id="roleSel" ${S.me.roles.length < 2 ? 'disabled' : ''}>${S.me.roles.map(r => opt(r, ROLES[r], UI.role)).join('')}</select></label>
-    ${isStaff() ? `<button class="btn" data-act="mask" aria-pressed="${UI.masked}">${UI.masked ? 'Tampilkan Nama' : 'Samarkan Nama (Privasi)'}</button>` : ''}
-    <button class="btn" data-act="print">🖨️ Cetak / Download PDF</button>
-    <button class="btn" data-act="logout">Keluar</button>
+      <span class="muted">${UI.role === 'donatur' ? esc(who(S.me)) : isStaff() && !UI.masked ? esc(S.me.nama_asli) : esc(S.me.kode_alias || ROLES[UI.role])}
+      · ${UI.program === 'all' ? 'Semua Program' : esc(S.programs.find(p => p.id === UI.program)?.nama_santri)}</span></div>
+    <details class="menu"><summary aria-label="Menu"><span aria-hidden="true">☰</span><em> Menu</em></summary><div class="panel">
+      <label>Program<select id="programSel">${opt('all','Semua Program (Gabungan)',UI.program)}
+        ${S.programs.map(p => opt(p.id, p.nama_santri + (p.status_program === 'Aktif' ? '' : ' (Lulus)'), UI.program)).join('')}
+        ${isAdmin() ? '<option value="__new">+ Tambah Calon Dai Baru</option>' : ''}</select></label>
+      ${S.me.roles.length > 1 ? `<label>Peran<select id="roleSel">${S.me.roles.map(r => opt(r, ROLES[r], UI.role)).join('')}</select></label>` : ''}
+      ${isStaff() ? `<button class="item" data-act="mask" aria-pressed="${UI.masked}">${UI.masked ? 'Tampilkan Nama' : 'Samarkan Nama (Privasi)'}</button>` : ''}
+      <button class="item" data-act="print">Cetak / Download PDF</button>
+      <button class="item" data-act="logout">Keluar</button>
+    </div></details>
   </div></header>
   <nav><div>${tabs().map(t => `<button data-tab="${t[0]}" class="${UI.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div></nav>
   <main>${VIEWS[UI.tab]()}</main>${previewBadge()}`;
 }
+
+const ribu = n => (n / 1000).toLocaleString('id-ID');
+/* kode tebal di atas, nama kecil di bawah: kolom tetap sempit di ponsel */
+const donorCell = u => { const [kode, ...nama] = who(u).split(' — '); return esc(kode) + (nama.length ? `<small>${esc(nama.join(' — '))}</small>` : ''); };
 
 function programCard(p){
   const masuk = sum(S.donations.filter(d => d.program_id === p.id && d.status === 'APPROVED'), d => d.nominal);
@@ -2773,21 +2794,21 @@ const VIEWS = {
     if(UI.role === 'donatur'){
       const rows = inScope(S.donations).filter(d => d.user_id === S.me.id)
         .sort((a,b) => String(b.periode_bulan?.[0]).localeCompare(String(a.periode_bulan?.[0])));
-      mine = `<div class="card"><div class="row"><h2>Riwayat Saya: ${esc(who(S.me))}</h2>
-        <span class="badge gold">Terakhir dibayar: ${periodLabel(lastPaid(S.me.id))} · Total ${rp(sum(rows.filter(d => d.status === 'APPROVED'), d => d.nominal))}</span></div>
-        <div style="max-height:300px;overflow:auto">${table(['Program','Periode','#Nominal','Status'], rows.map(d => `<tr>
+      mine = `<div class="card"><div class="row"><div><h2>Iuran Saya</h2>
+          <span class="muted">Terakhir dibayar ${periodLabel(lastPaid(S.me.id))} · Total ${rp(sum(rows.filter(d => d.status === 'APPROVED'), d => d.nominal))}</span></div>
+        ${canPay() ? '<button class="btn gold" data-tab="konfirmasi">Konfirmasi Bayar</button>' : ''}</div>
+        <details class="more"><summary>Lihat riwayat (${rows.length})</summary><div style="max-height:300px;overflow:auto">${table(['Program','Periode','#Nominal','Status'], rows.map(d => `<tr>
           <td>${esc(S.programs.find(p => p.id === d.program_id)?.nama_santri)}</td>
           <td>${d.periode_bulan?.length ? d.periode_bulan.map(periodLabel).join(', ') : 'Donasi khusus'}</td>
           <td class="num">${rp(d.nominal)}</td>
           <td><span class="badge ${d.status === 'APPROVED' ? '' : d.status === 'DITOLAK' ? 'red' : 'gold'}">${d.status === 'APPROVED' ? 'LUNAS' : esc(d.status.replace('_',' '))}</span></td></tr>`),
-          'Belum ada pembayaran pada program ini.')}</div></div>`;
+          'Belum ada pembayaran pada program ini.')}</div></details></div>`;
     }
     const upd = latestUpdates();
-    return `<div class="grid">
-      <div class="card kpi main"><span class="muted">Saldo Akhir</span><b>${rp(t.saldo)}</b></div>
-      <div class="card kpi"><span class="muted">Total Pemasukan</span><b style="color:var(--green)">${rp(t.masuk)}</b></div>
-      <div class="card kpi"><span class="muted">Total Pengeluaran</span><b style="color:var(--gold)">${rp(t.keluar)}</b></div>
-      <div class="card kpi"><span class="muted">Antrean Validasi</span><b>${t.antre}</b></div></div>
+    return `<div class="card hero">
+      <span>Saldo Akhir</span><b>${rp(t.saldo)}</b>
+      <div class="flow"><div><span>Pemasukan</span><strong>${rp(t.masuk)}</strong></div><div><span>Pengeluaran</span><strong>${rp(t.keluar)}</strong></div></div></div>
+      ${isStaff() && t.antre ? `<div class="card row notice"><span><b>${t.antre}</b> pembayaran menunggu validasi</span><button class="btn sm primary" data-tab="antrean">Periksa</button></div>` : ''}
       ${mine}
       ${VIEWS.matriks()}
       <div class="card"><h2>Update Akademik Terbaru</h2>${upd.map(academicItem).join('') || '<p class="muted">Belum ada update akademik.</p>'}</div>`;
@@ -2797,23 +2818,23 @@ const VIEWS = {
     const allocs = approved().flatMap(allocations);
     const years = [...new Set([new Date().getFullYear(), UI.year, ...S.donations.flatMap(d => d.periode_bulan || []).map(p => +p.slice(0,4))])].sort();
     const memberIds = new Set([...inScope(S.members).map(m => m.user_id), ...allocs.map(a => a.user_id)]);
-    const donors = [...memberIds].map(userById).filter(Boolean).sort((a,b) => aliasNo(a) - aliasNo(b));
+    const donors = [...memberIds].map(userById).filter(Boolean).filter(u => u.kode_alias).sort((a,b) => aliasNo(a) - aliasNo(b));
     const cell = {};
     allocs.forEach(a => cell[a.user_id + a.periode] = (cell[a.user_id + a.periode] || 0) + a.nominal);
     const periods = MONTHS.map((_,m) => UI.year + '-' + String(m+1).padStart(2,'0'));
     const start = scope().map(p => p.mulai_periode).filter(Boolean).sort()[0] || '';
     const yearTotal = sum(allocs.filter(a => a.periode.startsWith(UI.year + '-')), a => a.nominal);
     const khusus = approved().filter(d => d.jenis === 'khusus' && String(d.tanggal_transfer).startsWith(UI.year + '-'));
-    return `<div class="card"><div class="row"><h2>Matriks Pembayaran Rutin</h2>
+    return `<div class="card"><div class="row"><h2>Pembayaran Rutin</h2>
       <div class="row" style="margin:0"><label style="margin:0">Tahun Buku <select id="yearSel" style="width:auto">${years.map(y => `<option ${y === UI.year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
-      <button class="btn sm" data-act="csv">Export CSV</button><button class="btn sm primary" data-act="print">🖨️ Cetak / Download PDF</button></div></div>
-      <div class="scroll"><table class="matrix"><thead><tr><th>Kode</th>${MONTHS.map(m => `<th>${m}</th>`).join('')}<th>Jumlah</th>${isStaff() ? '<th>Aksi</th>' : ''}</tr></thead>
-      <tbody>${donors.map(u => `<tr class="${u.id === S.me.id && UI.role === 'donatur' ? 'me' : ''}"><td>${esc(who(u))}${u.status_aktif ? '' : ' <span class="badge red">Nonaktif</span>'}</td>
-        ${periods.map(p => cell[u.id+p] ? `<td class="paid">${rp(cell[u.id+p])}</td>` : `<td class="${p < start ? 'off' : ''}">-</td>`).join('')}
-        <td><b>${rp(sum(periods, p => cell[u.id+p] || 0))}</b></td>
-        ${isStaff() ? `<td>${u.status_aktif ? `<button class="btn sm" data-remind="${esc(u.id)}">Reminder Private</button>` : '-'}</td>` : ''}</tr>`).join('') || '<tr><td colspan="14">Belum ada peserta.</td></tr>'}</tbody>
-      <tfoot><tr><td>Total</td>${periods.map(p => `<td>${rp(sum(donors, u => cell[u.id+p] || 0))}</td>`).join('')}<td>${rp(yearTotal)}</td>${isStaff() ? '<td></td>' : ''}</tr></tfoot></table></div>
-      <p class="muted" style="margin-top:8px">Kolom abu-abu: sebelum program dimulai. Donasi khusus/insidental ${UI.year}: ${rp(sum(khusus, d => d.nominal))} (di luar matriks rutin).</p></div>`;
+      <button class="btn sm" data-act="csv">Export CSV</button><button class="btn sm" data-act="print">Cetak PDF</button></div></div>
+      <div class="scroll"><table class="matrix"><thead><tr><th>Donatur</th>${MONTHS.map(m => `<th>${m}</th>`).join('')}<th>Jumlah</th>${isStaff() ? '<th>Aksi</th>' : ''}</tr></thead>
+      <tbody>${donors.map(u => `<tr class="${u.id === S.me.id && UI.role === 'donatur' ? 'me' : ''}"><td>${donorCell(u)}${u.status_aktif ? '' : ' <span class="badge red">Nonaktif</span>'}</td>
+        ${periods.map(p => cell[u.id+p] ? `<td class="paid" title="${rp(cell[u.id+p])}" aria-label="${rp(cell[u.id+p])}">${cell[u.id+p] === u.komitmen_bulanan ? '✓' : ribu(cell[u.id+p])}</td>` : `<td class="${p < start ? 'off' : ''}">-</td>`).join('')}
+        <td><b>${ribu(sum(periods, p => cell[u.id+p] || 0))}</b></td>
+        ${isStaff() ? `<td>${u.status_aktif ? `<button class="btn sm" data-remind="${esc(u.id)}" aria-label="Reminder Private">Ingatkan</button>` : '-'}</td>` : ''}</tr>`).join('') || '<tr><td colspan="14">Belum ada peserta.</td></tr>'}</tbody>
+      <tfoot><tr><td>Total</td>${periods.map(p => `<td>${ribu(sum(donors, u => cell[u.id+p] || 0))}</td>`).join('')}<td>${ribu(yearTotal)}</td>${isStaff() ? '<td></td>' : ''}</tr></tfoot></table></div>
+      <p class="muted" style="margin-top:8px">✓ lunas sesuai komitmen · angka dalam ribuan Rupiah · abu-abu: sebelum program dimulai.<br> Donasi khusus/insidental ${UI.year}: ${rp(sum(khusus, d => d.nominal))} (di luar matriks rutin).</p></div>`;
   },
 
   pengeluaran(){
@@ -3021,7 +3042,7 @@ function userForm(u, reg){
     {name:'no_wa', label:'No. WhatsApp', value:u?.no_wa ?? reg?.no_wa, required:false},
     ...(IS_LIVE ? [] : [{name:'pin', label:'PIN (minimal 6 karakter)', type:'password', value:u?.pin, required:!u}]),
     {name:'roles', label:'Peran (boleh lebih dari satu)', type:'checks', value:u?.roles ?? ['donatur'], options:Object.entries(ROLES)},
-    {name:'kode_alias', label:'Kode Alias', value:u?.kode_alias ?? nextAlias(), required:false},
+    {name:'kode_alias', label:'Kode Alias (khusus Donatur; kosongkan untuk otomatis)', value:u && !u.roles.includes('donatur') ? '' : u?.kode_alias || nextAlias(), required:false},
     {name:'komitmen_bulanan', label:'Komitmen Bulanan (Rp)', type:'number', value:u?.komitmen_bulanan ?? reg?.komitmen_bulanan ?? 100000},
     {name:'status_aktif', label:'Status', type:'select', value:u?.status_aktif ?? true, options:[[true,'Aktif'],[false,'Nonaktif (riwayat tetap tersimpan)']]},
     {name:'programs', label:'Program Dai yang diikuti', type:'checks', value:u ? S.members.filter(m => m.user_id === u.id).map(m => m.program_id) : reg ? [reg.program_id] : [], options:programOptions()}
@@ -3030,7 +3051,9 @@ function userForm(u, reg){
     row.status_aktif = row.status_aktif === 'true';
     row.kode_alias = row.kode_alias.toUpperCase().replace(/^DOA\s*/, 'DOA ');
     if(!row.roles.length) throw new Error('Pilih minimal satu peran.');
-    if(row.roles.includes('donatur') && !row.kode_alias) throw new Error('Donatur wajib punya Kode Alias.');
+    /* alias DOA hanya untuk Donatur; bekas donatur yang punya riwayat setoran tetap memegang kodenya */
+    if(row.roles.includes('donatur')) row.kode_alias ||= u?.kode_alias || nextAlias();
+    else row.kode_alias = u?.kode_alias && S.donations.some(d => d.user_id === u.id) ? u.kode_alias : '';
     /* Donatur hasil migrasi belum punya kontak: tetap boleh diedit */
     if(!row.email && !row.no_wa && (!u || u.email || u.no_wa)) throw new Error('Isi email atau No. WA.');
     if(S.users.some(x => x.id !== u?.id && ((row.kode_alias && x.kode_alias === row.kode_alias) || (row.email && x.email === row.email) || (row.no_wa && x.no_wa === row.no_wa))))
@@ -3359,7 +3382,7 @@ function buildReport(internal){
   const t = totals(), progs = scope(), allocs = approved().flatMap(allocations);
   const periods = MONTHS.map((_,m) => UI.year + '-' + String(m+1).padStart(2,'0'));
   const ids = new Set([...inScope(S.members).map(m => m.user_id), ...allocs.map(a => a.user_id)]);
-  const donors = [...ids].map(userById).filter(Boolean).sort((a,b) => aliasNo(a) - aliasNo(b));
+  const donors = [...ids].map(userById).filter(Boolean).filter(u => u.kode_alias).sort((a,b) => aliasNo(a) - aliasNo(b));
   const val = (u,p) => sum(allocs.filter(a => a.user_id === u && a.periode === p), a => a.nominal);
   const num = n => n ? n.toLocaleString('id-ID') : '-';
   const santri = UI.program === 'all' ? 'Semua Program (Gabungan)' : progs[0]?.nama_santri;
@@ -3416,6 +3439,9 @@ document.addEventListener('submit', async ev => {
     await refresh();
     openDeepLink();
   }catch(e){ toast(e.message); }
+});
+document.addEventListener('click', ev => {
+  const m = document.querySelector('.menu[open]'); if(m && !m.contains(ev.target)) m.open = false;
 });
 document.addEventListener('change', ev => {
   const {id, value} = ev.target;
