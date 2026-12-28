@@ -43,11 +43,73 @@ header{background:var(--dark);color:#fff;padding:10px 16px}
 .menu .panel{position:absolute;right:0;top:calc(100% + 8px);width:min(280px,86vw);background:var(--card);color:var(--text);border-radius:14px;padding:12px;box-shadow:0 14px 40px rgba(6,44,34,.28);z-index:30}
 .menu .item{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;font-weight:600;cursor:pointer}
 nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav div{max-width:1180px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
-nav button{background:none;border:0;border-radius:99px;padding:7px 14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav div{max-width:1180px;margin:auto;display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:7px 10px;scrollbar-width:none}
+nav button{flex:1 0 82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;background:none;border:0;border-radius:12px;padding:5px 6px;font-size:11.5px;line-height:1.25;font-weight:600;color:var(--muted);text-align:center;cursor:pointer}
 nav button.on{background:var(--green);color:#fff}
+nav button.home{flex:0 0 58px;background:var(--soft);color:var(--green)}
+nav button.home svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .menu summary em{font-style:normal}
 @media (max-width:520px){header{padding:10px 12px}.head{gap:8px}.head img{height:32px}.head h1{font-size:15px}.menu summary{padding:6px 12px}.menu summary em{display:none}}
+/* Portal menu */
+dialog.hub{padding:0;width:min(620px,94vw);border-radius:22px;background:var(--bg);overflow:auto}
+.hubhead{position:relative;background:linear-gradient(135deg,var(--dark),var(--green));color:#fff;padding:22px 22px 18px;border-bottom:3px solid var(--gold2)}
+.hubhead span{color:#BEE3D4;font-size:12.5px}.hubhead h2{font-size:22px;margin:0 36px 12px 0}
+.hubhead .x{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:99px;border:1px solid #2F6B59;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.roles{display:flex;gap:6px;flex-wrap:wrap}
+.roles button{border:1px solid #2F6B59;background:transparent;color:#fff;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.roles button[aria-pressed=true]{background:var(--gold2);border-color:var(--gold2);color:var(--dark)}
+.hubbody{padding:16px}.hubbody>p{font-weight:700;margin-bottom:10px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;animation:rise .3s both}
+.tile:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:0 10px 24px rgba(6,44,34,.12)}
+.tile svg{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--soft);fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.tile b{font-size:13.5px;line-height:1.3}.tile small{font-size:11.5px;color:var(--muted);line-height:1.35}
+.tile.main{border-color:var(--gold);background:#FFFBEB}.tile.main svg{background:var(--gold);stroke:#fff}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.tile{animation:none;transition:none}}
+.hubfilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:14px}
+.hubfilters label{margin:0}
+.matrix-box.tall{overflow:auto}
+.matrix-box.tall thead th{position:sticky;top:0;background:var(--card);z-index:2}
+.matrix-box.tall thead th:first-child{z-index:3}
+.matrix-box.tall tfoot td{position:sticky;bottom:0;z-index:2}
+.matrix-box.tall tfoot td:first-child{z-index:3}
+.limit,.limit>.scroll{overflow:auto}
+.limit thead th{position:sticky;top:0;background:var(--card);z-index:1}
+.foldcard h2{margin:0}
+.foldbtn{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.foldbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.foldbtn .ico{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:14px;background:var(--soft);color:var(--green);transition:.2s}
+.foldbtn .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.foldbtn b{font-size:15px;line-height:1.3}
+.foldbtn small{font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.foldbtn .pill{display:flex;align-items:center;gap:4px;border-radius:999px;padding:8px 10px 8px 14px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#065F46,#062C22);box-shadow:0 4px 12px rgba(6,95,70,.28);transition:.2s}
+.foldbtn .pill em{font-style:normal}
+.foldbtn .pill svg{width:16px;height:16px;transition:transform .25s}
+.foldbtn:hover .pill{transform:translateY(-1px);box-shadow:0 7px 16px rgba(6,95,70,.35)}
+.foldcard.open .foldbtn .ico{background:var(--green);color:#fff}
+.foldcard.open .foldbtn .pill{background:#FFFBEB;color:#B45309;box-shadow:inset 0 0 0 1.5px #B45309}
+.foldcard.open .pill svg{transform:rotate(180deg)}
+.foldbody{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;animation:foldin .25s ease}
+@keyframes foldin{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.foldbody{animation:none}.foldbtn *{transition:none}}
+.tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:5px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(6,44,34,.06)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;border:0;border-radius:14px;background:none;padding:9px 4px;font:inherit;font-size:12px;font-weight:700;line-height:1.25;color:var(--muted);text-align:center;cursor:pointer;transition:.2s}
+.tabbar button:hover{background:var(--soft);color:var(--green)}
+.tabbar button[aria-selected=true]{background:linear-gradient(135deg,#065F46,#062C22);color:#fff;box-shadow:0 5px 14px rgba(6,95,70,.28)}
+.tabbar .ico{position:relative;display:block;height:22px}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar i{position:absolute;top:-6px;left:16px;min-width:18px;padding:0 5px;border-radius:999px;background:#B45309;color:#fff;font-style:normal;font-size:10px;line-height:18px;font-variant-numeric:tabular-nums}
+.freeze th:first-child,.freeze td:first-child{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--line),6px 0 8px -6px rgba(6,44,34,.25);white-space:nowrap}
+.freeze.limit thead th:first-child{z-index:3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.matrix-toggle{display:block;width:100%;margin-top:8px}
+/* Login */
+.links{display:flex;justify-content:space-between;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.link{background:none;border:0;padding:0;color:var(--green);font-weight:600;font-size:12.5px;cursor:pointer;text-decoration:underline}
+.or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px}
+.or::before,.or::after{content:'';flex:1;border-top:1px solid var(--line)}
+.head .btn.ghost{background:transparent;color:#fff;border-color:#2F6B59;border-radius:99px}
 /* Ringkasan */
 .hero{background:linear-gradient(135deg,var(--dark),var(--green));color:#fff;border:0;padding:20px}
 .hero span{font-size:12.5px;color:#BEE3D4}
@@ -2543,7 +2605,9 @@ const LocalDB = {
     return d;
   },
   async login(id, pin){
-    const u = this.data().users.find(u => (u.email.toLowerCase() === id.toLowerCase() || u.no_wa === id) && u.pin === pin);
+    const k = id.trim().toLowerCase();
+    const hits = this.data().users.filter(u => (u.email.toLowerCase() === k || u.no_wa === id || String(u.nama_asli).trim().toLowerCase() === k) && u.pin === pin);
+    const u = hits.length === 1 ? hits[0] : null;
     if(!u) throw new Error('Email/No. WA atau PIN salah.');
     if(!u.status_aktif) throw new Error('Akun nonaktif. Hubungi Admin.');
     store.set(SKEY, {userId:u.id});
@@ -2551,7 +2615,7 @@ const LocalDB = {
   async load(){
     const s = store.get(SKEY); if(!s) return null;
     const d = this.data(), me = d.users.find(u => u.id === s.userId);
-    return me && me.status_aktif ? {...d, me} : null;
+    return me && me.status_aktif ? {...d, me, waTemplate:store.get(KEY + '-template')} : null;
   },
   logout(){ store.del(SKEY); },
   log(d, aksi, detail){ d.audit.unshift({id:uid(), timestamp:new Date().toISOString(), actor_id:store.get(SKEY)?.userId || null, aksi, detail}); },
@@ -2565,8 +2629,22 @@ const LocalDB = {
     this.log(d, (old ? 'UBAH ' : 'TAMBAH ') + table, detail);
     store.set(KEY, d);
   },
+  async saveTemplate(isi){ if(isi === null) store.del(KEY + '-template'); else store.set(KEY + '-template', isi); },
   async publicPrograms(){ return this.data().programs.filter(p => p.status_program === 'Aktif').map(p => ({id:p.id, nama_santri:p.nama_santri})); },
   async register(row){ await this.save('registrations', {...row, status:'BARU', created_at:new Date().toISOString()}); },
+  async publicCampaigns(){
+    const d = this.data();
+    return d.campaigns.filter(c => c.status === 'Aktif').map(c => { const p = d.programs.find(x => x.id === c.program_id);
+      return {...p, ...c, terkumpul:sum(d.donations.filter(x => x.campaign_id === c.id && x.status === 'APPROVED'), x => x.nominal)}; });
+  },
+  async checkRegistration(nama, kontak){
+    const d = this.data(), n = nama.trim().toLowerCase(), k = kontak.trim().toLowerCase(), wa = waPhone(k);
+    const cocok = (x, nm) => String(nm).trim().toLowerCase() === n && ((x.email && x.email.toLowerCase() === k) || (wa && x.no_wa && waPhone(x.no_wa) === wa));
+    if(d.users.some(u => u.status_aktif && cocok(u, u.nama_asli))) return 'terdaftar';
+    return d.registrations.some(r => r.status === 'BARU' && cocok(r, r.nama)) ? 'menunggu' : 'tidak';
+  },
+  async recover(){},
+  async setPassword(){},
   async setMembers(filterKey, id, others){
     const d = this.data(), otherKey = filterKey === 'user_id' ? 'program_id' : 'user_id';
     d.members = d.members.filter(m => m[filterKey] !== id).concat(others.map(o => ({[filterKey]:id, [otherKey]:o})));
@@ -2603,7 +2681,7 @@ const SupaDB = {
       this.logout(); throw new Error('Sesi berakhir, silakan masuk lagi.');
     }
     if(!res.ok){
-      if(json?.code === 'PGRST202' || json?.code === 'PGRST205') throw new Error('Database belum disiapkan. Admin perlu menjalankan supabase_setup.sql.');
+      if(json?.code === 'PGRST202' || json?.code === 'PGRST205') throw new Error('Database belum diperbarui. Admin perlu menjalankan script SQL terbaru.');
       if(json?.error_code === 'invalid_credentials') throw new Error('Email/No. WA atau password salah.');
       throw new Error(json?.message || json?.error_description || json?.msg || 'Gagal (' + res.status + ')');
     }
@@ -2629,6 +2707,12 @@ const SupaDB = {
     }
   },
   async login(id, pin){
+    if(!id.includes('@') && /[a-z]/i.test(id)){
+      /* nama lengkap: server hanya mengembalikan email bila password benar */
+      const found = await this.req('/rest/v1/rpc/taawun_login_nama', {method:'POST', body:{p_nama:id, p_password:pin}});
+      if(!found) throw new Error('Nama atau password salah. Setelah 5 kali gagal, tunggu 15 menit atau masuk dengan email.');
+      id = found;
+    }
     const cred = id.includes('@') ? {email:id} : {phone:id.replace(/\D/g,'').replace(/^0/,'62')};
     const r = await this.req('/auth/v1/token?grant_type=password', {method:'POST', body:{...cred, password:pin}});
     store.set(SKEY, {token:r.access_token, refresh:r.refresh_token, authId:r.user.id});
@@ -2645,7 +2729,9 @@ const SupaDB = {
     if(!me || !me.status_aktif){ this.logout(); throw new Error('Akun belum diaktifkan Admin.'); }
     const audit = me.roles.includes('admin') ? await this.req('/rest/v1/core_audit_logs?select=*&order=timestamp.desc&limit=100') : [];
     const registrations = me.roles.includes('admin') ? await get('taawun_registrations?select=*&order=created_at.desc,id') : [];
-    return {me, users, programs, members, donations, expenses, updates, campaigns, registrations, audit};
+    /* tabel template boleh belum ada: laporan tetap memakai template bawaan */
+    const tpl = me.roles.some(r => r === 'admin' || r === 'bendahara') ? await get('taawun_templates?select=isi&nama=eq.wa_laporan').catch(() => []) : [];
+    return {me, users, programs, members, donations, expenses, updates, campaigns, registrations, audit, waTemplate:tpl[0]?.isi || null};
   },
   logout(){ store.del(SKEY); },
   async save(table, row, isNew){
@@ -2653,8 +2739,22 @@ const SupaDB = {
     await this.req('/rest/v1/' + TABLE[table] + (insert ? '' : '?id=eq.' + encodeURIComponent(id)),
       {method: insert ? 'POST' : 'PATCH', body: insert && id ? {id, ...body} : body, headers:{Prefer:'return=minimal'}});
   },
+  async saveTemplate(isi){
+    if(isi === null) await this.req('/rest/v1/taawun_templates?nama=eq.wa_laporan', {method:'DELETE'});
+    else await this.req('/rest/v1/taawun_templates?on_conflict=nama', {method:'POST', body:{nama:'wa_laporan', isi}, headers:{Prefer:'resolution=merge-duplicates,return=minimal'}});
+  },
   async publicPrograms(){ return this.req('/rest/v1/rpc/taawun_program_publik', {method:'POST', body:{}}); },
   async register(row){ await this.req('/rest/v1/taawun_registrations', {method:'POST', body:row, headers:{Prefer:'return=minimal'}}); },
+  async publicCampaigns(){ return this.req('/rest/v1/rpc/taawun_campaign_publik', {method:'POST', body:{}}); },
+  async checkRegistration(nama, kontak){ return this.req('/rest/v1/rpc/taawun_cek_daftar', {method:'POST', body:{p_nama:nama, p_kontak:kontak}}); },
+  async recover(email){
+    try{ await this.req('/auth/v1/recover?redirect_to=' + encodeURIComponent(PUBLIC_URL), {method:'POST', body:{email}}); }
+    catch(e){
+      if(/not authorized|rate limit|only request this after/i.test(e.message)) throw new Error('Email reset belum bisa dikirim. Silakan hubungi Admin.');
+      throw e;
+    }
+  },
+  async setPassword(token, password){ await this.req('/auth/v1/user', {method:'PUT', body:{password}, headers:{Authorization:'Bearer ' + token}}); },
   async setMembers(filterKey, id, others){
     const otherKey = filterKey === 'user_id' ? 'program_id' : 'user_id';
     await this.req('/rest/v1/taawun_program_members?' + filterKey + '=eq.' + encodeURIComponent(id), {method:'DELETE'});
@@ -2725,11 +2825,81 @@ function renderLogin(){
     <img src="${LOGO_NORMAL}" alt="Logo BDI SPS PT Pertamina Hulu Mahakam">
     <h1 style="text-align:center">Taawun Dai BDI SPS PHM</h1>
     <p class="muted" style="text-align:center;margin-bottom:18px">Program Orang Tua Asuh Calon Dai</p>
-    <label>Email atau No. WhatsApp<input name="user" required autocomplete="username"></label>
+    <label>Masuk sebagai<select name="as"><option value="">Otomatis (sesuai akun)</option>${Object.entries(ROLES).map(([v,t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></label>
+    <label>Email, No. WhatsApp, atau Nama Lengkap<input name="user" required autocomplete="username"></label>
     <label>${IS_LIVE ? 'Password' : 'PIN / Password'}<input name="pin" type="password" required autocomplete="current-password"></label>
     <button class="btn primary" style="width:100%">Masuk</button>
+    <div class="links"><button type="button" class="link" data-act="forgot">Lupa password?</button><button type="button" class="link" data-act="checkReg">Cek pendaftaran saya</button></div>
+    <div class="or"><span>atau</span></div>
+    <button type="button" class="btn gold" data-act="guest" style="width:100%">Masuk sebagai Jamaah (Campaign)</button>
     <button type="button" class="btn" data-act="register" style="width:100%;margin-top:8px">Daftar Menjadi Orang Tua Asuh</button>${demo}
   </form></div>${previewBadge()}`;
+}
+
+/* ---------- Jamaah: hanya campaign, tanpa akun ---------- */
+const guestHash = () => /^#campaign$/.test(location.hash);
+let GUEST = guestHash();
+async function renderGuest(){
+  const bar = body => { $('#app').innerHTML = `<header><div class="head"><img src="${LOGO_PUTIH}" alt="BDI SPS">
+    <div class="title"><h1>Taawun Dai BDI SPS PHM</h1><span class="muted">Campaign untuk Jamaah</span></div>
+    <button class="btn ghost" data-act="guestExit">Masuk</button></div></header><main style="max-width:560px">${body}</main>${previewBadge()}`; };
+  bar('<div class="card muted">Memuat campaign…</div>');
+  let list;
+  try{ list = await DB.publicCampaigns(); }
+  catch(e){ if(GUEST && !S) bar(`<div class="card">Campaign belum bisa dimuat.<p class="muted">${esc(e.message)}</p></div>`); return; }
+  if(!GUEST || S) return;
+  bar(list.map(c => {
+    const pct = Math.min(100, Math.floor(c.terkumpul / c.target_dana * 100));
+    return `<div class="card"><h2 style="margin-bottom:2px">${esc(c.judul)}</h2><p class="muted">Untuk ${esc(c.nama_santri)}${c.deadline ? ' · sampai ' + tgl(c.deadline) : ''}</p>
+      <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+      <p><b>${rp(c.terkumpul)}</b> dari ${rp(c.target_dana)} (${pct}%)</p>
+      ${hasVA(c) ? `<details class="more" style="margin-top:12px"><summary>Donasi sekarang</summary>
+        <p class="muted" style="margin-top:8px">${esc(c.bank)} · a.n. ${esc(c.nama_rekening)}</p><div class="va">${esc(c.nomor_va)}</div>${qrSvg(c.nomor_va)}
+        <p class="muted" style="margin-bottom:8px">QR berisi nomor rekening/VA saja (bukan QRIS). Simpan bukti transfer Anda. Angka terkumpul bertambah setelah dicatat Bendahara.</p>
+        <button class="btn gold" data-copy="${esc(c.nomor_va)}">Salin Nomor</button></details>`
+      : '<p><span class="badge red">Rekening belum diisi</span></p>'}</div>`;
+  }).join('') || '<div class="card muted">Belum ada campaign aktif.</div>');
+}
+
+/* ---------- Lupa password & cek pendaftaran ---------- */
+function forgotForm(){
+  openForm('Lupa Password', [{name:'email', label:'Email akun Anda', type:'email', value:''}], async v => {
+    await DB.recover(v.email);
+    return () => toast(IS_LIVE ? 'Jika email terdaftar, tautan reset akan dikirim. Tidak masuk? Hubungi Admin.' : 'Preview: email tidak benar-benar dikirim.');
+  }, 'Kirim Tautan Reset', false);
+}
+function checkRegForm(){
+  openForm('Cek Pendaftaran', [
+    {name:'nama', label:'Nama lengkap', value:''},
+    {name:'kontak', label:'No. WhatsApp atau email yang didaftarkan', value:''}
+  ], async v => {
+    const r = await DB.checkRegistration(v.nama, v.kontak);
+    const msg = {terdaftar:'Anda sudah terdaftar. Silakan masuk; jika belum punya password, hubungi Admin.',
+      menunggu:'Pendaftaran Anda sedang menunggu persetujuan Admin.',
+      tidak:'Data belum ditemukan. Periksa penulisan, atau daftar sebagai Orang Tua Asuh.'}[r];
+    return () => infoBox('Hasil Pengecekan', msg);
+  }, 'Cek', false);
+}
+function infoBox(title, msg){
+  const d = $('#dlg');
+  d.innerHTML = `<h2>${esc(title)}</h2><p style="margin-bottom:14px">${esc(msg)}</p><div class="row" style="justify-content:flex-end;margin:0"><button class="btn primary" data-close>Tutup</button></div>`;
+  d.showModal();
+}
+/* tautan reset dari email kembali ke halaman ini dengan #access_token=...&type=recovery */
+function handleRecovery(){
+  const h = new URLSearchParams(location.hash.slice(1)), token = h.get('access_token');
+  const bad = h.get('error_description'), isRec = h.get('type') === 'recovery' && token;
+  if(!bad && !isRec) return;
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  if(bad){ toast('Tautan tidak berlaku atau kedaluwarsa. Minta tautan baru.'); return; }
+  DB.logout();
+  openForm('Buat Password Baru', [{name:'baru', label:'Password baru (minimal 8 karakter)', type:'password', value:''},
+    {name:'ulang', label:'Ulangi password baru', type:'password', value:''}], async v => {
+    if(v.baru.length < 8) throw new Error('Password minimal 8 karakter.');
+    if(v.baru !== v.ulang) throw new Error('Kedua password tidak sama.');
+    await DB.setPassword(token, v.baru);
+    return () => toast('Password diganti. Silakan masuk.');
+  }, 'Simpan Password', false);
 }
 
 const isDonor = () => S.me.roles.includes('donatur') && !!S.me.kode_alias;
@@ -2739,14 +2909,14 @@ function tabs(){
   const t = [['dashboard','Laporan (Dashboard)']];
   if(canPay()) t.push(['konfirmasi','Konfirmasi Bayar']);
   if(isStaff()) t.push(['antrean','Antrean Validasi' + (n ? ' (' + n + ')' : '')]);
-  t.push(['pengeluaran','Pengeluaran'],['akademik','Akademik'],['transfer','Panduan Transfer'],['campaign','Campaign &amp; Program']);
+  t.push(['transfer','Panduan Transfer'],['campaign','Campaign &amp; Program']);
   if(isStaff()) t.push(['laporan','Kirim Laporan WA']);
   if(isAdmin()) t.push(['kelola','Kelola User']);
   return t;
 }
 
 function render(){
-  if(!S){ renderLogin(); return; }
+  if(!S){ GUEST ? renderGuest() : renderLogin(); return; }
   if(!S.me.roles.includes(UI.role)) UI.role = Object.keys(ROLES).find(r => S.me.roles.includes(r));
   if(UI.program !== 'all' && !S.programs.some(p => p.id === UI.program)) UI.program = 'all';
   if(!tabs().some(t => t[0] === UI.tab)) UI.tab = 'dashboard';
@@ -2763,12 +2933,22 @@ function render(){
         ${isAdmin() ? '<option value="__new">+ Tambah Calon Dai Baru</option>' : ''}</select></label>
       ${S.me.roles.length > 1 ? `<label>Peran<select id="roleSel">${S.me.roles.map(r => opt(r, ROLES[r], UI.role)).join('')}</select></label>` : ''}
       ${isStaff() ? `<button class="item" data-act="mask" aria-pressed="${UI.masked}">${UI.masked ? 'Tampilkan Nama' : 'Samarkan Nama (Privasi)'}</button>` : ''}
+      <button class="item" data-act="hub">Portal Menu</button>
       <button class="item" data-act="print">Cetak / Download PDF</button>
       <button class="item" data-act="logout">Keluar</button>
     </div></details>
   </div></header>
-  <nav><div>${tabs().map(t => `<button data-tab="${t[0]}" class="${UI.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div></nav>
+  <nav><div><button type="button" class="home" data-act="hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>${tabs().map(t => `<button data-tab="${t[0]}" class="${UI.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div></nav>
   <main>${VIEWS[UI.tab]()}</main>${previewBadge()}`;
+  const bar = $('nav div'), on = $('nav button.on');
+  bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+  document.querySelectorAll('.limit').forEach(el => { /* 5 item terlihat, sisanya digulir */
+    const item = el.querySelectorAll(el.dataset.rows)[4], scroller = el.querySelector('.scroll') || el;
+    scroller.style.maxHeight = item.getBoundingClientRect().bottom - scroller.getBoundingClientRect().top + (scroller.offsetHeight - scroller.clientHeight) + 1 + 'px';
+  });
+  const box = $('.matrix-box.tall'); /* tampilkan 5 baris, sisanya digulir */
+  if(box) box.style.maxHeight = [box.querySelector('thead'), ...[...box.querySelectorAll('tbody tr')].slice(0,5), box.querySelector('tfoot')]
+    .reduce((h,el) => h + el.getBoundingClientRect().height, 0) + box.offsetHeight - box.clientHeight + 1 + 'px';
 }
 
 const ribu = n => (n / 1000).toLocaleString('id-ID');
@@ -2785,6 +2965,16 @@ function programCard(p){
     <p style="margin:8px 0">Saldo <b>${rp(masuk - keluar)}</b></p>
     <button class="btn sm" data-open="${esc(p.id)}">Lihat program</button>
     ${isAdmin() ? `<button class="btn sm" data-edit-program="${esc(p.id)}">Edit</button>` : ''}</div>`;
+}
+
+/* Bagian laporan yang bisa dibuka-tutup (awalnya tertutup) */
+function foldCard(key, icon, title, info, body){
+  const open = !!UI[key];
+  return `<div class="card foldcard ${open ? 'open' : ''}"><h2><button type="button" class="foldbtn" data-fold="${key}" aria-expanded="${open}">
+    <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg></span>
+    <span class="txt"><b>${title}</b><small>${info}</small></span>
+    <span class="pill"><em>${open ? 'Tutup' : 'Buka'}</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button></h2>
+    ${open ? `<div class="foldbody">${body()}</div>` : ''}</div>`;
 }
 
 const VIEWS = {
@@ -2804,14 +2994,14 @@ const VIEWS = {
           <td><span class="badge ${d.status === 'APPROVED' ? '' : d.status === 'DITOLAK' ? 'red' : 'gold'}">${d.status === 'APPROVED' ? 'LUNAS' : esc(d.status.replace('_',' '))}</span></td></tr>`),
           'Belum ada pembayaran pada program ini.')}</div></details></div>`;
     }
-    const upd = latestUpdates();
     return `<div class="card hero">
       <span>Saldo Akhir</span><b>${rp(t.saldo)}</b>
       <div class="flow"><div><span>Pemasukan</span><strong>${rp(t.masuk)}</strong></div><div><span>Pengeluaran</span><strong>${rp(t.keluar)}</strong></div></div></div>
       ${isStaff() && t.antre ? `<div class="card row notice"><span><b>${t.antre}</b> pembayaran menunggu validasi</span><button class="btn sm primary" data-tab="antrean">Periksa</button></div>` : ''}
       ${mine}
       ${VIEWS.matriks()}
-      <div class="card"><h2>Update Akademik Terbaru</h2>${upd.map(academicItem).join('') || '<p class="muted">Belum ada update akademik.</p>'}</div>`;
+      ${VIEWS.pengeluaran()}
+      ${VIEWS.akademik()}`;
   },
 
   matriks(){
@@ -2819,42 +3009,46 @@ const VIEWS = {
     const years = [...new Set([new Date().getFullYear(), UI.year, ...S.donations.flatMap(d => d.periode_bulan || []).map(p => +p.slice(0,4))])].sort();
     const memberIds = new Set([...inScope(S.members).map(m => m.user_id), ...allocs.map(a => a.user_id)]);
     const donors = [...memberIds].map(userById).filter(Boolean).filter(u => u.kode_alias).sort((a,b) => aliasNo(a) - aliasNo(b));
+    if(UI.role === 'donatur') donors.sort((a,b) => (b.id === S.me.id) - (a.id === S.me.id));
     const cell = {};
     allocs.forEach(a => cell[a.user_id + a.periode] = (cell[a.user_id + a.periode] || 0) + a.nominal);
     const periods = MONTHS.map((_,m) => UI.year + '-' + String(m+1).padStart(2,'0'));
     const start = scope().map(p => p.mulai_periode).filter(Boolean).sort()[0] || '';
     const yearTotal = sum(allocs.filter(a => a.periode.startsWith(UI.year + '-')), a => a.nominal);
     const khusus = approved().filter(d => d.jenis === 'khusus' && String(d.tanggal_transfer).startsWith(UI.year + '-'));
-    return `<div class="card"><div class="row"><h2>Pembayaran Rutin</h2>
+    const solo = UI.role === 'donatur', shown = solo && !UI.others ? donors.filter(u => u.id === S.me.id) : donors;
+    const lain = solo ? donors.filter(u => u.id !== S.me.id).length : 0;
+    return foldCard('matOpen', 'M3 5h18v14H3zM3 10h18M9 5v14M15 5v14', 'Pembayaran Rutin', `Tahun Buku ${UI.year} · ${donors.length} donatur`, () => `
       <div class="row" style="margin:0"><label style="margin:0">Tahun Buku <select id="yearSel" style="width:auto">${years.map(y => `<option ${y === UI.year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
       <button class="btn sm" data-act="csv">Export CSV</button><button class="btn sm" data-act="print">Cetak PDF</button></div></div>
-      <div class="scroll"><table class="matrix"><thead><tr><th>Donatur</th>${MONTHS.map(m => `<th>${m}</th>`).join('')}<th>Jumlah</th>${isStaff() ? '<th>Aksi</th>' : ''}</tr></thead>
-      <tbody>${donors.map(u => `<tr class="${u.id === S.me.id && UI.role === 'donatur' ? 'me' : ''}"><td>${donorCell(u)}${u.status_aktif ? '' : ' <span class="badge red">Nonaktif</span>'}</td>
+      <div class="scroll matrix-box ${shown.length > 5 ? 'tall' : ''}"><table class="matrix"><thead><tr><th>Donatur</th>${MONTHS.map(m => `<th>${m}</th>`).join('')}<th>Jumlah</th>${isStaff() ? '<th>Aksi</th>' : ''}</tr></thead>
+      <tbody>${shown.map(u => `<tr class="${u.id === S.me.id && UI.role === 'donatur' ? 'me' : ''}"><td>${donorCell(u)}${u.status_aktif ? '' : ' <span class="badge red">Nonaktif</span>'}</td>
         ${periods.map(p => cell[u.id+p] ? `<td class="paid" title="${rp(cell[u.id+p])}" aria-label="${rp(cell[u.id+p])}">${cell[u.id+p] === u.komitmen_bulanan ? '✓' : ribu(cell[u.id+p])}</td>` : `<td class="${p < start ? 'off' : ''}">-</td>`).join('')}
         <td><b>${ribu(sum(periods, p => cell[u.id+p] || 0))}</b></td>
-        ${isStaff() ? `<td>${u.status_aktif ? `<button class="btn sm" data-remind="${esc(u.id)}" aria-label="Reminder Private">Ingatkan</button>` : '-'}</td>` : ''}</tr>`).join('') || '<tr><td colspan="14">Belum ada peserta.</td></tr>'}</tbody>
-      <tfoot><tr><td>Total</td>${periods.map(p => `<td>${ribu(sum(donors, u => cell[u.id+p] || 0))}</td>`).join('')}<td>${ribu(yearTotal)}</td>${isStaff() ? '<td></td>' : ''}</tr></tfoot></table></div>
-      <p class="muted" style="margin-top:8px">✓ lunas sesuai komitmen · angka dalam ribuan Rupiah · abu-abu: sebelum program dimulai.<br> Donasi khusus/insidental ${UI.year}: ${rp(sum(khusus, d => d.nominal))} (di luar matriks rutin).</p></div>`;
+        ${isStaff() ? `<td>${u.status_aktif ? `<button class="btn sm" data-remind="${esc(u.id)}" aria-label="Reminder Private">Ingatkan</button>` : '-'}</td>` : ''}</tr>`).join('') || `<tr><td colspan="14">${lain ? 'Anda belum tercatat di program ini.' : 'Belum ada peserta.'}</td></tr>`}</tbody>
+      <tfoot><tr><td>${solo && !UI.others ? 'Total semua' : 'Total'}</td>${periods.map(p => `<td>${ribu(sum(donors, u => cell[u.id+p] || 0))}</td>`).join('')}<td>${ribu(yearTotal)}</td>${isStaff() ? '<td></td>' : ''}</tr></tfoot></table></div>
+      ${lain ? `<button type="button" class="btn sm matrix-toggle" data-act="others" aria-expanded="${!!UI.others}">${UI.others ? '▴ Sembunyikan donatur lain' : '▾ Tampilkan donatur lain (' + lain + ')'}</button>` : ''}
+      <p class="muted" style="margin-top:8px">✓ lunas sesuai komitmen · angka dalam ribuan Rupiah · abu-abu: sebelum program dimulai.<br> Donasi khusus/insidental ${UI.year}: ${rp(sum(khusus, d => d.nominal))} (di luar matriks rutin).</p>`);
   },
 
   pengeluaran(){
     const rows = inScope(S.expenses).slice().sort((a,b) => b.tanggal.localeCompare(a.tanggal));
     const full = UI.role !== 'donatur';
-    return `<div class="card"><div class="row"><h2>Rincian Pengeluaran · ${rp(sum(rows, e => e.nominal))}</h2>
-      ${isStaff() ? '<button class="btn primary sm" data-act="addExpense">+ Catat Pengeluaran</button>' : ''}</div>
-      ${table(['Tanggal','Program','Kategori','#Nominal','Keterangan', ...(full ? ['Penerima','Bukti','Status'] : ['Status'])], rows.map(e => `<tr>
+    return foldCard('expOpen', HUB.pengeluaran[1], 'Laporan Pengeluaran', `${rp(sum(rows, e => e.nominal))} · ${rows.length} transaksi`, () => `
+      ${isStaff() ? '<div class="row"><button class="btn primary sm" data-act="addExpense">+ Catat Pengeluaran</button></div>' : ''}
+      <div class="${rows.length > 5 ? 'limit' : ''}" data-rows="tbody tr">${table(['Tanggal','Program','Kategori','#Nominal','Keterangan', ...(full ? ['Penerima','Bukti','Status'] : ['Status'])], rows.map(e => `<tr>
         <td style="white-space:nowrap">${tgl(e.tanggal)}</td><td>${esc(S.programs.find(p => p.id === e.program_id)?.nama_santri)}</td>
         <td>${esc(e.kategori)}</td><td class="num">${rp(e.nominal)}</td><td>${esc(e.keterangan)}</td>
         ${full ? `<td>${esc(e.penerima || '-')}</td><td>${fileLink(e.bukti_url)}</td>` : ''}
         <td><span class="badge ${e.status_talangan === 'TALANGAN_BDI' ? 'gold' : ''}">${e.status_talangan === 'TALANGAN_BDI' ? 'Talangan BDI' : e.status_talangan === 'REIMBURSED' ? 'Reimbursed' : 'Langsung'}</span>
-        ${isStaff() && e.status_talangan === 'TALANGAN_BDI' ? `<br><button class="btn sm" data-reimburse="${esc(e.id)}" style="margin-top:4px">Tandai diganti</button>` : ''}</td></tr>`))}</div>`;
+        ${isStaff() && e.status_talangan === 'TALANGAN_BDI' ? `<br><button class="btn sm" data-reimburse="${esc(e.id)}" style="margin-top:4px">Tandai diganti</button>` : ''}</td></tr>`))}</div>`);
   },
 
   akademik(){
     const rows = inScope(S.updates).slice().sort((a,b) => b.tanggal_update.localeCompare(a.tanggal_update));
-    return `<div class="card"><div class="row"><h2>Laporan Akademik</h2>
-      ${isAdmin() ? '<button class="btn primary sm" data-act="addUpdate">+ Update Akademik</button>' : ''}</div>
-      ${rows.map(academicItem).join('') || '<p class="muted">Belum ada update akademik.</p>'}</div>`;
+    return foldCard('akdOpen', HUB.akademik[1], 'Laporan Akademik', rows.length ? `${rows.length} update · terbaru ${tgl(rows[0].tanggal_update)}` : 'Belum ada update', () => `
+      ${isAdmin() ? '<div class="row"><button class="btn primary sm" data-act="addUpdate">+ Update Akademik</button></div>' : ''}
+      <div class="${rows.length > 5 ? 'limit' : ''}" data-rows=":scope > div">${rows.map(academicItem).join('') || '<p class="muted">Belum ada update akademik.</p>'}</div>`);
   },
 
   transfer(){
@@ -2879,7 +3073,8 @@ const VIEWS = {
   konfirmasi(){
     const pay = UI.pay, self = UI.role === 'donatur' || !isStaff();
     const donors = self ? [S.me] : S.users.filter(u => u.kode_alias && u.status_aktif).sort((a,b) => aliasNo(a) - aliasNo(b));
-    if(!donors.some(u => u.id === pay.user)) pay.user = donors[0]?.id;
+    const jamaah = !self && pay.jenis === 'khusus';
+    if(!(jamaah && pay.user === 'jamaah') && !donors.some(u => u.id === pay.user)) pay.user = donors[0]?.id;
     const progs = activePrograms().filter(hasVA);
     if(!progs.some(p => p.id === pay.program)) pay.program = (progs.find(p => p.id === UI.program) || progs.find(p => S.members.some(m => m.user_id === pay.user && m.program_id === p.id)) || progs[0])?.id;
     if(!pay.program) return '<div class="card muted">Belum ada program dengan rekening yang lengkap.</div>';
@@ -2889,7 +3084,7 @@ const VIEWS = {
     const opt = (v,t,sel) => `<option value="${esc(v)}" ${String(v) === String(sel) ? 'selected' : ''}>${esc(t)}</option>`;
     const y = new Date().getFullYear();
     return `<form class="card" id="payForm" style="max-width:720px"><h2>Konfirmasi / Lapor Pembayaran</h2>
-      <label>Donatur<select name="user">${donors.map(u => opt(u.id, who(u), pay.user)).join('')}</select></label>
+      <label>Donatur<select name="user">${donors.map(u => opt(u.id, who(u), pay.user)).join('')}${jamaah ? opt('jamaah', 'Jamaah (tanpa akun)', pay.user) : ''}</select></label>
       <label>Program Calon Dai<select name="program">${progs.map(x => opt(x.id, x.nama_santri, pay.program)).join('')}</select></label>
       <p class="muted" style="margin:-4px 0 10px">Transfer ke ${esc(p.bank)} <b>${esc(p.nomor_va)}</b> a.n. ${esc(p.nama_rekening)}</p>
       <label>Jenis<select name="jenis">${opt('rutin','Iuran Rutin Bulanan',pay.jenis)}${opt('khusus','Donasi Khusus / Insidental',pay.jenis)}</select></label>
@@ -2918,7 +3113,8 @@ const VIEWS = {
 
   campaign(){
     const list = inScope(S.campaigns).slice().sort((a,b) => a.status.localeCompare(b.status));
-    return `<div class="row"><h2>Campaign Fundraising Khusus</h2>${isStaff() ? '<button class="btn primary sm" data-act="addCampaign">+ Campaign Baru</button>' : ''}</div>
+    return `${foldCard('cmpOpen', HUB.campaign[1], 'Campaign Fundraising Khusus', `${list.length} campaign · ${list.filter(c => c.status === 'Aktif').length} aktif`, () => `<div class="row"><span><button class="btn sm" data-copy="${PUBLIC_URL}#campaign">Salin Link Jamaah</button>
+      ${isStaff() ? '<button class="btn primary sm" data-act="addCampaign">+ Campaign Baru</button>' : ''}</span></div>
       <div class="grid">${list.map(c => {
         const got = collected(c), pct = Math.min(100, Math.floor(got / c.target_dana * 100));
         const days = c.deadline ? Math.ceil((new Date(c.deadline + 'T23:59:59') - new Date()) / 864e5) : null;
@@ -2928,41 +3124,48 @@ const VIEWS = {
           <p><b>${rp(got)}</b> dari ${rp(c.target_dana)} (${pct}%)</p>
           ${c.status === 'Aktif' && canPay() ? `<button class="btn gold sm" data-join="${esc(c.id)}">Ikut Donasi</button>` : ''}
           ${isStaff() ? `<button class="btn sm" data-campaign="${esc(c.id)}">Edit / Ubah Status</button>` : ''}</div>`;
-      }).join('') || '<p class="muted">Belum ada campaign untuk program ini.</p>'}</div>
-      <div class="row"><h2>Program Calon Dai</h2>${isAdmin() ? '<button class="btn sm" data-act="addProgram">+ Tambah Calon Dai Baru</button>' : ''}</div>
-      <div class="grid">${scope().map(programCard).join('') || '<p class="muted">Belum ada program aktif.</p>'}</div>
-      <div class="card"><h2>Ingin Mengajak Orang Tua Asuh Baru?</h2><button class="btn primary" data-act="register">Daftar Menjadi Orang Tua Asuh</button></div>`;
+      }).join('') || '<p class="muted">Belum ada campaign untuk program ini.</p>'}</div>`)}
+      ${foldCard('prgOpen', HUB.akademik[1], 'Program Calon Dai', `${scope().length} program`, () => `${isAdmin() ? '<div class="row"><button class="btn sm" data-act="addProgram">+ Tambah Calon Dai Baru</button></div>' : ''}
+      <div class="grid">${scope().map(programCard).join('') || '<p class="muted">Belum ada program aktif.</p>'}</div>`)}
+      ${foldCard('joinOpen', HUB.kelola[1], 'Ajak Orang Tua Asuh Baru', 'Formulir pendaftaran', () => `<p style="margin-bottom:10px">Ingin mengajak Orang Tua Asuh baru?</p><button class="btn primary" data-act="register">Daftar Menjadi Orang Tua Asuh</button>`)}`;
   },
 
   laporan(){
     const text = reportText();
     return `<div class="card" style="max-width:720px"><h2>Kirim Laporan WA</h2><p class="muted">Untuk ${UI.program === 'all' ? 'ringkasan gabungan' : esc(scope()[0]?.nama_santri)}. Teks boleh disunting sebelum dikirim.</p>
-      ${waBox('', text)}<p class="muted">Di WhatsApp, pilih grup tujuan setelah aplikasi terbuka.</p></div>`;
+      ${waBox('', text)}<p class="muted">Di WhatsApp, pilih grup tujuan setelah aplikasi terbuka.</p></div>
+      ${isAdmin() ? `<div style="max-width:720px">${foldCard('tplOpen', 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z', 'Template Pesan', S.waTemplate ? 'Template buatan Admin sedang dipakai' : 'Template bawaan sedang dipakai', () => `
+        <p class="muted">Ubah kalimatnya lalu simpan untuk dipakai seterusnya. Kata dalam {kurung} diisi otomatis; ketuk untuk menyisipkan.</p>
+        <div class="chips">${WA_FIELDS.map(k => `<button type="button" class="btn sm" data-field="${k}">{${k}}</button>`).join('')}</div>
+        <textarea id="tplText" rows="16" aria-label="Template pesan">${esc(S.waTemplate || WA_TEMPLATE)}</textarea>
+        <div class="row" style="justify-content:flex-end;margin:10px 0 0"><button type="button" class="btn" data-act="tplReset">Kembalikan Bawaan</button>
+        <button type="button" class="btn primary" data-act="tplSave">Simpan Template</button></div>`)}</div>` : ''}`;
   },
 
   kelola(){
     const fresh = S.registrations.filter(r => r.status === 'BARU');
-    const subs = [['users','Daftar User'],['calon','Calon Donatur Baru (' + fresh.length + ')'],['audit','Riwayat Aktivitas (Audit Log)']];
-    const bar = `<div class="sub">${subs.map(x => `<button class="btn sm ${UI.sub === x[0] ? 'primary' : ''}" data-sub="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+    const subs = [['users','Daftar User',HUB.kelola[1],S.users.length],['calon','Calon Donatur Baru','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-1a6 6 0 0 1 12 0v1M19 8v6m-3-3h6',fresh.length],['audit','Riwayat Aktivitas',HUB.antrean[1],S.audit.length]];
+    const bar = `<div class="tabbar" role="tablist" aria-label="Kelola User">${subs.map(x => `<button type="button" role="tab" aria-selected="${UI.sub === x[0]}" data-sub="${x[0]}">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[2]}"/></svg><i>${x[3]}</i></span><span>${x[1]}</span></button>`).join('')}</div>`;
     const hide = '<span class="muted">disamarkan</span>';
-    if(UI.sub === 'calon') return bar + `<div class="card"><h2>Calon Donatur Baru</h2>${table(['Tanggal','Nama','No. WA','Program','#Komitmen','Status'], S.registrations.map(r => `<tr>
+    if(UI.sub === 'calon') return bar + `<div class="card"><h2>Calon Donatur Baru</h2><div class="${S.registrations.length > 5 ? 'limit' : ''}" data-rows="tbody tr">${table(['Tanggal','Nama','No. WA','Program','#Komitmen','Status'], S.registrations.map(r => `<tr>
       <td>${tgl(String(r.created_at).slice(0,10))}</td><td>${UI.masked ? hide : esc(r.nama)}</td><td>${UI.masked ? hide : esc(r.no_wa)}</td>
       <td>${esc(S.programs.find(p => p.id === r.program_id)?.nama_santri)}</td><td class="num">${rp(r.komitmen_bulanan)}</td>
-      <td>${r.status === 'BARU' ? `<button class="btn sm primary" data-reg-user="${esc(r.id)}">Buat Akun</button> <button class="btn sm" data-reg-reject="${esc(r.id)}">Tolak</button>` : `<span class="badge ${r.status === 'DITOLAK' ? 'red' : ''}">${esc(r.status)}</span>`}</td></tr>`), 'Belum ada pendaftar.')}</div>`;
-    if(UI.sub === 'audit') return bar + `<div class="card"><h2>Riwayat Aktivitas</h2>${table(['Waktu','Pelaku','Aksi','Detail'], S.audit.map(a => `<tr>
+      <td>${r.status === 'BARU' ? `<button class="btn sm primary" data-reg-user="${esc(r.id)}">Buat Akun</button> <button class="btn sm" data-reg-reject="${esc(r.id)}">Tolak</button>` : `<span class="badge ${r.status === 'DITOLAK' ? 'red' : ''}">${esc(r.status)}</span>`}</td></tr>`), 'Belum ada pendaftar.')}</div></div>`;
+    if(UI.sub === 'audit') return bar + `<div class="card"><h2>Riwayat Aktivitas</h2><div class="${S.audit.length > 5 ? 'limit' : ''}" data-rows="tbody tr">${table(['Waktu','Pelaku','Aksi','Detail'], S.audit.map(a => `<tr>
       <td style="white-space:nowrap">${new Date(a.timestamp).toLocaleString('id-ID')}</td><td>${a.actor_id ? esc(who(userById(a.actor_id))) : 'Publik'}</td>
-      <td>${esc(a.aksi)}</td><td>${esc(a.detail)}</td></tr>`), 'Belum ada perubahan.')}</div>`;
+      <td>${esc(a.aksi)}</td><td>${esc(a.detail)}</td></tr>`), 'Belum ada perubahan.')}</div></div>`;
     const list = S.users.slice().sort((a,b) => aliasNo(a) - aliasNo(b));
     return bar + `<div class="card"><div class="row"><h2>Daftar Pengguna</h2><button class="btn primary sm" data-act="addUser">+ Tambah User</button></div>
       ${IS_LIVE ? '<p class="muted">Agar bisa login, buat akun dengan email yang sama di Supabase (Authentication).</p>' : ''}
-      ${table(['Kode Alias','Nama Asli','No. WA','Peran','Program Diikuti','#Komitmen/Bln','Status','Aksi'], list.map(u => `<tr>
+      <div class="freeze ${list.length > 5 ? 'limit' : ''}" data-rows="tbody tr">${table(['Kode Alias','Nama Asli','No. WA','Peran','Program Diikuti','#Komitmen/Bln','Status','Aksi'], list.map(u => `<tr>
         <td><b>${esc(u.kode_alias || '-')}</b></td><td>${UI.masked ? hide : esc(u.nama_asli)}</td><td>${UI.masked ? hide : esc(u.no_wa || '-')}</td>
         <td>${u.roles.map(r => `<span class="badge">${ROLES[r]}</span>`).join(' ')}</td>
         <td>${S.members.filter(m => m.user_id === u.id).map(m => esc(S.programs.find(p => p.id === m.program_id)?.nama_santri)).join(', ') || '-'}</td>
         <td class="num">${u.kode_alias ? rp(u.komitmen_bulanan) : '-'}</td>
         <td><span class="badge ${u.status_aktif ? '' : 'red'}">${u.status_aktif ? 'Aktif' : 'Nonaktif'}</span></td>
         <td style="white-space:nowrap"><button class="btn sm" data-edit-user="${esc(u.id)}">Edit User</button>
-          ${u.id === S.me.id ? '' : `<button class="btn sm" data-toggle-user="${esc(u.id)}">${u.status_aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`}</td></tr>`))}</div>`;
+          ${u.id === S.me.id ? '' : `<button class="btn sm" data-toggle-user="${esc(u.id)}">${u.status_aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`}</td></tr>`))}</div></div>`;
   }
 };
 
@@ -2981,10 +3184,10 @@ function field(f){
   if(f.type === 'file') return `<label>${f.label}<input type="file" name="${f.name}" accept="image/png,image/jpeg,application/pdf"></label>`;
   return `<label>${f.label}<input type="${f.type || 'text'}" ${attr} value="${esc(f.value)}" ${f.type === 'number' ? 'min="0" step="1"' : ''}></label>`;
 }
-function openForm(title, fields, onSave){
+function openForm(title, fields, onSave, okLabel = 'Simpan', reload = true){
   const d = $('#dlg');
   d.innerHTML = `<form><h2>${title}</h2>${fields.map(field).join('')}
-    <div class="row" style="justify-content:flex-end;margin:8px 0 0"><button type="button" class="btn" data-close>Batal</button><button class="btn primary">Simpan</button></div></form>`;
+    <div class="row" style="justify-content:flex-end;margin:8px 0 0"><button type="button" class="btn" data-close>Batal</button><button class="btn primary">${okLabel}</button></div></form>`;
   d.querySelector('[data-close]').onclick = () => d.close();
   d.querySelector('form').onsubmit = async ev => {
     ev.preventDefault();
@@ -2993,7 +3196,7 @@ function openForm(title, fields, onSave){
       : f.type === 'file' ? (fd.get(f.name)?.size ? fd.get(f.name) : null)
       : f.type === 'number' ? Number(fd.get(f.name)) : String(fd.get(f.name)).trim());
     const btn = ev.target.querySelector('.primary'); btn.disabled = true;
-    try{ const after = await onSave(v); d.close(); await refresh(); toast('Tersimpan.'); if(typeof after === 'function') after(); }
+    try{ const after = await onSave(v); d.close(); if(reload){ await refresh(); toast('Tersimpan.'); } if(typeof after === 'function') after(); }
     catch(e){ toast(e.message); btn.disabled = false; }
   };
   d.showModal();
@@ -3185,7 +3388,25 @@ function waModal(title, phone, text, extra='', label){
   if(!d.open) d.showModal();
 }
 
-function reportText(){
+/* Template pesan laporan; kata dalam {kurung} diisi otomatis dari data */
+const WA_TEMPLATE = `📢 *LAPORAN KEUANGAN*
+_Program Orang Tua Asuh – {program}_
+
+💰 *Ringkasan Saldo (Update {tanggal}):*
+- Pemasukan: {pemasukan}
+- Pengeluaran: {pengeluaran}
+- Saldo Akhir: {saldo}
+
+📌 _Informasi Akademik_
+{akademik}
+
+📌 _Informasi Pembayaran_
+Pembayaran selanjutnya dapat dilakukan secara bertahap sampai bulan berjalan atau dilunasi sampai tutup tahun ke rekening berikut:
+{rekening}
+
+Kami mengucapkan jazakumullahu khairan atas partisipasi dan dukungan Bapak-bapak semua dalam program ini. Semoga menjadi amal jariyah yang terus mengalir. 🤲`;
+const WA_FIELDS = ['program','tanggal','pemasukan','pengeluaran','saldo','akademik','rekening'];
+function reportText(template = S.waTemplate || WA_TEMPLATE){
   const t = totals(), progs = scope(), combined = UI.program === 'all';
   const listed = progs.filter(p => hasVA(p) || !combined);
   const akademik = listed.map(p => {
@@ -3193,22 +3414,20 @@ function reportText(){
     return (combined ? '*' + p.nama_santri + '*: ' : '') + (u ? u.judul + '. ' + u.isi_laporan : 'Belum ada update akademik.');
   }).join('\n');
   const rek = listed.map(p => (combined ? p.nama_santri + ': ' : '') + (hasVA(p) ? `${p.bank} *${p.nomor_va}* (a.n. ${p.nama_rekening})` : 'Rekening belum diisi, mohon tidak mentransfer dahulu.')).join('\n');
-  return `📢 *LAPORAN KEUANGAN*
-_Program Orang Tua Asuh – ${combined ? 'Gabungan ' + listed.map(p => p.nama_santri).join(', ') : progs[0]?.nama_santri}_
-
-💰 *Ringkasan Saldo (Update ${tgl(today())}):*
-- Pemasukan: ${rp(t.masuk)}
-- Pengeluaran: ${rp(t.keluar)}
-- Saldo Akhir: ${rp(t.saldo)}
-
-📌 _Informasi Akademik_
-${akademik}
-
-📌 _Informasi Pembayaran_
-Pembayaran selanjutnya dapat dilakukan secara bertahap sampai bulan berjalan atau dilunasi sampai tutup tahun ke rekening berikut:
-${rek}
-
-Kami mengucapkan jazakumullahu khairan atas partisipasi dan dukungan Bapak-bapak semua dalam program ini. Semoga menjadi amal jariyah yang terus mengalir. 🤲`;
+  const isi = {program:combined ? 'Gabungan ' + listed.map(p => p.nama_santri).join(', ') : progs[0]?.nama_santri,
+    tanggal:tgl(today()), pemasukan:rp(t.masuk), pengeluaran:rp(t.keluar), saldo:rp(t.saldo), akademik, rekening:rek};
+  return template.replace(/\{(\w+)\}/g, (m,k) => WA_FIELDS.includes(k) ? isi[k] : m);
+}
+async function saveTemplate(text){
+  if(!isAdmin()) return;
+  if(text !== null){
+    if(!text.trim()){ toast('Template tidak boleh kosong.'); return; }
+    const salah = (text.match(/\{\w+\}/g) || []).find(m => !WA_FIELDS.includes(m.slice(1,-1)));
+    if(salah){ toast('Isian otomatis ' + salah + ' tidak dikenal.'); return; }
+    if(text === WA_TEMPLATE) text = null;
+  }
+  try{ await DB.saveTemplate(text); S.waTemplate = text; render(); toast(text === null ? 'Template bawaan dipakai.' : 'Template tersimpan.'); }
+  catch(e){ toast(e.message); }
 }
 
 function reminderModal(userId, programId){
@@ -3275,13 +3494,13 @@ document.addEventListener('submit', async ev => {
   if(file.size > 5e6){ toast('Ukuran bukti maksimal 5 MB.'); return; }
   btn.disabled = true;
   try{
-    const user = fd.get('user'), program = fd.get('program');
-    const row = {user_id:user, program_id:program, jenis, periode_bulan:periode, nominal, tanggal_transfer:fd.get('tanggal'),
+    const user = fd.get('user'), program = fd.get('program'), tamu = user === 'jamaah' && jenis === 'khusus' && isStaff();
+    const row = {user_id:tamu ? null : user, program_id:program, jenis, periode_bulan:periode, nominal, tanggal_transfer:fd.get('tanggal'),
       campaign_id: jenis === 'khusus' ? fd.get('campaign') || null : null,
       bukti_url: await DB.upload(file, 'bukti-transfer/' + user), status:'MENUNGGU_VALIDASI', catatan_donatur:String(fd.get('catatan')).trim()};
     await DB.save('donations', row);
     const text = `Assalamu'alaikum Bendahara, saya sudah transfer untuk program ${S.programs.find(p => p.id === program).nama_santri}.
-Kode: ${userById(user).kode_alias}
+Kode: ${userById(user)?.kode_alias || 'Jamaah'}
 Periode: ${periodText(row)}
 Nominal: ${rp(nominal)}
 Mohon divalidasi. Jazakumullahu khairan.`;
@@ -3370,7 +3589,43 @@ async function toggleUser(id){
   try{ await DB.save('users', {...u, status_aktif:!u.status_aktif}); await refresh(); toast('Status diperbarui. Riwayat pembayaran tetap tersimpan.'); }
   catch(e){ toast(e.message); }
 }
+/* ---------- Portal menu ---------- */
+const HUB = {
+  dashboard:['Saldo, iuran, pengeluaran, akademik','M4 20V10m6 10V4m6 16v-7m4 7H2'],
+  konfirmasi:['Lapor transfer dan unggah bukti','M20 6 9 17l-5-5'],
+  antrean:['Periksa setoran yang masuk','M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0'],
+  pengeluaran:['Penggunaan dana dan nota','M3 7h18v12H3zM3 11h18M7 15h4'],
+  akademik:['Perkembangan belajar santri','M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'],
+  transfer:['Nomor VA, QR, dan cara bayar','M4 8h14l-4-4M20 16H6l4 4'],
+  campaign:['Galang dana dan program dai','M4 10v4h3l9 5V5l-9 5zM19 9v6'],
+  laporan:['Susun pesan laporan WhatsApp','M21 4 3 11l7 3 3 7zM10 14l5-5'],
+  kelola:['Atur akun, peran, dan alias','M16 20v-2a4 4 0 0 0-8 0v2M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 20v-2a3 3 0 0 0-2-3M4 20v-2a3 3 0 0 1 2-3']
+};
+function hubFilters(){
+  const mine = new Set(S.members.filter(m => m.user_id === S.me.id).map(m => m.program_id));
+  const opt = (v, label, sel) => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(label)}</option>`;
+  return `<div class="hubfilters"><label>Program yang dibuka<select id="hubProg">${opt('all','Semua Program (Gabungan)',UI.program)}
+    ${S.programs.map(p => opt(p.id, p.nama_santri + (p.status_program === 'Aktif' ? '' : ' (Lulus)') + (mine.has(p.id) ? ' · diikuti' : ''), UI.program)).join('')}</select></label>
+    <label>Masuk sebagai<select id="hubRole">${S.me.roles.map(r => opt(r, ROLES[r], UI.role)).join('')}</select></label></div>`;
+}
+function openHub(){
+  if(!S) return;
+  const d = $('#dlg'), list = tabs();
+  const main = list.some(t => t[0] === 'antrean') && totals().antre ? 'antrean' : list.some(t => t[0] === 'konfirmasi') && UI.role === 'donatur' ? 'konfirmasi' : 'dashboard';
+  const name = UI.masked ? (S.me.kode_alias || ROLES[UI.role]) : S.me.nama_asli;
+  d.className = 'hub';
+  d.innerHTML = `<div class="hubhead"><button type="button" class="x" data-close aria-label="Tutup">×</button>
+      <span>Assalamu'alaikum,</span><h2>${esc(name)}</h2>
+      </div>
+    <div class="hubbody">${hubFilters()}
+    <p>Mau membuka menu apa?</p><div class="tiles">${list.map((t,i) => `<button type="button" class="tile ${t[0] === main ? 'main' : ''}" data-tab="${t[0]}" data-hubgo ${t[0] === main ? 'autofocus' : ''} style="animation-delay:${i*35}ms">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HUB[t[0]][1]}"/></svg><b>${t[1]}</b><small>${HUB[t[0]][0]}</small></button>`).join('')}</div></div>`;
+  if(!d.open) d.showModal();
+}
+$('#dlg').addEventListener('close', () => $('#dlg').className = '');
+
 function openDeepLink(){
+  if(S && guestHash()){ UI.tab = 'campaign'; render(); }
   const m = location.hash.match(/^#transfer-(.+)$/);
   if(S && m && S.programs.some(p => p.id === m[1])){ UI.program = m[1]; UI.tab = 'transfer'; render(); }
 }
@@ -3435,9 +3690,12 @@ document.addEventListener('submit', async ev => {
   const f = ev.target;
   try{
     await DB.login(f.elements.user.value.trim(), f.elements.pin.value);
-    Object.assign(UI, {role:null, program:'all', tab:'dashboard', masked:false, sub:'users', pay:{}});
+    const as = f.elements.as.value;
+    Object.assign(UI, {role:as || null, program:'all', tab:'dashboard', masked:false, matOpen:false, tplOpen:false, others:false, expOpen:false, akdOpen:false, cmpOpen:false, prgOpen:false, joinOpen:false, sub:'users', pay:{}});
     await refresh();
+    if(S && as && !S.me.roles.includes(as)) toast('Akun ini belum terdaftar sebagai ' + ROLES[as] + '. Ditampilkan sesuai peran akun.');
     openDeepLink();
+    if(S && !guestHash()) openHub();
   }catch(e){ toast(e.message); }
 });
 document.addEventListener('click', ev => {
@@ -3448,6 +3706,7 @@ document.addEventListener('change', ev => {
   if(id === 'programSel'){ if(value === '__new'){ render(); programForm(); return; } UI.program = value; }
   else if(id === 'roleSel') UI.role = value;
   else if(id === 'yearSel') UI.year = +value;
+  else if(id === 'hubProg' || id === 'hubRole'){ UI[id === 'hubProg' ? 'program' : 'role'] = value; render(); openHub(); $('#' + id).focus(); return; }
   else if(ev.target.closest('#payForm')){ payChanged(ev.target.name); return; }
   else if(id === 'printMode'){ showReport(value === 'internal'); return; }
   else return;
@@ -3458,6 +3717,17 @@ document.addEventListener('click', async ev => {
   const d = b.dataset;
   if('close' in d){ $('#dlg').close(); return; }
   if(d.act === 'register'){ registerForm(); return; }
+  if(d.act === 'hub'){ /* tombol Home & menu */ document.querySelector('.menu').open = false; openHub(); return; }
+  if('hubgo' in d) $('#dlg').close();
+  if(d.fold){ UI[d.fold] = !UI[d.fold]; render(); $(`[data-fold="${d.fold}"]`).focus(); return; }
+  if(d.field){ const t = $('#tplText'); t.setRangeText('{' + d.field + '}', t.selectionStart, t.selectionEnd, 'end'); t.focus(); return; }
+  if(d.act === 'tplSave'){ saveTemplate($('#tplText').value); return; }
+  if(d.act === 'tplReset'){ openForm('Kembalikan template bawaan?', [], async () => { await DB.saveTemplate(null); S.waTemplate = null; return () => { render(); toast('Template bawaan dipakai.'); }; }, 'Kembalikan', false); return; }
+  if(d.act === 'others'){ UI.others = !UI.others; render(); $('[data-act="others"]').focus(); return; }
+  if(d.act === 'forgot'){ forgotForm(); return; }
+  if(d.act === 'checkReg'){ checkRegForm(); return; }
+  if(d.act === 'guest'){ GUEST = true; render(); return; }
+  if(d.act === 'guestExit'){ GUEST = false; if(guestHash()) try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} render(); return; }
   if(d.act === 'print'){ showReport(false); return; }
   if(d.act === 'printClose'){ closeReport(); return; }
   if(d.act === 'printNow'){ window.print(); return; }
@@ -3499,7 +3769,8 @@ document.addEventListener('click', async ev => {
   else if(d.act === 'addUpdate') updateForm();
   else if(d.act === 'addUser') userForm();
 });
-refresh().then(openDeepLink);
+window.addEventListener('hashchange', () => { if(!S){ GUEST = guestHash(); render(); } });
+refresh().then(openDeepLink).then(handleRecovery);
 </script>
 </body>
 </html>
