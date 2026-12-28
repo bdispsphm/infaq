@@ -112,20 +112,22 @@ nav button.home svg{color:#B45309}
 .share.wa span{background:#128C4A}.share.ig span{background:linear-gradient(135deg,#B45309,#BE185D,#6D28D9)}.share.fb span{background:#1D4ED8}.share.mail span{background:#062C22}
 .portal{min-height:100vh}
 .pwrap{max-width:1040px;margin:auto;padding:0 18px}
-.phero{background:radial-gradient(120% 90% at 85% 0%,#0B7A5A 0%,transparent 60%),linear-gradient(150deg,#065F46,#062C22);color:#fff;padding:16px 0 66px;border-radius:0 0 34px 34px;border-bottom:4px solid #D4A72C}
+.phero{background:radial-gradient(120% 90% at 85% 0%,#0B7A5A 0%,transparent 60%),linear-gradient(150deg,#065F46,#062C22);color:#fff;padding:10px 0 52px;border-radius:0 0 34px 34px;border-bottom:4px solid #D4A72C}
 .ptop{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px}
 .ptop img{height:38px}
 .ptop span{flex:1}
 .pout{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 14px;font:inherit;font-size:12px;cursor:pointer}
-.salam{margin:26px 0 0;color:#A7C4BA;font-size:14px}
-.phero h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:2px 0 6px}
-.who{margin:0;color:#D7E7E0;font-size:14px}
+.idline{display:flex;align-items:baseline;gap:6px;margin-top:10px;white-space:nowrap;min-width:0}
+.salam{color:#A7C4BA;font-size:13px}
+.phero h1{font-size:16px;margin:0;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.who{margin:0;color:#D7E7E0;font-size:12.5px}
 .who b{color:#FCD34D}
-.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+@media (max-width:520px){.salam{display:none}}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .pstats div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;min-width:0}
 .pstats span{display:block;font-size:11px;color:#A7C4BA}
 .pstats b{font-size:clamp(12.5px,3vw,20px);font-variant-numeric:tabular-nums;white-space:nowrap}
-.pbody{margin-top:-40px;padding-bottom:40px}
+.pbody{margin-top:-38px;padding-bottom:40px}
 .hubfilters{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(6,44,34,.12)}
 .pbody h2{margin:24px 0 12px}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -142,11 +144,11 @@ nav button.home svg{color:#B45309}
 @keyframes tilein{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.tile{animation:none;transition:none}}
 .fancy{background:var(--card);border:1px solid var(--line);border-radius:24px;margin-bottom:14px;overflow:hidden;box-shadow:0 6px 20px rgba(6,44,34,.1)}
-.fancy summary{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px 14px;padding:18px;cursor:pointer;list-style:none;color:#fff;background:radial-gradient(130% 120% at 90% 0%,#0B7A5A 0%,transparent 60%),linear-gradient(140deg,#065F46,#062C22)}
-.fancy summary::-webkit-details-marker{display:none}
-.fancy summary:focus-visible{outline:3px solid #D4A72C;outline-offset:-4px}
+.fancy>summary{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px 14px;padding:18px;cursor:pointer;list-style:none;color:#fff;background:radial-gradient(130% 120% at 90% 0%,#0B7A5A 0%,transparent 60%),linear-gradient(140deg,#065F46,#062C22)}
+.fancy>summary::-webkit-details-marker{display:none}
+.fancy>summary:focus-visible{outline:3px solid #D4A72C;outline-offset:-4px}
 .fico{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:#FCD34D;color:#062C22;align-self:start}
-.fico svg,.rule>span svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ftxt{display:flex;flex-direction:column;gap:3px;min-width:0}
 .ftxt em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FCD34D}
 .ftxt b{font-size:clamp(17px,4.4vw,23px);line-height:1.25}
@@ -156,9 +158,9 @@ nav button.home svg{color:#B45309}
 .fbtn .tutup,.fancy[open] .fbtn .buka{display:none}
 .fancy[open] .fbtn .tutup{display:inline}
 .fancy[open] .fbtn svg{transform:rotate(180deg)}
-@media (min-width:640px){.fancy summary{grid-template-columns:auto 1fr auto}.fbtn{grid-column:auto;padding:10px 18px}}
+@media (min-width:640px){.fancy>summary{grid-template-columns:auto 1fr auto}.fbtn{grid-column:auto;padding:10px 18px}}
 .fbody{padding:18px;animation:foldin .25s ease}
-.fbody section{margin-top:20px}.fbody h3{margin:0 0 8px;color:var(--green)}
+.fbody h3{margin:0 0 8px;color:var(--green)}
 .fbody p{margin:0 0 8px;line-height:1.6}.fbody .lead{font-size:15.5px;font-weight:600}
 .fbody .note{font-size:12px;color:var(--muted);margin-top:8px}
 .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cta .btn{flex:1 1 190px}
@@ -173,9 +175,6 @@ nav button.home svg{color:#B45309}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid #D4A72C;background:#FFFBEB;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
 .closing{margin-top:22px;background:#FFFBEB;border:1px solid #D4A72C;border-radius:18px;padding:16px;text-align:center}
 .closing>b{display:block;font-size:17px;line-height:1.4;color:#062C22;margin-bottom:6px}.closing p{margin:0}
-.fbody .rule{display:flex;gap:12px;margin:0 0 16px}
-.rule>span{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:14px;background:var(--soft);color:var(--green)}
-.rule>span svg{width:22px;height:22px}.rule>div{min-width:0;flex:1}
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .facts i{font-style:normal;font-size:11.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 10px}
 .facts strong{color:#FCD34D}
@@ -187,15 +186,72 @@ nav button.home svg{color:#B45309}
 .appeal header h2{margin:0;color:#fff;font-size:clamp(18px,4.6vw,22px);line-height:1.3}
 .abody{padding:18px}.abody p{margin:0 0 10px;line-height:1.6}
 .abody .tanya{font-size:15.5px;font-weight:700;color:#062C22}
-.baca summary{cursor:pointer;color:var(--green);font-weight:800;font-size:13px;margin-bottom:10px}
-.baca .tutup,.baca[open] .buka{display:none}.baca[open] .tutup{display:inline}
+.baca>summary{display:block;cursor:pointer;list-style:none;margin-bottom:10px}
+.baca>summary::-webkit-details-marker{display:none}
+.baca .buka{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border:2px dashed #D4A72C;border-radius:20px;padding:14px;background:linear-gradient(180deg,#FFFDF5,#FEF3C7)}
+.baca .hook{font-weight:800;font-size:15px;line-height:1.45;color:#7C2D12}
+.baca .peek{font-size:13px;line-height:1.55;color:#4B5563;max-height:3.1em;overflow:hidden;filter:blur(.6px);-webkit-mask-image:linear-gradient(180deg,#000 25%,transparent);mask-image:linear-gradient(180deg,#000 25%,transparent)}
+.baca .tombol{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;border-radius:999px;padding:13px;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,#065F46,#062C22);box-shadow:0 8px 18px rgba(6,95,70,.35)}
+.appeal.istana .baca .tombol{background:linear-gradient(135deg,#B45309,#7C2D12);box-shadow:0 8px 18px rgba(180,83,9,.35)}
+.baca .tombol::after{content:'';position:absolute;top:0;bottom:0;width:60px;left:-80px;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:kilau 2.6s ease-in-out infinite}
+.baca .tombol svg{width:20px;height:20px;fill:none;stroke:#FCD34D;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:turun 1.2s ease-in-out infinite}
+.baca small{font-size:11px;color:#92400E}
+.baca>summary:hover .buka{border-style:solid}
+.baca>summary:focus-visible{outline:3px solid #D4A72C;outline-offset:2px;border-radius:20px}
+.baca .tutup,.baca[open] .buka{display:none}
+.baca[open] .tutup{display:block;color:var(--green);font-weight:800;font-size:13px}
+.baca[open]>p{animation:foldin .3s ease}
+@keyframes kilau{60%,100%{left:120%}}
+@keyframes turun{50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.baca .tombol::after,.baca .tombol svg{animation:none}}
 .abody .pesan{background:#FFFBEB;border-left:4px solid #D4A72C;border-radius:12px;padding:10px 12px;font-weight:700;font-size:13.5px}
 .ftxt .ajak{display:block;font-size:13px;line-height:1.55;color:#fff;font-weight:500;margin-top:6px}
 .ftxt .ajak strong{color:#FCD34D}
 .ftxt .ladang{background:rgba(255,255,255,.1);border-left:3px solid #FCD34D;border-radius:10px;padding:8px 10px;font-style:italic;color:#FEF3C7}
-@media (max-width:520px){.sharecard summary{grid-template-columns:1fr}.sharecard .ftxt{gap:4px}}
+@media (max-width:520px){.sharecard>summary{grid-template-columns:1fr}.sharecard .ftxt{gap:4px}}
+.sek{border:1px solid var(--line);border-radius:16px;margin-top:10px;background:#fff}
+.sek summary{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;list-style:none;color:var(--green)}
+.sek summary::-webkit-details-marker{display:none}
+.sek summary b{flex:1;font-size:14px;line-height:1.35}
+.sek summary>svg{flex:0 0 26px;width:26px;height:26px;padding:4px;border-radius:99px;background:var(--soft);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.sek[open]>summary{background:var(--soft);border-radius:15px 15px 0 0}
+.sek[open]>summary>svg{transform:rotate(180deg);background:var(--green);color:#fff}
+.sek>div{padding:12px 14px 14px}
+.ric{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:12px;background:var(--soft)}
+.ric svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qahead{display:flex;align-items:center;gap:12px;margin:22px 0 6px}
+.qahead>span{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:#FFFBEB;border:1.5px solid #D4A72C;font-size:22px;flex:0 0 46px}
+.qahead h3{margin:0}.fbody .qahead p{margin:0;font-size:12px;color:var(--muted)}
+.qa{margin-top:10px;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(6,44,34,.05);transition:box-shadow .2s,border-color .2s}
+.qa:hover{border-color:#D4A72C}
+.qa summary{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary b{flex:1;font-size:14px;line-height:1.4;color:#062C22}
+.q,.a{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:11px;font-weight:800;font-size:14px}
+.q{background:linear-gradient(135deg,#065F46,#062C22);color:#FCD34D}
+.a{background:#FCD34D;color:#062C22}
+.qa summary i{position:relative;flex:0 0 30px;height:30px;border-radius:99px;background:var(--soft);transition:transform .3s,background .3s}
+.qa summary i::before,.qa summary i::after{content:'';position:absolute;left:9px;right:9px;top:14px;height:2.5px;border-radius:2px;background:var(--green);transition:transform .3s}
+.qa summary i::after{transform:rotate(90deg)}
+.qa[open]{border-color:#D4A72C;box-shadow:0 10px 24px rgba(6,44,34,.14)}
+.qa[open]>summary{background:linear-gradient(140deg,#065F46,#062C22)}
+.qa[open]>summary b{color:#fff}
+.qa[open]>summary .q{background:#FCD34D;color:#062C22}
+.qa[open]>summary i{background:#FCD34D;transform:rotate(180deg)}
+.qa[open]>summary i::before,.qa[open]>summary i::after{background:#062C22;transform:none}
+.qa>div{display:flex;gap:12px;padding:14px;background:#FFFDF5;animation:foldin .25s ease}
+.qa>div>div{flex:1;min-width:0}
+@media (max-width:520px){.qa>div{gap:8px;padding:12px 10px}.qa .a{flex-basis:24px;height:24px;border-radius:8px;font-size:12px}}
+.tutupbtn{display:block;margin:12px auto 0;border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:99px;padding:7px 18px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.tutupbtn.besar{width:100%;padding:11px;margin-top:16px;background:var(--green);color:#fff}
+.donhead{margin:4px 0 12px}.donhead h2{margin:0;font-size:22px}
+.step.s2>summary{background:linear-gradient(140deg,#B45309,#7C2D12 50%,#062C22)}
+.step .fbody .card{box-shadow:none;max-width:none!important}
+.step .fbody form.card{border:0;padding:0;margin:0}
+.ask{text-align:center;display:flex;flex-direction:column;gap:10px}
+.ask>span{font-size:40px}.ask h2,.ask p{margin:0}
 .sharecard{margin-top:28px;border:2px solid #D4A72C}
-.sharecard summary{background:linear-gradient(140deg,#B45309,#7C2D12 45%,#062C22)}
+.sharecard>summary{background:linear-gradient(140deg,#B45309,#7C2D12 45%,#062C22)}
 .sharecard .fico{border-radius:999px;animation:ping 2.2s infinite}
 .sharecard textarea{margin-top:4px}
 .chans{display:flex;margin-top:6px}
@@ -2657,7 +2713,7 @@ function seed(){
   for(let i = 1; i <= 16; i++) users.push({
     id:'u-doa'+i, nama_asli: 'Donatur Contoh ' + String(i).padStart(2,'0'),
     email:'doa'+i+'@demo.test', no_wa:'0800000001'+String(i).padStart(2,'0'), pin:'123456',
-    roles: i === 1 ? ['donatur','dewan_syuro','pengurus_inti'] : ['donatur'],
+    roles: i === 1 ? Object.keys(ROLES) : ['donatur'],
     kode_alias:'DOA '+i, komitmen_bulanan:100000, status_aktif:true
   });
   const programs = [
@@ -2703,6 +2759,10 @@ const LocalDB = {
       if(!d.programs.some(p => p.nama_santri === 'Fauzan')) d.programs.push({...FAUZAN});
       d.expenses.forEach(e => { if(e.id === 'e2025-11-29') e.keterangan = 'Ditalangi BDI SPS'; });
       store.set(KEY, d);
+    }
+    if(!d.multi){   /* akun simulasi Multi-role memegang semua peran */
+      const m = d.users.find(u => u.id === 'u-doa1'); if(m) m.roles = Object.keys(ROLES);
+      d.multi = true; store.set(KEY, d);
     }
     return d;
   },
@@ -2937,7 +2997,7 @@ const table = (heads, rows, empty='Belum ada data.') => rows.length
 function renderLogin(){
   const demo = IS_LIVE ? '' : `<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px">
     <p class="muted" style="margin-bottom:8px">Akun simulasi (hanya Preview). PIN semua akun: 123456</p>
-    ${[['admin@demo.test','Admin'],['bendahara@demo.test','Bendahara'],['doa1@demo.test','Multi-role'],['doa2@demo.test','Donatur']]
+    ${[['admin@demo.test','Admin'],['bendahara@demo.test','Bendahara'],['doa1@demo.test','Multi-role (semua peran)'],['doa2@demo.test','Donatur']]
       .map(a => `<button type="button" class="btn sm" data-demo="${a[0]}" style="margin:0 4px 6px 0">${a[1]}</button>`).join('')}</div>`;
   $('#app').innerHTML = `<div class="login"><form class="card" id="loginForm">
     <img src="${LOGO_NORMAL}" alt="Logo BDI SPS PT Pertamina Hulu Mahakam">
@@ -2961,6 +3021,7 @@ async function renderGuest(){
   const bar = body => { $('#app').innerHTML = `<header><div class="head"><img src="${LOGO_PUTIH}" alt="BDI SPS">
     <div class="title"><h1>Taawun Dai BDI SPS PHM</h1><span class="muted">Campaign untuk Jamaah</span></div>
     <button class="btn ghost" data-act="guestExit">Masuk</button></div></header><main style="max-width:560px">${body}</main>${previewBadge()}`; };
+  if(UI.guestDonate) return guestDonatePage(bar);
   const info = programInfo() + programRules() + appeals();
   bar(info + '<div class="card muted">Memuat campaign…</div>');
   let list;
@@ -3041,7 +3102,7 @@ function render(){
   if(!S){ GUEST ? renderGuest() : renderLogin(); return; }
   if(!S.me.roles.includes(UI.role)) UI.role = Object.keys(ROLES).find(r => S.me.roles.includes(r));
   if(UI.program !== 'all' && !S.programs.some(p => p.id === UI.program)) UI.program = 'all';
-  if(!tabs().some(t => t[0] === UI.tab)) UI.tab = 'dashboard';
+  if(UI.tab !== 'donasi' && !tabs().some(t => t[0] === UI.tab)) UI.tab = 'dashboard';
   if(UI.home){ $('#app').innerHTML = portal() + previewBadge(); return; }
   const opt = (v, label, sel) => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(label)}</option>`;
   $('#app').innerHTML = `
@@ -3064,7 +3125,7 @@ function render(){
   <nav><div><button type="button" class="home" data-act="hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>${tabs().map(t => `<button data-tab="${t[0]}" class="${UI.tab === t[0] ? 'on' : ''}" ${UI.tab === t[0] ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HUB[t[0]][1]}"/></svg><span>${t[1]}</span></button>`).join('')}</div></nav>
   <main>${VIEWS[UI.tab]()}</main>${previewBadge()}`;
   const bar = $('nav div'), on = $('nav button.on');
-  bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+  if(on) bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
   document.querySelectorAll('.limit').forEach(el => { /* 5 item terlihat, sisanya digulir */
     const item = el.querySelectorAll(el.dataset.rows)[4], scroller = el.querySelector('.scroll') || el;
     scroller.style.maxHeight = item.getBoundingClientRect().bottom - scroller.getBoundingClientRect().top + (scroller.offsetHeight - scroller.clientHeight) + 1 + 'px';
@@ -3077,18 +3138,6 @@ function render(){
 const ribu = n => (n / 1000).toLocaleString('id-ID');
 /* kode tebal di atas, nama kecil di bawah: kolom tetap sempit di ponsel */
 const donorCell = u => { const [kode, ...nama] = who(u).split(' — '); return esc(kode) + (nama.length ? `<small>${esc(nama.join(' — '))}</small>` : ''); };
-
-function programCard(p){
-  const masuk = sum(S.donations.filter(d => d.program_id === p.id && d.status === 'APPROVED'), d => d.nominal);
-  const keluar = sum(S.expenses.filter(e => e.program_id === p.id), e => e.nominal);
-  return `<div class="card">
-    <div class="row"><h3>${esc(p.nama_santri)}</h3><span class="badge">${esc(p.status_program)} · Semester ${esc(p.semester_aktif)}</span></div>
-    <p class="muted">Lembaga/Ma'had: ${esc(p.lembaga_pendidikan)}</p>
-    <p class="muted">${esc(p.bank)} ${esc(p.nomor_va)}<br>a.n. ${esc(p.nama_rekening)}</p>
-    <p style="margin:8px 0">Saldo <b>${rp(masuk - keluar)}</b></p>
-    <button class="btn sm" data-open="${esc(p.id)}">Lihat program</button>
-    ${isAdmin() ? `<button class="btn sm" data-edit-program="${esc(p.id)}">Edit</button>` : ''}</div>`;
-}
 
 /* Bagian laporan yang bisa dibuka-tutup (awalnya tertutup) */
 function foldCard(key, icon, title, info, body){
@@ -3107,27 +3156,29 @@ const bullets = (items, tag = 'ul', cls = 'ticks') => `<${tag} class="${cls}">${
 const fancy = (cls, icon, kicker, title, sub, extra, body, open = 'Buka') => `<details class="fancy ${cls}"><summary>
   <span class="fico">${ico(icon)}</span><span class="ftxt"><em>${kicker}</em><b>${title}</b><small>${sub}</small>${extra}</span>
   <span class="fbtn"><span class="buka">${open}</span><span class="tutup">Tutup</span>${CHEV}</span></summary><div class="fbody">${body}</div></details>`;
+const closeBtn = (label, cls = '') => `<button type="button" class="tutupbtn ${cls}" data-tutup>▲ ${label}</button>`;
 function programInfo(){
-  const block = (t, html) => `<section><h3>${t}</h3>${html}</section>`;
+  const block = (t, html) => `<details class="qa"><summary><span class="q" aria-hidden="true">Q</span><b>${t}</b><i aria-hidden="true"></i></summary><div><span class="a" aria-hidden="true">A</span><div>${html}${closeBtn('Tutup jawaban')}</div></div></details>`;
   const cards = items => `<div class="minis">${items.map(([b,p]) => `<div><b>${b}</b><span>${p}</span></div>`).join('')}</div>`;
   const cta = `<div class="cta"><button type="button" class="btn gold" data-act="donasi">Donasi Sekarang</button><button type="button" class="btn" data-act="register">Daftar Jadi Orang Tua Asuh</button></div>`;
   return fancy('about', 'M12 3L2 8l10 5 10-5-10-5zM6 11v5c3 3 9 3 12 0v-5M22 8v6', 'Tentang Program Ini', 'Siapkan Dai Hebat dari Kampung Sendiri', 'Program Beasiswa Dai Masa Depan SPS · dikelola BDI SPS', '', `
     <p class="lead">Membantu pemuda berpotensi dari keluarga dhuafa menempuh pendidikan Islam, lalu mempersiapkan mereka kembali mengabdi sebagai dai, imam, guru ngaji, dan pembina umat di daerah asal.</p>
     ${cta}
+    <div class="qahead"><span aria-hidden="true">💬</span><div><h3>Tanya Jawab Seputar Program</h3><p>Ketuk pertanyaan untuk melihat jawabannya</p></div></div>
     ${block('Mengapa program ini dibutuhkan?', `<p>Di sekitar wilayah operasi SPS (Senipah, Peciko, dan South Mahakam) masih ada kampung yang membutuhkan pendampingan dakwah berkelanjutan.</p>
       <p>Banyak pemuda Muslim dari keluarga kurang mampu bersemangat belajar dan berpotensi menjadi dai, tetapi terhalang biaya untuk kuliah ilmu-ilmu Islam. Program ini menjembatani potensi itu dengan pendidikan dan pembinaan yang terarah.</p>`)}
-    ${block('Fokus pembinaan', cards([['Ilmu','Pendidikan dan penguatan ilmu-ilmu Islam'],['Pendampingan','Sepanjang masa studi'],['Akhlak','Disiplin dan tanggung jawab'],['Pengabdian','Persiapan melayani masyarakat setelah lulus']]))}
+    ${block('Apa fokus pembinaannya?', cards([['Ilmu','Pendidikan dan penguatan ilmu-ilmu Islam'],['Pendampingan','Sepanjang masa studi'],['Akhlak','Disiplin dan tanggung jawab'],['Pengabdian','Persiapan melayani masyarakat setelah lulus']]))}
     ${block('Siapa yang dapat mengikuti?', bullets(['Lulusan SMA/sederajat dari keluarga dhuafa atau yang membutuhkan dukungan biaya pendidikan','Bermotivasi belajar, berakhlak baik, dan berkomitmen untuk berdakwah','Diutamakan dari masyarakat sekitar ring 1 wilayah operasi SPS','Bersedia mengikuti seleksi, pendampingan, evaluasi, dan ketentuan pengabdian']) + '<p class="note">Penerimaan mengikuti hasil seleksi dan ketersediaan dana.</p>')}
-    ${block('Bentuk dukungan', cards([['Biaya pendidikan','SPP/kuliah, pendaftaran, dan biaya akademik yang disetujui'],['Kebutuhan dasar','Bantuan kos, makan, atau transportasi'],['Perlengkapan','Buku, laptop, dan kebutuhan belajar'],['Pembinaan','Pemantauan akademik, karakter, dan persiapan pengabdian']]) + '<p class="note">Cakupan tiap penerima dapat berbeda, sesuai kebutuhan, kebijakan program, serta dana yang tersedia.</p>')}
-    ${block('Pilihan kampus dan lembaga', `<div class="chips">${['Universitas Islam Madinah','STDI Imam Syafi’i, Jember','STIBA Makassar','LIPIA Jakarta','Lembaga Islam lain yang diverifikasi'].map(c => `<span>${c}</span>`).join('')}</div>
+    ${block('Apa saja bentuk dukungannya?', cards([['Biaya pendidikan','SPP/kuliah, pendaftaran, dan biaya akademik yang disetujui'],['Kebutuhan dasar','Bantuan kos, makan, atau transportasi'],['Perlengkapan','Buku, laptop, dan kebutuhan belajar'],['Pembinaan','Pemantauan akademik, karakter, dan persiapan pengabdian']]) + '<p class="note">Cakupan tiap penerima dapat berbeda, sesuai kebutuhan, kebijakan program, serta dana yang tersedia.</p>')}
+    ${block('Di mana penerima beasiswa bisa kuliah?', `<div class="chips">${['Universitas Islam Madinah','STDI Imam Syafi’i, Jember','STIBA Makassar','LIPIA Jakarta','Lembaga Islam lain yang diverifikasi'].map(c => `<span>${c}</span>`).join('')}</div>
       <p class="note">Penyebutan ini bukan pernyataan kerja sama, afiliasi, atau jaminan diterima. Universitas Islam Madinah berlaku bila calon mahasiswa memenuhi syarat dan diterima.</p>`)}
-    ${block('Dampak yang ingin diwujudkan', bullets(['Penerima beasiswa menyelesaikan pendidikan Islam dengan baik','Lahir lulusan yang berilmu, berakhlak, dan bijaksana dalam berdakwah','Penerima kembali mengabdi di kampung halaman atau wilayah sasaran','Masjid hidup dengan pengajaran Al-Qur’an, pembinaan keluarga, dan dakwah','Terbangun kader dakwah lokal yang bermanfaat jangka panjang'], 'ol', 'steps'))}
-    ${block('Jadilah bagian dari amal jariyah', cards([['Donatur rutin','Mulai Rp100.000 per bulan'],['Sponsor beasiswa','Mulai Rp3.000.000 per bulan'],['Donasi perlengkapan','Kitab, laptop, dan alat belajar'],['Infak umum','Kebutuhan operasional yang disetujui']]) + '<p class="note">Nominal merupakan usulan. Hubungi pengelola untuk kebutuhan dan skema terkini.</p>')}
-    ${block('Cara berdonasi', bullets(['Transfer ke Virtual Account program (atas nama BDIS), nomornya tertera di aplikasi','Simpan bukti transfer','Konfirmasikan sesuai petunjuk admin'], 'ol', 'steps') + '<p class="note">Donasi dikelola Tim BDI SPS dengan komitmen amanah dan pencatatan yang transparan.</p>')}
-    <div class="closing"><b>Jika belum bisa menjadi dai, bantu lahirkan dai dari kampung sendiri.</b><p>Setiap dukungan sesuai kemampuan menjadi bagian dari ikhtiar bersama untuk manfaat yang berkelanjutan.</p>${cta}</div>`);
+    ${block('Apa dampak yang ingin diwujudkan?', bullets(['Penerima beasiswa menyelesaikan pendidikan Islam dengan baik','Lahir lulusan yang berilmu, berakhlak, dan bijaksana dalam berdakwah','Penerima kembali mengabdi di kampung halaman atau wilayah sasaran','Masjid hidup dengan pengajaran Al-Qur’an, pembinaan keluarga, dan dakwah','Terbangun kader dakwah lokal yang bermanfaat jangka panjang'], 'ol', 'steps'))}
+    ${block('Bagaimana saya bisa ikut beramal jariyah?', cards([['Donatur rutin','Mulai Rp100.000 per bulan'],['Sponsor beasiswa','Mulai Rp3.000.000 per bulan'],['Donasi perlengkapan','Kitab, laptop, dan alat belajar'],['Infak umum','Kebutuhan operasional yang disetujui']]) + '<p class="note">Nominal merupakan usulan. Hubungi pengelola untuk kebutuhan dan skema terkini.</p>')}
+    ${block('Bagaimana cara berdonasi?', bullets(['Transfer ke Virtual Account program (atas nama BDIS), nomornya tertera di aplikasi','Simpan bukti transfer','Konfirmasikan sesuai petunjuk admin'], 'ol', 'steps') + '<p class="note">Donasi dikelola Tim BDI SPS dengan komitmen amanah dan pencatatan yang transparan.</p>')}
+    <div class="closing"><b>Jika belum bisa menjadi dai, bantu lahirkan dai dari kampung sendiri.</b><p>Setiap dukungan sesuai kemampuan menjadi bagian dari ikhtiar bersama untuk manfaat yang berkelanjutan.</p>${cta}</div>${closeBtn('Tutup Tentang Program', 'besar')}`);
 }
 function programRules(){
-  const rule = (icon, t, html) => `<section class="rule"><span>${ico(icon)}</span><div><h3>${t}</h3>${html}</div></section>`;
+  const rule = (icon, t, html) => `<details class="sek"><summary><span class="ric">${ico(icon)}</span><b>${t}</b>${CHEV}</summary><div>${html}${closeBtn('Tutup bagian ini')}</div></details>`;
   const facts = `<span class="facts">${[['≥ 3.00','IPK'],['8','semester'],['2 th','mengabdi']].map(([b,t]) => `<i><strong>${b}</strong> ${t}</i>`).join('')}</span>`;
   return fancy('rules', 'M9 4h6v3H9zM9 5H5v16h14V5h-4M8.5 13l2.5 2.5 4.5-5', 'Ketentuan Program', 'Ketentuan Beasiswa Dai Masa Depan SPS', 'Cakupan, durasi, prestasi, pengabdian, dan akhlak', facts, `
     ${rule('M3 7h18v12H3zM3 11h18M7 15h4', 'Cakupan beasiswa', bullets(['Beasiswa <b>tidak bersifat penuh</b>','Minimal mencakup <b>biaya SPP per semester</b>','Bantuan lain (akomodasi, kebutuhan akademik) bergantung pada donasi dan sponsor yang tersedia']))}
@@ -3136,14 +3187,14 @@ function programRules(){
     ${rule('M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 8v4M10 10h4', 'Pengabdian setelah lulus', bullets(['Wajib mengabdi <b>minimal 2 tahun</b> di Kecamatan Samboja, khususnya Kelurahan <b>Sanipah dan Pamedas</b>','Bentuknya: dai/mubaligh, membina masyarakat, mengaktifkan masjid/madrasah, atau program dakwah lain yang disepakati']))}
     ${rule('M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'Kegiatan saat libur kuliah', bullets(['Libur panjang semester atau Ramadhan: wajib mengabdi <b>3–7 hari</b>','Menjadi imam, khatib, atau pengisi dakwah di <b>Masjid Hikmatul Bitrul SPS</b> atau masjid sekitar','Mulai <b>semester 3</b> diharapkan bertugas sebagai imam/khatib bertahap, sesuai kemampuan dan koordinasi']))}
     ${rule('M12 21C5 17 3 12 3 8a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4-2 9-9 13z', 'Sikap dan akhlak', bullets(['Semangat belajar tinggi dan komitmen terhadap dakwah','Menjaga akhlak mulia, disiplin, kejujuran, dan adab penuntut ilmu','Tidak terlibat pelanggaran hukum atau tindakan yang bertentangan dengan ketentuan program','Pelanggaran dapat menjadi dasar evaluasi hingga pencabutan beasiswa']))}
-    <div class="closing"><p>Semoga Allah memberkahi setiap langkah perjuangan ini dan menjadikannya jalan kebaikan serta amal jariyah yang berkelanjutan.</p></div>`);
+    <div class="closing"><p>Semoga Allah memberkahi setiap langkah perjuangan ini dan menjadikannya jalan kebaikan serta amal jariyah yang berkelanjutan.</p></div>${closeBtn('Tutup Ketentuan', 'besar')}`);
 }
 /* Ajakan menjadi Orang Tua Asuh (naskah dari BDI SPS) */
 function appeals(){
-  const card = (cls, emoji, title, question, body, close) => `<article class="appeal ${cls}">
+  const card = (cls, emoji, title, question, body, close, hook, peek) => `<article class="appeal ${cls}">
     <header><span aria-hidden="true">${emoji}</span><h2>${title}</h2></header>
     <div class="abody"><p class="tanya">${question}</p>
-      <details class="baca"><summary><span class="buka">Baca selengkapnya</span><span class="tutup">Ringkas</span></summary>${body}</details>
+      <details class="baca"><summary><span class="buka"><span class="hook">${hook}</span><span class="peek" aria-hidden="true">${peek}</span><span class="tombol">Baca selengkapnya ${CHEV}</span><small>Kurang dari 1 menit membaca</small></span><span class="tutup">▲ Ringkas</span></summary>${body}${closeBtn('Tutup bacaan')}</details>
       <p class="pesan">${close}</p>
       <div class="cta"><button type="button" class="btn gold" data-act="donasi">Dukung Beasiswa</button><button type="button" class="btn" data-act="register">Jadi Orang Tua Asuh</button></div></div></article>`;
   return `<div class="appeals">
@@ -3154,7 +3205,8 @@ function appeals(){
      <p>Bayangkan, ilmu yang ia ajarkan, Al-Qur'an yang ia bimbingkan, dan kebaikan yang tumbuh melalui dakwahnya—semoga menjadi bagian dari amal jariyah yang pahalanya terus mengalir dengan izin Allah.</p>
      <p><b>Jangan hanya mewariskan harta. Ikhtiarkan warisan kebaikan yang manfaatnya terus terasa.</b></p>
      <p>Jadilah Orang Tua Asuh Beasiswa Dai Masa Depan SPS.</p>`,
-    'Bantu lahirkan dai hari ini, tanam amal jariyah untuk akhirat nanti.')}
+    'Bantu lahirkan dai hari ini, tanam amal jariyah untuk akhirat nanti.',
+    '🕯️ Ada warisan yang manfaatnya tetap terasa saat kita sudah tiada…', 'Saat harta tak lagi bisa kita bawa, semoga ada amal yang terus memberi manfaat setelah kepergian kita.')}
   ${card('istana', '🏡', 'Bangun Istanamu di Surga dengan Amal Jariyah',
     'Bagaimana jika sebagian rezeki yang kita keluarkan hari ini menjadi bagian dari ikhtiar membangun istana kita di surga kelak?',
     `<p>Bukan dengan batu bata dan semen, tetapi dengan iman, keikhlasan, dan amal saleh yang kita harapkan diterima oleh Allah.</p>
@@ -3163,14 +3215,65 @@ function appeals(){
      <p>Kita tidak mengetahui amal mana yang Allah terima. Namun, kita selalu punya kesempatan untuk berikhtiar menanam kebaikan sejak hari ini.</p>
      <p><b>💚 Jadilah Orang Tua Asuh. Bantu pendidikan calon dai. Ambil bagian dalam menumbuhkan ilmu yang bermanfaat.</b></p>
      <p><i>🏡 Mari berikhtiar menanam amal jariyah, berharap rahmat Allah dan surga-Nya.</i></p>`,
-    'Beasiswa Dai Masa Depan SPS — Siapkan Dai Hebat dari Kampung Sendiri.')}
+    'Beasiswa Dai Masa Depan SPS — Siapkan Dai Hebat dari Kampung Sendiri.',
+    '🧱 Istana ini tidak dibangun dengan batu bata. Lalu dengan apa?', 'Satu dukungan mungkin menjadi bagian dari perjalanan panjang seorang penuntut ilmu. Ilmu yang diamalkan dan diajarkan…')}
   </div>`;
 }
+
+function transferCard(p){
+      const va = esc(p.nomor_va), bank = esc(p.bank), isBni = p.bank.toUpperCase() === 'BNI';
+      const steps = {
+        BNI: isBni ? ['Buka wondr by BNI atau BNI Mobile','Pilih Transfer, lalu Virtual Account Billing',`Masukkan ${va}`,'Periksa nama penerima, masukkan nominal','Konfirmasi dengan PIN']
+                   : ['Buka wondr by BNI atau BNI Mobile',`Pilih Transfer ke bank ${bank}`,`Masukkan ${va}`,'Periksa nama penerima, masukkan nominal','Konfirmasi dengan PIN'],
+        Mandiri: ["Buka Livin' by Mandiri",'Transfer, lalu Transfer ke Penerima Baru',`Bank tujuan: ${bank}; metode BI-FAST / Online`,`Nomor rekening: ${va}`,'Masukkan nominal, konfirmasi dengan PIN'],
+        BCA: ['Buka BCA Mobile atau myBCA','m-Transfer, lalu Transfer Antar Bank',`Bank tujuan: ${bank}`,`Nomor rekening: ${va}`,'Masukkan nominal, konfirmasi dengan PIN']
+      };
+      const head = `<h2>Program Da'i : ${esc(p.nama_santri)}</h2>`;
+      if(!hasVA(p)) return `<div class="card">${head}<p><span class="badge red">Rekening belum diisi</span> Jangan transfer sebelum Admin melengkapi data.</p></div>`;
+      return `<div class="card">${head}<p class="muted">${bank} · a.n. ${esc(p.nama_rekening)}</p>
+        <div class="va">${va}</div>${qrSvg(p.nomor_va)}<p class="muted" style="margin-bottom:8px">QR berisi nomor rekening/VA saja (bukan QRIS).</p>
+        <button class="btn gold sm" data-copy="${va}">Salin Nomor</button>
+        <div style="margin:14px 0 8px">${Object.keys(steps).map(b => `<button class="btn sm ${UI.bank === b ? 'primary' : ''}" data-bank="${b}">${b}</button> `).join('')}</div>
+        <ol>${steps[UI.bank].map(x => `<li>${x}</li>`).join('')}</ol></div>`;
+}
+
+/* ---------- Donasi Sekarang: tanya dulu, lalu satu halaman (panduan + konfirmasi) ---------- */
+const stepFold = (key, no, icon, title, sub, body) => fancy('step s' + no, icon, 'Langkah ' + no, title, sub, '', body)
+  .replace('<details ', `<details data-keep="${key}" ${UI[key] ? 'open ' : ''}`);
+function donatePage(panduan, konfirm){
+  return `<div class="donhead"><h2>Donasi Sekarang</h2><p class="muted">Transfer dulu, lalu kirim konfirmasi supaya Bendahara bisa memvalidasi.</p></div>
+    ${stepFold('dnP', 1, 'M4 8h14l-4-4M20 16H6l4 4', 'Panduan Transfer', 'Nomor VA, QR, dan cara bayar', panduan)}
+    ${stepFold('dnK', 2, 'M20 6 9 17l-5-5', 'Konfirmasi Bayar', 'Lapor transfer dan unggah bukti', konfirm)}`;
+}
 function goDonate(){
-  if(S && canPay()){ UI.tab = 'konfirmasi'; render(); scrollTo(0,0); return; }
-  if(S){ UI.prgOpen = true; render(); $('[data-fold="prgOpen"]').scrollIntoView(); return; }
-  const va = $('main details.more');
-  if(va){ va.open = true; va.scrollIntoView({block:'center'}); } else toast('Info rekening belum tersedia. Silakan hubungi pengelola.');
+  const d = $('#dlg');
+  if(d.open) d.close();
+  d.innerHTML = `<div class="ask"><span aria-hidden="true">🤲</span><h2>Sudah terdaftar sebagai Donatur?</h2>
+    <p class="muted">Donatur (Orang Tua Asuh) bisa langsung berdonasi. Belum terdaftar? Daftar dulu, gratis.</p>
+    <button type="button" class="btn primary" id="donYes">Sudah, lanjut Donasi</button>
+    <button type="button" class="btn gold" id="donNo">Belum, daftar Orang Tua Asuh</button>
+    <button type="button" class="link" id="donCancel">Batal</button></div>`;
+  d.showModal();
+  $('#donCancel').onclick = () => d.close();
+  $('#donNo').onclick = () => { d.close(); registerForm(); };
+  $('#donYes').onclick = () => { d.close(); openDonate(); };
+}
+function openDonate(){
+  UI.dnP = true; UI.dnK = false;
+  if(!S){ UI.guestDonate = true; render(); scrollTo(0,0); return; }
+  if(!canPay() && S.me.roles.includes('donatur')){ UI.role = 'donatur'; toast('Peran dialihkan ke Donatur.'); }
+  UI.pay = {}; UI.tab = 'donasi'; UI.home = false; render(); scrollTo(0,0);
+}
+async function guestDonatePage(bar){
+  bar('<div class="card muted">Memuat info rekening…</div>');
+  let list;
+  try{ list = await DB.publicCampaigns(); }
+  catch(e){ if(UI.guestDonate) bar(`<div class="card">Info rekening belum bisa dimuat.<p class="muted">${esc(e.message)}</p></div>`); return; }
+  if(!GUEST || S || !UI.guestDonate) return;
+  const progs = [...new Map(list.filter(hasVA).map(c => [c.nama_santri, c])).values()];
+  bar(`<button type="button" class="btn sm" data-act="guestBack" style="margin-bottom:10px">← Kembali</button>` +
+    donatePage(progs.map(transferCard).join('') || '<p class="muted">Info rekening belum tersedia. Silakan hubungi pengelola.</p>',
+      `<p>Untuk mengirim konfirmasi, silakan masuk dengan akun Donatur Anda.</p><button type="button" class="btn primary" data-act="donLogin">Masuk untuk Konfirmasi</button>`));
 }
 
 const VIEWS = {
@@ -3249,22 +3352,13 @@ const VIEWS = {
   },
 
   transfer(){
-    return scope().map(p => {
-      const va = esc(p.nomor_va), bank = esc(p.bank), isBni = p.bank.toUpperCase() === 'BNI';
-      const steps = {
-        BNI: isBni ? ['Buka wondr by BNI atau BNI Mobile','Pilih Transfer, lalu Virtual Account Billing',`Masukkan ${va}`,'Periksa nama penerima, masukkan nominal','Konfirmasi dengan PIN']
-                   : ['Buka wondr by BNI atau BNI Mobile',`Pilih Transfer ke bank ${bank}`,`Masukkan ${va}`,'Periksa nama penerima, masukkan nominal','Konfirmasi dengan PIN'],
-        Mandiri: ["Buka Livin' by Mandiri",'Transfer, lalu Transfer ke Penerima Baru',`Bank tujuan: ${bank}; metode BI-FAST / Online`,`Nomor rekening: ${va}`,'Masukkan nominal, konfirmasi dengan PIN'],
-        BCA: ['Buka BCA Mobile atau myBCA','m-Transfer, lalu Transfer Antar Bank',`Bank tujuan: ${bank}`,`Nomor rekening: ${va}`,'Masukkan nominal, konfirmasi dengan PIN']
-      };
-      const head = `<h2>Program Da'i : ${esc(p.nama_santri)}</h2>`;
-      if(!hasVA(p)) return `<div class="card">${head}<p><span class="badge red">Rekening belum diisi</span> Jangan transfer sebelum Admin melengkapi data.</p></div>`;
-      return `<div class="card">${head}<p class="muted">${bank} · a.n. ${esc(p.nama_rekening)}</p>
-        <div class="va">${va}</div>${qrSvg(p.nomor_va)}<p class="muted" style="margin-bottom:8px">QR berisi nomor rekening/VA saja (bukan QRIS).</p>
-        <button class="btn gold sm" data-copy="${va}">Salin Nomor</button>
-        <div style="margin:14px 0 8px">${Object.keys(steps).map(b => `<button class="btn sm ${UI.bank === b ? 'primary' : ''}" data-bank="${b}">${b}</button> `).join('')}</div>
-        <ol>${steps[UI.bank].map(x => `<li>${x}</li>`).join('')}</ol></div>`;
-    }).join('') || '<div class="card muted">Belum ada program.</div>';
+    return scope().map(transferCard).join('') || '<div class="card muted">Belum ada program.</div>';
+  },
+
+  donasi(){
+    const konfirm = canPay() ? VIEWS.konfirmasi()
+      : `<p>Akun Anda belum terdaftar sebagai Donatur, sehingga belum bisa mengirim konfirmasi.</p><button type="button" class="btn gold" data-act="register">Daftar Jadi Orang Tua Asuh</button>`;
+    return donatePage(VIEWS.transfer(), konfirm);
   },
 
   konfirmasi(){
@@ -3310,23 +3404,7 @@ const VIEWS = {
   },
 
   campaign(){
-    const list = inScope(S.campaigns).slice().sort((a,b) => a.status.localeCompare(b.status));
-    return `${programInfo()}${programRules()}${appeals()}
-      ${foldCard('cmpOpen', HUB.campaign[1], 'Campaign Fundraising Khusus', `${list.length} campaign · ${list.filter(c => c.status === 'Aktif').length} aktif`, () => `<div class="row"><span><button class="btn sm" data-copy="${PUBLIC_URL}#campaign">Salin Link Jamaah</button>
-      ${isStaff() ? '<button class="btn primary sm" data-act="addCampaign">+ Campaign Baru</button>' : ''}</span></div>
-      <div class="grid">${list.map(c => {
-        const got = collected(c), pct = Math.min(100, Math.floor(got / c.target_dana * 100));
-        const days = c.deadline ? Math.ceil((new Date(c.deadline + 'T23:59:59') - new Date()) / 864e5) : null;
-        return `<div class="card"><div class="row"><h3>${esc(c.judul)}</h3><span class="badge ${c.status === 'Aktif' ? '' : 'gold'}">${esc(c.status)}</span></div>
-          <p class="muted">${esc(S.programs.find(p => p.id === c.program_id)?.nama_santri)} · ${days === null ? 'Tanpa tenggat' : days > 0 ? 'Sisa ' + days + ' hari' : 'Tenggat lewat'}</p>
-          <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
-          <p><b>${rp(got)}</b> dari ${rp(c.target_dana)} (${pct}%)</p>
-          ${c.status === 'Aktif' && canPay() ? `<button class="btn gold sm" data-join="${esc(c.id)}">Ikut Donasi</button>` : ''}
-          ${isStaff() ? `<button class="btn sm" data-campaign="${esc(c.id)}">Edit / Ubah Status</button>` : ''}</div>`;
-      }).join('') || '<p class="muted">Belum ada campaign untuk program ini.</p>'}</div>`)}
-      ${foldCard('prgOpen', HUB.akademik[1], 'Program Calon Dai', `${scope().length} program`, () => `${isAdmin() ? '<div class="row"><button class="btn sm" data-act="addProgram">+ Tambah Calon Dai Baru</button></div>' : ''}
-      <div class="grid">${scope().map(programCard).join('') || '<p class="muted">Belum ada program aktif.</p>'}</div>`)}
-      ${foldCard('joinOpen', HUB.kelola[1], 'Ajak Orang Tua Asuh Baru', 'Formulir pendaftaran', () => `<p style="margin-bottom:10px">Ingin mengajak Orang Tua Asuh baru?</p><button class="btn primary" data-act="register">Daftar Menjadi Orang Tua Asuh</button>`)}`;
+    return `${programInfo()}${programRules()}${appeals()}${shareCard()}`;
   },
 
   laporan(){
@@ -3946,8 +4024,8 @@ function portal(){
   return `<div class="portal">
     <section class="phero"><div class="pwrap">
       <div class="ptop"><img src="${LOGO_PUTIH}" alt="BDI SPS"><span>Taawun Dai BDI SPS PHM</span><button type="button" class="pout" data-act="logout">Keluar</button></div>
-      <p class="salam">Assalamu'alaikum,</p><h1>${esc(name)}</h1>
-      <p class="who"><b>${esc(ROLES[UI.role].replace(/ \(.*\)/, ''))}</b> · ${UI.program === 'all' ? 'Semua Program' : esc(S.programs.find(p => p.id === UI.program)?.nama_santri)}</p>
+      <div class="idline"><span class="salam">Assalamu'alaikum,</span><h1>${esc(name)}</h1>
+      <p class="who">· <b>${esc(ROLES[UI.role].replace(/ \(.*\)/, ''))}</b> · ${UI.program === 'all' ? 'Semua Program' : esc(S.programs.find(p => p.id === UI.program)?.nama_santri)}</p></div>
       <div class="pstats"><div><span>Saldo Akhir</span><b>${rp(t.saldo)}</b></div><div><span>Pemasukan</span><b>${rp(t.masuk)}</b></div><div><span>Pengeluaran</span><b>${rp(t.keluar)}</b></div></div>
     </div></section>
     <div class="pwrap pbody">
@@ -4036,8 +4114,10 @@ document.addEventListener('submit', async ev => {
     await refresh();
     if(S && as && !S.me.roles.includes(as)) toast('Akun ini belum terdaftar sebagai ' + ROLES[as] + '. Ditampilkan sesuai peran akun.');
     openDeepLink();
+    if(S && UI.after === 'donasi'){ UI.after = null; openDonate(); }
   }catch(e){ toast(e.message); }
 });
+document.addEventListener('toggle', ev => { const k = ev.target.dataset?.keep; if(k) UI[k] = ev.target.open; }, true);
 document.addEventListener('click', ev => {
   const m = document.querySelector('.menu[open]'); if(m && !m.contains(ev.target)) m.open = false;
 });
@@ -4075,7 +4155,10 @@ document.addEventListener('click', async ev => {
   if(d.act === 'checkReg'){ checkRegForm(); return; }
   if(d.act === 'guest'){ GUEST = true; render(); return; }
   if(d.act === 'donasi'){ goDonate(); return; }
-  if(d.act === 'guestExit'){ GUEST = false; if(guestHash()) try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} render(); return; }
+  if(d.act === 'guestBack'){ UI.guestDonate = false; render(); return; }
+  if(d.act === 'donLogin'){ UI.after = 'donasi'; UI.guestDonate = false; GUEST = false; render(); return; }
+  if('tutup' in d){ const box = b.closest('details'); box.open = false; box.querySelector('summary').focus(); box.scrollIntoView({block:'nearest'}); return; }
+  if(d.act === 'guestExit'){ UI.guestDonate = false; GUEST = false; if(guestHash()) try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} render(); return; }
   if(d.act === 'print'){ showReport(false); return; }
   if(d.act === 'printClose'){ closeReport(); return; }
   if(d.act === 'printNow'){ window.print(); return; }
