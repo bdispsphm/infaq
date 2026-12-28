@@ -55,24 +55,8 @@ nav button.home svg{color:#B45309}
 .menu summary em{font-style:normal}
 @media (max-width:520px){header{padding:10px 12px}.head{gap:8px}.head img{height:32px}.head h1{font-size:15px}.menu summary{padding:6px 12px}.menu summary em{display:none}}
 /* Portal menu */
-dialog.hub{padding:0;width:min(620px,94vw);border-radius:22px;background:var(--bg);overflow:auto}
-.hubhead{position:relative;background:linear-gradient(135deg,var(--dark),var(--green));color:#fff;padding:22px 22px 18px;border-bottom:3px solid var(--gold2)}
-.hubhead span{color:#BEE3D4;font-size:12.5px}.hubhead h2{font-size:22px;margin:0 36px 12px 0}
-.hubhead .x{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:99px;border:1px solid #2F6B59;background:transparent;color:#fff;font-size:20px;cursor:pointer}
-.roles{display:flex;gap:6px;flex-wrap:wrap}
-.roles button{border:1px solid #2F6B59;background:transparent;color:#fff;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer}
-.roles button[aria-pressed=true]{background:var(--gold2);border-color:var(--gold2);color:var(--dark)}
-.hubbody{padding:16px}.hubbody>p{font-weight:700;margin-bottom:10px}
-.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
-.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;animation:rise .3s both}
-.tile:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:0 10px 24px rgba(6,44,34,.12)}
-.tile svg{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--soft);fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
-.tile b{font-size:13.5px;line-height:1.3}.tile small{font-size:11.5px;color:var(--muted);line-height:1.35}
-.tile.main{border-color:var(--gold);background:#FFFBEB}.tile.main svg{background:var(--gold);stroke:#fff}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.tile{animation:none;transition:none}}
-.hubfilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:14px}
-.hubfilters label{margin:0}
 .matrix-box.tall{overflow:auto}
 .matrix-box.tall thead th{position:sticky;top:0;background:var(--card);z-index:2}
 .matrix-box.tall thead th:first-child{z-index:3}
@@ -97,13 +81,14 @@ dialog.hub{padding:0;width:min(620px,94vw);border-radius:22px;background:var(--b
 .foldbody{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;animation:foldin .25s ease}
 @keyframes foldin{from{opacity:0;transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.foldbody{animation:none}.foldbtn *{transition:none}}
-.tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:5px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(6,44,34,.06)}
+.tabbar{overflow-x:auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:5px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(6,44,34,.06)}
 .tabbar button{overflow-wrap:break-word;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;border:0;border-radius:14px;background:none;padding:9px 4px;font:inherit;font-size:12px;font-weight:700;line-height:1.25;color:var(--muted);text-align:center;cursor:pointer;transition:.2s}
 .tabbar button:hover{background:var(--soft);color:var(--green)}
 .tabbar button[aria-selected=true]{background:linear-gradient(135deg,#065F46,#062C22);color:#fff;box-shadow:0 5px 14px rgba(6,95,70,.28)}
 .tabbar .ico{position:relative;display:block;height:22px}
 .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabbar i{position:absolute;top:-6px;left:16px;min-width:18px;padding:0 5px;border-radius:999px;background:#B45309;color:#fff;font-style:normal;font-size:10px;line-height:18px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.tabbar{gap:2px;padding:4px}.tabbar button{font-size:10px;padding:8px 1px}}
 .freeze th:first-child,.freeze td:first-child{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--line),6px 0 8px -6px rgba(6,44,34,.25);white-space:nowrap}
 .freeze.limit thead th:first-child{z-index:3}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
@@ -119,14 +104,105 @@ dialog.hub{padding:0;width:min(620px,94vw);border-radius:22px;background:var(--b
 .years span{display:block;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700;font-variant-numeric:tabular-nums}
 .years input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
 .years input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
-.sharetitle{margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-weight:700}
-.shares{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.shares{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 .share{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);text-decoration:none}
-.share span{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;color:#fff;box-shadow:0 4px 10px rgba(6,44,34,.18);transition:transform .2s}
+.share span{display:grid;place-items:center;width:52px;height:52px;border-radius:18px;color:#fff;box-shadow:0 4px 10px rgba(6,44,34,.18);transition:transform .2s}
 .share:hover span{transform:translateY(-2px)}
-.share svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .share.wa span{background:#128C4A}.share.ig span{background:linear-gradient(135deg,#B45309,#BE185D,#6D28D9)}.share.fb span{background:#1D4ED8}.share.mail span{background:#062C22}
-.btn.danger{color:#B91C1C;border-color:#FCA5A5}
+.portal{min-height:100vh}
+.pwrap{max-width:1040px;margin:auto;padding:0 18px}
+.phero{background:radial-gradient(120% 90% at 85% 0%,#0B7A5A 0%,transparent 60%),linear-gradient(150deg,#065F46,#062C22);color:#fff;padding:16px 0 66px;border-radius:0 0 34px 34px;border-bottom:4px solid #D4A72C}
+.ptop{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px}
+.ptop img{height:38px}
+.ptop span{flex:1}
+.pout{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 14px;font:inherit;font-size:12px;cursor:pointer}
+.salam{margin:26px 0 0;color:#A7C4BA;font-size:14px}
+.phero h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:2px 0 6px}
+.who{margin:0;color:#D7E7E0;font-size:14px}
+.who b{color:#FCD34D}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.pstats div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;min-width:0}
+.pstats span{display:block;font-size:11px;color:#A7C4BA}
+.pstats b{font-size:clamp(12.5px,3vw,20px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbody{margin-top:-40px;padding-bottom:40px}
+.hubfilters{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(6,44,34,.12)}
+.pbody h2{margin:24px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.tiles{grid-template-columns:repeat(4,1fr);gap:16px}}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:150px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 14px;font:inherit;color:#1F2937;cursor:pointer;box-shadow:0 3px 14px rgba(6,44,34,.07);transition:transform .2s,box-shadow .2s,border-color .2s;animation:tilein .4s ease both}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);border-color:var(--green);box-shadow:0 14px 28px rgba(6,95,70,.18)}
+.tile .ico{display:grid;place-items:center;width:50px;height:50px;border-radius:17px;background:linear-gradient(135deg,#065F46,#062C22);color:#FCD34D;box-shadow:0 6px 14px rgba(6,95,70,.28)}
+.tile svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:14.5px;line-height:1.25;margin-top:6px}
+.tile small{font-size:11.5px;line-height:1.4;color:var(--muted);padding-right:14px}
+.tile i{position:absolute;right:14px;bottom:12px;font-style:normal;font-weight:800;color:var(--gold)}
+.tile.main{background:linear-gradient(160deg,#FFFBEB,#FEF3C7);border-color:#D4A72C}
+.tile.main .ico{background:linear-gradient(135deg,#B45309,#92400E);color:#fff}
+@keyframes tilein{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.tile{animation:none;transition:none}}
+.fancy{background:var(--card);border:1px solid var(--line);border-radius:24px;margin-bottom:14px;overflow:hidden;box-shadow:0 6px 20px rgba(6,44,34,.1)}
+.fancy summary{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px 14px;padding:18px;cursor:pointer;list-style:none;color:#fff;background:radial-gradient(130% 120% at 90% 0%,#0B7A5A 0%,transparent 60%),linear-gradient(140deg,#065F46,#062C22)}
+.fancy summary::-webkit-details-marker{display:none}
+.fancy summary:focus-visible{outline:3px solid #D4A72C;outline-offset:-4px}
+.fico{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:#FCD34D;color:#062C22;align-self:start}
+.fico svg,.rule>span svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ftxt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ftxt em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FCD34D}
+.ftxt b{font-size:clamp(17px,4.4vw,23px);line-height:1.25}
+.ftxt small{font-size:12.5px;color:#D7E7E0;line-height:1.4}
+.fbtn{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:6px;border-radius:999px;padding:10px;font-size:13px;font-weight:800;background:#fff;color:#062C22}
+.fbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.fbtn .tutup,.fancy[open] .fbtn .buka{display:none}
+.fancy[open] .fbtn .tutup{display:inline}
+.fancy[open] .fbtn svg{transform:rotate(180deg)}
+@media (min-width:640px){.fancy summary{grid-template-columns:auto 1fr auto}.fbtn{grid-column:auto;padding:10px 18px}}
+.fbody{padding:18px;animation:foldin .25s ease}
+.fbody section{margin-top:20px}.fbody h3{margin:0 0 8px;color:var(--green)}
+.fbody p{margin:0 0 8px;line-height:1.6}.fbody .lead{font-size:15.5px;font-weight:600}
+.fbody .note{font-size:12px;color:var(--muted);margin-top:8px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cta .btn{flex:1 1 190px}
+.minis{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.minis div{background:var(--soft);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.minis b{color:var(--green);font-size:13.5px}.minis span{font-size:12.5px;line-height:1.45}
+.ticks,.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px;line-height:1.55}
+.ticks li,.steps li{position:relative;padding-left:30px}
+.ticks li::before{content:'✓';position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:99px;background:var(--soft);color:var(--green);font-size:12px;font-weight:800;display:grid;place-items:center}
+.steps{counter-reset:s}.steps li{counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:99px;background:#B45309;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid #D4A72C;background:#FFFBEB;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.closing{margin-top:22px;background:#FFFBEB;border:1px solid #D4A72C;border-radius:18px;padding:16px;text-align:center}
+.closing>b{display:block;font-size:17px;line-height:1.4;color:#062C22;margin-bottom:6px}.closing p{margin:0}
+.fbody .rule{display:flex;gap:12px;margin:0 0 16px}
+.rule>span{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:14px;background:var(--soft);color:var(--green)}
+.rule>span svg{width:22px;height:22px}.rule>div{min-width:0;flex:1}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.facts i{font-style:normal;font-size:11.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 10px}
+.facts strong{color:#FCD34D}
+.appeals{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin-bottom:14px;align-items:start}
+.appeal{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 6px 20px rgba(6,44,34,.1)}
+.appeal header{display:block;position:static;padding:20px 18px;color:#fff;background:radial-gradient(130% 120% at 90% 0%,#0B7A5A 0%,transparent 60%),linear-gradient(140deg,#065F46,#062C22)}
+.appeal.istana header{background:linear-gradient(140deg,#B45309,#7C2D12 50%,#062C22)}
+.appeal header span{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.14);font-size:24px;margin-bottom:12px}
+.appeal header h2{margin:0;color:#fff;font-size:clamp(18px,4.6vw,22px);line-height:1.3}
+.abody{padding:18px}.abody p{margin:0 0 10px;line-height:1.6}
+.abody .tanya{font-size:15.5px;font-weight:700;color:#062C22}
+.baca summary{cursor:pointer;color:var(--green);font-weight:800;font-size:13px;margin-bottom:10px}
+.baca .tutup,.baca[open] .buka{display:none}.baca[open] .tutup{display:inline}
+.abody .pesan{background:#FFFBEB;border-left:4px solid #D4A72C;border-radius:12px;padding:10px 12px;font-weight:700;font-size:13.5px}
+.ftxt .ajak{display:block;font-size:13px;line-height:1.55;color:#fff;font-weight:500;margin-top:6px}
+.ftxt .ajak strong{color:#FCD34D}
+.ftxt .ladang{background:rgba(255,255,255,.1);border-left:3px solid #FCD34D;border-radius:10px;padding:8px 10px;font-style:italic;color:#FEF3C7}
+@media (max-width:520px){.sharecard summary{grid-template-columns:1fr}.sharecard .ftxt{gap:4px}}
+.sharecard{margin-top:28px;border:2px solid #D4A72C}
+.sharecard summary{background:linear-gradient(140deg,#B45309,#7C2D12 45%,#062C22)}
+.sharecard .fico{border-radius:999px;animation:ping 2.2s infinite}
+.sharecard textarea{margin-top:4px}
+.chans{display:flex;margin-top:6px}
+.chans .share span{width:28px;height:28px;border-radius:99px;border:2px solid #fff;margin-right:-6px;transform:none}
+.chans .share svg{width:14px;height:14px}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(252,211,77,.7)}70%,100%{box-shadow:0 0 0 14px rgba(252,211,77,0)}}
+@media (prefers-reduced-motion:reduce){.sharecard .fico{animation:none}}
 .matrix-toggle{display:block;width:100%;margin-top:8px}
 /* Login */
 .links{display:flex;justify-content:space-between;gap:8px;margin:12px 0 0;flex-wrap:wrap}
@@ -2632,7 +2708,7 @@ const LocalDB = {
   },
   async login(id, pin){
     const k = id.trim().toLowerCase();
-    const hits = this.data().users.filter(u => (u.email.toLowerCase() === k || u.no_wa === id || String(u.nama_asli).trim().toLowerCase() === k) && u.pin === pin);
+    const hits = this.data().users.filter(u => (String(u.email || '').toLowerCase() === k || u.no_wa === id || String(u.nama_asli).trim().toLowerCase() === k) && u.pin === pin);
     const u = hits.length === 1 ? hits[0] : null;
     if(!u) throw new Error('Email/No. WA atau PIN salah.');
     if(!u.status_aktif) throw new Error('Akun nonaktif. Hubungi Admin.');
@@ -2712,7 +2788,7 @@ const SupaDB = {
       this.logout(); throw new Error('Sesi berakhir, silakan masuk lagi.');
     }
     if(!res.ok){
-      if(json?.code === 'PGRST202' || json?.code === 'PGRST205') throw new Error('Database belum diperbarui. Admin perlu menjalankan script SQL terbaru.');
+      if(json?.code === 'PGRST202' || json?.code === 'PGRST204' || json?.code === 'PGRST205') throw new Error('Database belum diperbarui. Admin perlu menjalankan script SQL terbaru.');
       if(json?.error_code === 'invalid_credentials') throw new Error('Email/No. WA atau password salah.');
       throw new Error(json?.message || json?.error_description || json?.msg || 'Gagal (' + res.status + ')');
     }
@@ -2815,17 +2891,24 @@ function usePreview(){
 
 /* ---------- State & hak akses ---------- */
 let S = null;                       // data + akun aktif
-const UI = {role:null, program:'all', tab:'dashboard', year:new Date().getFullYear(), masked:false, bank:'BNI', sub:'users', pay:{}};
+const UI = {home:true, share:null, role:null, program:'all', tab:'dashboard', year:new Date().getFullYear(), masked:false, bank:'BNI', sub:'users', pay:{}};
 
 const isStaff = () => UI.role === 'admin' || UI.role === 'bendahara';
 const isAdmin = () => UI.role === 'admin';
 const userById = id => S.users.find(u => u.id === id);
+/* Satu akun (email/No. WA) bisa memiliki beberapa Kode Donatur: baris kode tambahan menunjuk akun lewat pemilik_id */
+const milikku = u => !!u && (u.id === S.me.id || u.pemilik_id === S.me.id);
+const myCodes = () => S.users.filter(u => milikku(u) && u.kode_alias).sort((a,b) => aliasNo(a) - aliasNo(b));
+const myIds = () => new Set([S.me.id, ...myCodes().map(u => u.id)]);
+const accountOf = u => u?.pemilik_id ? userById(u.pemilik_id) || u : u;
+const codesOf = id => S.users.filter(u => (u.id === id || u.pemilik_id === id) && u.kode_alias).sort((a,b) => aliasNo(a) - aliasNo(b));
+const newId = () => crypto.randomUUID ? crypto.randomUUID() : uid();
 
 /* Satu-satunya pintu penampil identitas donatur */
 function who(u){
   if(!u) return 'Donasi Khusus';
   const code = u.kode_alias || ROLES[u.roles?.[0]] || 'Pengguna';
-  const mayName = (isStaff() && !UI.masked) || (UI.role === 'donatur' && u.id === S.me.id);
+  const mayName = (isStaff() && !UI.masked) || (UI.role === 'donatur' && milikku(u));
   return mayName && u.nama_asli ? code + ' — ' + u.nama_asli : code;
 }
 const activePrograms = () => S.programs.filter(p => p.status_program === 'Aktif');
@@ -2878,12 +2961,13 @@ async function renderGuest(){
   const bar = body => { $('#app').innerHTML = `<header><div class="head"><img src="${LOGO_PUTIH}" alt="BDI SPS">
     <div class="title"><h1>Taawun Dai BDI SPS PHM</h1><span class="muted">Campaign untuk Jamaah</span></div>
     <button class="btn ghost" data-act="guestExit">Masuk</button></div></header><main style="max-width:560px">${body}</main>${previewBadge()}`; };
-  bar('<div class="card muted">Memuat campaign…</div>');
+  const info = programInfo() + programRules() + appeals();
+  bar(info + '<div class="card muted">Memuat campaign…</div>');
   let list;
   try{ list = await DB.publicCampaigns(); }
-  catch(e){ if(GUEST && !S) bar(`<div class="card">Campaign belum bisa dimuat.<p class="muted">${esc(e.message)}</p></div>`); return; }
+  catch(e){ if(GUEST && !S) bar(info + `<div class="card">Campaign belum bisa dimuat.<p class="muted">${esc(e.message)}</p></div>`); return; }
   if(!GUEST || S) return;
-  bar(list.map(c => {
+  bar(info + (list.map(c => {
     const pct = Math.min(100, Math.floor(c.terkumpul / c.target_dana * 100));
     return `<div class="card"><h2 style="margin-bottom:2px">${esc(c.judul)}</h2><p class="muted">Untuk ${esc(c.nama_santri)}${c.deadline ? ' · sampai ' + tgl(c.deadline) : ''}</p>
       <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
@@ -2893,7 +2977,7 @@ async function renderGuest(){
         <p class="muted" style="margin-bottom:8px">QR berisi nomor rekening/VA saja (bukan QRIS). Simpan bukti transfer Anda. Angka terkumpul bertambah setelah dicatat Bendahara.</p>
         <button class="btn gold" data-copy="${esc(c.nomor_va)}">Salin Nomor</button></details>`
       : '<p><span class="badge red">Rekening belum diisi</span></p>'}</div>`;
-  }).join('') || '<div class="card muted">Belum ada campaign aktif.</div>');
+  }).join('') || '<div class="card muted">Belum ada campaign aktif.</div>'));
 }
 
 /* ---------- Lupa password & cek pendaftaran ---------- */
@@ -2937,7 +3021,7 @@ function handleRecovery(){
   }, 'Simpan Password', false);
 }
 
-const isDonor = () => S.me.roles.includes('donatur') && !!S.me.kode_alias;
+const isDonor = () => S.me.roles.includes('donatur') && myCodes().length > 0;
 /* Konfirmasi bayar & panduan transfer: Donatur dan Bendahara. Validasi: Bendahara saja. */
 const isTreasurer = () => UI.role === 'bendahara';
 const canPay = () => UI.role === 'donatur' ? isDonor() : isTreasurer();
@@ -2958,12 +3042,13 @@ function render(){
   if(!S.me.roles.includes(UI.role)) UI.role = Object.keys(ROLES).find(r => S.me.roles.includes(r));
   if(UI.program !== 'all' && !S.programs.some(p => p.id === UI.program)) UI.program = 'all';
   if(!tabs().some(t => t[0] === UI.tab)) UI.tab = 'dashboard';
+  if(UI.home){ $('#app').innerHTML = portal() + previewBadge(); return; }
   const opt = (v, label, sel) => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(label)}</option>`;
   $('#app').innerHTML = `
   <header><div class="head">
     <img src="${LOGO_PUTIH}" alt="BDI SPS">
     <div class="title"><h1>Taawun Dai BDI SPS PHM</h1>
-      <span class="muted">${UI.role === 'donatur' ? esc(who(S.me)) : !UI.masked ? esc(S.me.nama_asli) : esc(S.me.kode_alias || 'Nama disamarkan')}
+      <span class="muted">${UI.role === 'donatur' ? esc((S.me.nama_asli || '') + (myCodes().length ? ' (' + myCodes().map(u => u.kode_alias).join(', ') + ')' : '')) : !UI.masked ? esc(S.me.nama_asli) : esc(S.me.kode_alias || 'Nama disamarkan')}
       · <b class="as">${esc(ROLES[UI.role].replace(/ \(.*\)/, ''))}</b> · ${UI.program === 'all' ? 'Semua Program' : esc(S.programs.find(p => p.id === UI.program)?.nama_santri)}</span></div>
     <details class="menu"><summary aria-label="Menu"><span aria-hidden="true">☰</span><em> Menu</em></summary><div class="panel">
       <label>Program<select id="programSel">${opt('all','Semua Program (Gabungan)',UI.program)}
@@ -3015,16 +3100,91 @@ function foldCard(key, icon, title, info, body){
     ${open ? `<div class="foldbody">${body()}</div>` : ''}</div>`;
 }
 
+/* ---------- Tentang Program & Ketentuan (isi dari dokumen BDI SPS) ---------- */
+const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const CHEV = ico('M6 9l6 6 6-6');
+const bullets = (items, tag = 'ul', cls = 'ticks') => `<${tag} class="${cls}">${items.map(t => `<li>${t}</li>`).join('')}</${tag}>`;
+const fancy = (cls, icon, kicker, title, sub, extra, body, open = 'Buka') => `<details class="fancy ${cls}"><summary>
+  <span class="fico">${ico(icon)}</span><span class="ftxt"><em>${kicker}</em><b>${title}</b><small>${sub}</small>${extra}</span>
+  <span class="fbtn"><span class="buka">${open}</span><span class="tutup">Tutup</span>${CHEV}</span></summary><div class="fbody">${body}</div></details>`;
+function programInfo(){
+  const block = (t, html) => `<section><h3>${t}</h3>${html}</section>`;
+  const cards = items => `<div class="minis">${items.map(([b,p]) => `<div><b>${b}</b><span>${p}</span></div>`).join('')}</div>`;
+  const cta = `<div class="cta"><button type="button" class="btn gold" data-act="donasi">Donasi Sekarang</button><button type="button" class="btn" data-act="register">Daftar Jadi Orang Tua Asuh</button></div>`;
+  return fancy('about', 'M12 3L2 8l10 5 10-5-10-5zM6 11v5c3 3 9 3 12 0v-5M22 8v6', 'Tentang Program Ini', 'Siapkan Dai Hebat dari Kampung Sendiri', 'Program Beasiswa Dai Masa Depan SPS · dikelola BDI SPS', '', `
+    <p class="lead">Membantu pemuda berpotensi dari keluarga dhuafa menempuh pendidikan Islam, lalu mempersiapkan mereka kembali mengabdi sebagai dai, imam, guru ngaji, dan pembina umat di daerah asal.</p>
+    ${cta}
+    ${block('Mengapa program ini dibutuhkan?', `<p>Di sekitar wilayah operasi SPS (Senipah, Peciko, dan South Mahakam) masih ada kampung yang membutuhkan pendampingan dakwah berkelanjutan.</p>
+      <p>Banyak pemuda Muslim dari keluarga kurang mampu bersemangat belajar dan berpotensi menjadi dai, tetapi terhalang biaya untuk kuliah ilmu-ilmu Islam. Program ini menjembatani potensi itu dengan pendidikan dan pembinaan yang terarah.</p>`)}
+    ${block('Fokus pembinaan', cards([['Ilmu','Pendidikan dan penguatan ilmu-ilmu Islam'],['Pendampingan','Sepanjang masa studi'],['Akhlak','Disiplin dan tanggung jawab'],['Pengabdian','Persiapan melayani masyarakat setelah lulus']]))}
+    ${block('Siapa yang dapat mengikuti?', bullets(['Lulusan SMA/sederajat dari keluarga dhuafa atau yang membutuhkan dukungan biaya pendidikan','Bermotivasi belajar, berakhlak baik, dan berkomitmen untuk berdakwah','Diutamakan dari masyarakat sekitar ring 1 wilayah operasi SPS','Bersedia mengikuti seleksi, pendampingan, evaluasi, dan ketentuan pengabdian']) + '<p class="note">Penerimaan mengikuti hasil seleksi dan ketersediaan dana.</p>')}
+    ${block('Bentuk dukungan', cards([['Biaya pendidikan','SPP/kuliah, pendaftaran, dan biaya akademik yang disetujui'],['Kebutuhan dasar','Bantuan kos, makan, atau transportasi'],['Perlengkapan','Buku, laptop, dan kebutuhan belajar'],['Pembinaan','Pemantauan akademik, karakter, dan persiapan pengabdian']]) + '<p class="note">Cakupan tiap penerima dapat berbeda, sesuai kebutuhan, kebijakan program, serta dana yang tersedia.</p>')}
+    ${block('Pilihan kampus dan lembaga', `<div class="chips">${['Universitas Islam Madinah','STDI Imam Syafi’i, Jember','STIBA Makassar','LIPIA Jakarta','Lembaga Islam lain yang diverifikasi'].map(c => `<span>${c}</span>`).join('')}</div>
+      <p class="note">Penyebutan ini bukan pernyataan kerja sama, afiliasi, atau jaminan diterima. Universitas Islam Madinah berlaku bila calon mahasiswa memenuhi syarat dan diterima.</p>`)}
+    ${block('Dampak yang ingin diwujudkan', bullets(['Penerima beasiswa menyelesaikan pendidikan Islam dengan baik','Lahir lulusan yang berilmu, berakhlak, dan bijaksana dalam berdakwah','Penerima kembali mengabdi di kampung halaman atau wilayah sasaran','Masjid hidup dengan pengajaran Al-Qur’an, pembinaan keluarga, dan dakwah','Terbangun kader dakwah lokal yang bermanfaat jangka panjang'], 'ol', 'steps'))}
+    ${block('Jadilah bagian dari amal jariyah', cards([['Donatur rutin','Mulai Rp100.000 per bulan'],['Sponsor beasiswa','Mulai Rp3.000.000 per bulan'],['Donasi perlengkapan','Kitab, laptop, dan alat belajar'],['Infak umum','Kebutuhan operasional yang disetujui']]) + '<p class="note">Nominal merupakan usulan. Hubungi pengelola untuk kebutuhan dan skema terkini.</p>')}
+    ${block('Cara berdonasi', bullets(['Transfer ke Virtual Account program (atas nama BDIS), nomornya tertera di aplikasi','Simpan bukti transfer','Konfirmasikan sesuai petunjuk admin'], 'ol', 'steps') + '<p class="note">Donasi dikelola Tim BDI SPS dengan komitmen amanah dan pencatatan yang transparan.</p>')}
+    <div class="closing"><b>Jika belum bisa menjadi dai, bantu lahirkan dai dari kampung sendiri.</b><p>Setiap dukungan sesuai kemampuan menjadi bagian dari ikhtiar bersama untuk manfaat yang berkelanjutan.</p>${cta}</div>`);
+}
+function programRules(){
+  const rule = (icon, t, html) => `<section class="rule"><span>${ico(icon)}</span><div><h3>${t}</h3>${html}</div></section>`;
+  const facts = `<span class="facts">${[['≥ 3.00','IPK'],['8','semester'],['2 th','mengabdi']].map(([b,t]) => `<i><strong>${b}</strong> ${t}</i>`).join('')}</span>`;
+  return fancy('rules', 'M9 4h6v3H9zM9 5H5v16h14V5h-4M8.5 13l2.5 2.5 4.5-5', 'Ketentuan Program', 'Ketentuan Beasiswa Dai Masa Depan SPS', 'Cakupan, durasi, prestasi, pengabdian, dan akhlak', facts, `
+    ${rule('M3 7h18v12H3zM3 11h18M7 15h4', 'Cakupan beasiswa', bullets(['Beasiswa <b>tidak bersifat penuh</b>','Minimal mencakup <b>biaya SPP per semester</b>','Bantuan lain (akomodasi, kebutuhan akademik) bergantung pada donasi dan sponsor yang tersedia']))}
+    ${rule('M4 6h16v15H4zM4 10h16M8 3v5M16 3v5', 'Durasi', '<p>Maksimal <b>4 tahun masa kuliah</b> (8 semester reguler).</p>')}
+    ${rule('M5 20V10M12 20V4M19 20v-7', 'Syarat prestasi akademik', bullets(['Wajib mempertahankan <b>IPK ≥ 3.00</b> setiap semester','Bila di bawah 3.00, tim BDI SPS mengevaluasi: teguran, pendampingan, atau penghentian bertahap bila tidak ada perbaikan']))}
+    ${rule('M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 8v4M10 10h4', 'Pengabdian setelah lulus', bullets(['Wajib mengabdi <b>minimal 2 tahun</b> di Kecamatan Samboja, khususnya Kelurahan <b>Sanipah dan Pamedas</b>','Bentuknya: dai/mubaligh, membina masyarakat, mengaktifkan masjid/madrasah, atau program dakwah lain yang disepakati']))}
+    ${rule('M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'Kegiatan saat libur kuliah', bullets(['Libur panjang semester atau Ramadhan: wajib mengabdi <b>3–7 hari</b>','Menjadi imam, khatib, atau pengisi dakwah di <b>Masjid Hikmatul Bitrul SPS</b> atau masjid sekitar','Mulai <b>semester 3</b> diharapkan bertugas sebagai imam/khatib bertahap, sesuai kemampuan dan koordinasi']))}
+    ${rule('M12 21C5 17 3 12 3 8a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4-2 9-9 13z', 'Sikap dan akhlak', bullets(['Semangat belajar tinggi dan komitmen terhadap dakwah','Menjaga akhlak mulia, disiplin, kejujuran, dan adab penuntut ilmu','Tidak terlibat pelanggaran hukum atau tindakan yang bertentangan dengan ketentuan program','Pelanggaran dapat menjadi dasar evaluasi hingga pencabutan beasiswa']))}
+    <div class="closing"><p>Semoga Allah memberkahi setiap langkah perjuangan ini dan menjadikannya jalan kebaikan serta amal jariyah yang berkelanjutan.</p></div>`);
+}
+/* Ajakan menjadi Orang Tua Asuh (naskah dari BDI SPS) */
+function appeals(){
+  const card = (cls, emoji, title, question, body, close) => `<article class="appeal ${cls}">
+    <header><span aria-hidden="true">${emoji}</span><h2>${title}</h2></header>
+    <div class="abody"><p class="tanya">${question}</p>
+      <details class="baca"><summary><span class="buka">Baca selengkapnya</span><span class="tutup">Ringkas</span></summary>${body}</details>
+      <p class="pesan">${close}</p>
+      <div class="cta"><button type="button" class="btn gold" data-act="donasi">Dukung Beasiswa</button><button type="button" class="btn" data-act="register">Jadi Orang Tua Asuh</button></div></div></article>`;
+  return `<div class="appeals">
+  ${card('terang', '🤲', 'Lapangkan dan Terangi Kuburmu dengan Amal Jariyah',
+    'Kelak, saat kita tak lagi bisa berbuat apa-apa, amal apa yang ingin kita tinggalkan?',
+    `<p>Saat harta tak lagi bisa kita bawa, semoga ada amal yang terus memberi manfaat setelah kepergian kita.</p>
+     <p>Jadilah <b>Orang Tua Asuh Beasiswa Dai Masa Depan SPS</b>. Bantu pemuda yang memiliki semangat menuntut ilmu Islam, tetapi terkendala biaya, agar dapat belajar dan kelak kembali membina umat di kampung halamannya.</p>
+     <p>Bayangkan, ilmu yang ia ajarkan, Al-Qur'an yang ia bimbingkan, dan kebaikan yang tumbuh melalui dakwahnya—semoga menjadi bagian dari amal jariyah yang pahalanya terus mengalir dengan izin Allah.</p>
+     <p><b>Jangan hanya mewariskan harta. Ikhtiarkan warisan kebaikan yang manfaatnya terus terasa.</b></p>
+     <p>Jadilah Orang Tua Asuh Beasiswa Dai Masa Depan SPS.</p>`,
+    'Bantu lahirkan dai hari ini, tanam amal jariyah untuk akhirat nanti.')}
+  ${card('istana', '🏡', 'Bangun Istanamu di Surga dengan Amal Jariyah',
+    'Bagaimana jika sebagian rezeki yang kita keluarkan hari ini menjadi bagian dari ikhtiar membangun istana kita di surga kelak?',
+    `<p>Bukan dengan batu bata dan semen, tetapi dengan iman, keikhlasan, dan amal saleh yang kita harapkan diterima oleh Allah.</p>
+     <p>Melalui <b>Program Beasiswa Dai Masa Depan SPS</b>, Anda dapat membantu seorang pemuda menempuh pendidikan Islam, memperdalam ilmu, dan mempersiapkan diri menjadi dai yang bermanfaat bagi masyarakat.</p>
+     <p>Satu dukungan mungkin menjadi bagian dari perjalanan panjang seorang penuntut ilmu. Ilmu yang diamalkan dan diajarkan kepada orang lain dapat menghadirkan manfaat yang terus berlanjut.</p>
+     <p>Kita tidak mengetahui amal mana yang Allah terima. Namun, kita selalu punya kesempatan untuk berikhtiar menanam kebaikan sejak hari ini.</p>
+     <p><b>💚 Jadilah Orang Tua Asuh. Bantu pendidikan calon dai. Ambil bagian dalam menumbuhkan ilmu yang bermanfaat.</b></p>
+     <p><i>🏡 Mari berikhtiar menanam amal jariyah, berharap rahmat Allah dan surga-Nya.</i></p>`,
+    'Beasiswa Dai Masa Depan SPS — Siapkan Dai Hebat dari Kampung Sendiri.')}
+  </div>`;
+}
+function goDonate(){
+  if(S && canPay()){ UI.tab = 'konfirmasi'; render(); scrollTo(0,0); return; }
+  if(S){ UI.prgOpen = true; render(); $('[data-fold="prgOpen"]').scrollIntoView(); return; }
+  const va = $('main details.more');
+  if(va){ va.open = true; va.scrollIntoView({block:'center'}); } else toast('Info rekening belum tersedia. Silakan hubungi pengelola.');
+}
+
 const VIEWS = {
   dashboard(){
     const t = totals();
     let mine = '';
     if(UI.role === 'donatur'){
-      const rows = inScope(S.donations).filter(d => d.user_id === S.me.id)
+      const mineIds = myIds(), codes = myCodes();
+      const rows = inScope(S.donations).filter(d => mineIds.has(d.user_id))
         .sort((a,b) => String(b.periode_bulan?.[0]).localeCompare(String(a.periode_bulan?.[0])));
-      mine = foldCard('iurOpen', HUB.konfirmasi[1], 'Iuran Saya', `Terakhir dibayar ${periodLabel(lastPaid(S.me.id))} · Total ${rp(sum(rows.filter(d => d.status === 'APPROVED'), d => d.nominal))}`, () => `
+      mine = foldCard('iurOpen', HUB.konfirmasi[1], 'Iuran Saya', `${codes.length > 1 ? codes.length + ' Kode Donatur' : 'Terakhir dibayar ' + periodLabel(lastPaid(codes[0]?.id))} · Total ${rp(sum(rows.filter(d => d.status === 'APPROVED'), d => d.nominal))}`, () => `
         ${canPay() ? '<div class="row"><button class="btn gold" data-tab="konfirmasi">Konfirmasi Bayar</button></div>' : ''}
-        <h3>Riwayat (${rows.length})</h3><div style="max-height:300px;overflow:auto">${table(['Program','Periode','#Nominal','Status'], rows.map(d => `<tr>
+        ${codes.length > 1 ? `<p class="muted">${codes.map(u => esc(u.kode_alias) + ': terakhir ' + periodLabel(lastPaid(u.id))).join(' · ')}</p>` : ''}<h3>Riwayat (${rows.length})</h3><div style="max-height:300px;overflow:auto">${table(['Kode Donatur','Program','Periode','#Nominal','Status'], rows.map(d => `<tr>
+          <td>${esc(userById(d.user_id)?.kode_alias || '-')}</td>
           <td>${esc(S.programs.find(p => p.id === d.program_id)?.nama_santri)}</td>
           <td>${d.periode_bulan?.length ? d.periode_bulan.map(periodLabel).join(', ') : 'Donasi khusus'}</td>
           <td class="num">${rp(d.nominal)}</td>
@@ -3046,20 +3206,20 @@ const VIEWS = {
     const years = [...new Set([new Date().getFullYear(), UI.year, ...S.donations.flatMap(d => d.periode_bulan || []).map(p => +p.slice(0,4))])].sort();
     const memberIds = new Set([...inScope(S.members).map(m => m.user_id), ...allocs.map(a => a.user_id)]);
     const donors = [...memberIds].map(userById).filter(Boolean).filter(u => u.kode_alias).sort((a,b) => aliasNo(a) - aliasNo(b));
-    if(UI.role === 'donatur') donors.sort((a,b) => (b.id === S.me.id) - (a.id === S.me.id));
+    if(UI.role === 'donatur') donors.sort((a,b) => milikku(b) - milikku(a));
     const cell = {};
     allocs.forEach(a => cell[a.user_id + a.periode] = (cell[a.user_id + a.periode] || 0) + a.nominal);
     const periods = MONTHS.map((_,m) => UI.year + '-' + String(m+1).padStart(2,'0'));
     const start = scope().map(p => p.mulai_periode).filter(Boolean).sort()[0] || '';
     const yearTotal = sum(allocs.filter(a => a.periode.startsWith(UI.year + '-')), a => a.nominal);
     const khusus = approved().filter(d => d.jenis === 'khusus' && String(d.tanggal_transfer).startsWith(UI.year + '-'));
-    const solo = UI.role === 'donatur', shown = solo && !UI.others ? donors.filter(u => u.id === S.me.id) : donors;
-    const lain = solo ? donors.filter(u => u.id !== S.me.id).length : 0;
+    const solo = UI.role === 'donatur', shown = solo && !UI.others ? donors.filter(milikku) : donors;
+    const lain = solo ? donors.filter(u => !milikku(u)).length : 0;
     return foldCard('matOpen', 'M3 5h18v14H3zM3 10h18M9 5v14M15 5v14', 'Pembayaran Rutin', `Tahun Buku ${UI.year} · ${donors.length} donatur`, () => `
       <div class="row" style="margin:0"><label style="margin:0">Tahun Buku <select id="yearSel" style="width:auto">${years.map(y => `<option ${y === UI.year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
       <button class="btn sm" data-act="csv">Export CSV</button><button class="btn sm" data-act="print">Cetak PDF</button></div></div>
       <div class="scroll matrix-box ${shown.length > 5 ? 'tall' : ''}"><table class="matrix"><thead><tr><th>Donatur</th>${MONTHS.map(m => `<th>${m}</th>`).join('')}<th>Jumlah</th>${isStaff() ? '<th>Aksi</th>' : ''}</tr></thead>
-      <tbody>${shown.map(u => `<tr class="${u.id === S.me.id && UI.role === 'donatur' ? 'me' : ''}"><td>${donorCell(u)}${u.status_aktif ? '' : ' <span class="badge red">Nonaktif</span>'}</td>
+      <tbody>${shown.map(u => `<tr class="${UI.role === 'donatur' && milikku(u) ? 'me' : ''}"><td>${donorCell(u)}${u.status_aktif ? '' : ' <span class="badge red">Nonaktif</span>'}</td>
         ${periods.map(p => cell[u.id+p] ? `<td class="paid" title="${rp(cell[u.id+p])}" aria-label="${rp(cell[u.id+p])}">${cell[u.id+p] === u.komitmen_bulanan ? '✓' : ribu(cell[u.id+p])}</td>` : `<td class="${p < start ? 'off' : ''}">-</td>`).join('')}
         <td><b>${ribu(sum(periods, p => cell[u.id+p] || 0))}</b></td>
         ${isStaff() ? `<td>${u.status_aktif ? `<button class="btn sm" data-remind="${esc(u.id)}" aria-label="Reminder Private">Ingatkan</button>` : '-'}</td>` : ''}</tr>`).join('') || `<tr><td colspan="14">${lain ? 'Anda belum tercatat di program ini.' : 'Belum ada peserta.'}</td></tr>`}</tbody>
@@ -3109,11 +3269,12 @@ const VIEWS = {
 
   konfirmasi(){
     const pay = UI.pay, self = !isTreasurer();
-    const donors = self ? [S.me] : S.users.filter(u => u.kode_alias && u.status_aktif).sort((a,b) => aliasNo(a) - aliasNo(b));
+    const donors = self ? myCodes().filter(u => u.status_aktif) : S.users.filter(u => u.kode_alias && u.status_aktif).sort((a,b) => aliasNo(a) - aliasNo(b));
     const jamaah = !self && pay.jenis === 'khusus';
     if(!(jamaah && pay.user === 'jamaah') && !donors.some(u => u.id === pay.user)) pay.user = donors[0]?.id;
     const progs = activePrograms().filter(hasVA);
     if(!progs.some(p => p.id === pay.program)) pay.program = (progs.find(p => p.id === UI.program) || progs.find(p => S.members.some(m => m.user_id === pay.user && m.program_id === p.id)) || progs[0])?.id;
+    if(!donors.length && !jamaah) return '<div class="card muted">Belum ada Kode Donatur yang aktif. Hubungi Admin.</div>';
     if(!pay.program) return '<div class="card muted">Belum ada program dengan rekening yang lengkap.</div>';
     pay.jenis ||= 'rutin'; if(!pay.years?.length) pay.years = [new Date().getFullYear()];
     const camps = S.campaigns.filter(c => c.program_id === pay.program && c.status === 'Aktif');
@@ -3121,7 +3282,7 @@ const VIEWS = {
     const opt = (v,t,sel) => `<option value="${esc(v)}" ${String(v) === String(sel) ? 'selected' : ''}>${esc(t)}</option>`;
     const y = new Date().getFullYear();
     return `<form class="card" id="payForm" style="max-width:720px"><h2>Konfirmasi / Lapor Pembayaran</h2>
-      <label>Donatur<select name="user">${donors.map(u => opt(u.id, who(u), pay.user)).join('')}${jamaah ? opt('jamaah', 'Jamaah (tanpa akun)', pay.user) : ''}</select></label>
+      <label>Kode Donatur<select name="user">${donors.map(u => opt(u.id, who(u), pay.user)).join('')}${jamaah ? opt('jamaah', 'Jamaah (tanpa akun)', pay.user) : ''}</select></label>
       <label>Program Calon Dai<select name="program">${progs.map(x => opt(x.id, x.nama_santri, pay.program)).join('')}</select></label>
       <p class="muted" style="margin:-4px 0 10px">Transfer ke ${esc(p.bank)} <b>${esc(p.nomor_va)}</b> a.n. ${esc(p.nama_rekening)}</p>
       <label>Jenis<select name="jenis">${opt('rutin','Iuran Rutin Bulanan',pay.jenis)}${opt('khusus','Donasi Khusus / Insidental',pay.jenis)}</select></label>
@@ -3150,7 +3311,8 @@ const VIEWS = {
 
   campaign(){
     const list = inScope(S.campaigns).slice().sort((a,b) => a.status.localeCompare(b.status));
-    return `${foldCard('cmpOpen', HUB.campaign[1], 'Campaign Fundraising Khusus', `${list.length} campaign · ${list.filter(c => c.status === 'Aktif').length} aktif`, () => `<div class="row"><span><button class="btn sm" data-copy="${PUBLIC_URL}#campaign">Salin Link Jamaah</button>
+    return `${programInfo()}${programRules()}${appeals()}
+      ${foldCard('cmpOpen', HUB.campaign[1], 'Campaign Fundraising Khusus', `${list.length} campaign · ${list.filter(c => c.status === 'Aktif').length} aktif`, () => `<div class="row"><span><button class="btn sm" data-copy="${PUBLIC_URL}#campaign">Salin Link Jamaah</button>
       ${isStaff() ? '<button class="btn primary sm" data-act="addCampaign">+ Campaign Baru</button>' : ''}</span></div>
       <div class="grid">${list.map(c => {
         const got = collected(c), pct = Math.min(100, Math.floor(got / c.target_dana * 100));
@@ -3181,7 +3343,8 @@ const VIEWS = {
 
   kelola(){
     const fresh = S.registrations.filter(r => r.status === 'BARU');
-    const subs = [['users','Daftar User',HUB.kelola[1],S.users.length],['calon','Calon Donatur Baru','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-1a6 6 0 0 1 12 0v1M19 8v6m-3-3h6',fresh.length],['audit','Riwayat Aktivitas',HUB.antrean[1],S.audit.length],['program','Create Program Baru','M12 5v14M5 12h14',S.programs.length]];
+    const accounts = S.users.filter(u => !u.pemilik_id), codes = S.users.filter(u => u.kode_alias).sort((a,b) => aliasNo(a) - aliasNo(b));
+    const subs = [['users','Pengguna Aplikasi',HUB.kelola[1],accounts.length],['donatur','Daftar Donatur','M4 5h16v14H4zM8 10h8M8 14h5',codes.length],['calon','Calon Donatur Baru','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-1a6 6 0 0 1 12 0v1M19 8v6m-3-3h6',fresh.length],['audit','Riwayat Aktivitas',HUB.antrean[1],S.audit.length],['program','Create Program Baru','M12 5v14M5 12h14',S.programs.length]];
     const bar = `<div class="tabbar" role="tablist" aria-label="Kelola User">${subs.map(x => `<button type="button" role="tab" aria-selected="${UI.sub === x[0]}" data-sub="${x[0]}">
       <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[2]}"/></svg><i>${x[3]}</i></span><span>${x[1]}</span></button>`).join('')}</div>`;
     const hide = '<span class="muted">disamarkan</span>';
@@ -3191,21 +3354,31 @@ const VIEWS = {
     if(UI.sub === 'calon') return bar + `<div class="card"><h2>Calon Donatur Baru</h2><div class="${S.registrations.length > 5 ? 'limit' : ''}" data-rows="tbody tr">${table(['Tanggal','Nama','No. WA','Program','#Komitmen','Status'], S.registrations.map(r => `<tr>
       <td>${tgl(String(r.created_at).slice(0,10))}</td><td>${UI.masked ? hide : esc(r.nama)}</td><td>${UI.masked ? hide : esc(r.no_wa)}</td>
       <td>${esc(S.programs.find(p => p.id === r.program_id)?.nama_santri)}</td><td class="num">${rp(r.komitmen_bulanan)}</td>
-      <td>${r.status === 'BARU' ? `<button class="btn sm primary" data-reg-user="${esc(r.id)}">Buat Akun</button> <button class="btn sm" data-reg-reject="${esc(r.id)}">Tolak</button>` : `<span class="badge ${r.status === 'DITOLAK' ? 'red' : ''}">${esc(r.status)}</span>`}</td></tr>`), 'Belum ada pendaftar.')}</div></div>`;
+      <td>${r.status === 'BARU' ? `<button class="btn sm primary" data-reg-user="${esc(r.id)}">Buat Akun / Kode</button> <button class="btn sm" data-reg-reject="${esc(r.id)}">Tolak</button>` : `<span class="badge ${r.status === 'DITOLAK' ? 'red' : ''}">${esc(r.status)}</span>`}</td></tr>`), 'Belum ada pendaftar.')}</div></div>`;
     if(UI.sub === 'audit') return bar + `<div class="card"><h2>Riwayat Aktivitas</h2><div class="${S.audit.length > 5 ? 'limit' : ''}" data-rows="tbody tr">${table(['Waktu','Pelaku','Aksi','Detail'], S.audit.map(a => `<tr>
       <td style="white-space:nowrap">${new Date(a.timestamp).toLocaleString('id-ID')}</td><td>${a.actor_id ? esc(who(userById(a.actor_id))) : 'Publik'}</td>
       <td>${esc(a.aksi)}</td><td>${esc(a.detail)}</td></tr>`), 'Belum ada perubahan.')}</div></div>`;
-    const list = S.users.slice().sort((a,b) => aliasNo(a) - aliasNo(b));
-    return bar + `<div class="card"><div class="row"><h2>Daftar Pengguna</h2><button class="btn primary sm" data-act="addUser">+ Tambah User</button></div>
+    const progNames = id => S.members.filter(m => m.user_id === id).map(m => esc(S.programs.find(p => p.id === m.program_id)?.nama_santri)).join(', ') || '-';
+    const status = u => `<span class="badge ${u.status_aktif ? '' : 'red'}">${u.status_aktif ? 'Aktif' : 'Nonaktif'}</span>`;
+    const toggle = u => u.id === S.me.id ? '' : ` <button class="btn sm" data-toggle-user="${esc(u.id)}">${u.status_aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`;
+    const del = u => u.id === S.me.id ? '' : ` <button class="btn sm danger" data-del-user="${esc(u.id)}">Hapus</button>`;
+    const box = (rows, html) => `<div class="freeze ${rows > 5 ? 'limit' : ''}" data-rows="tbody tr">${html}</div>`;
+    if(UI.sub === 'donatur') return bar + `<div class="card"><div class="row"><h2>Daftar Donatur</h2><button class="btn primary sm" data-act="addDonor">+ Tambah Kode Donatur</button></div>
+      <p class="muted">Satu akun boleh punya beberapa Kode Donatur, misalnya satu kode untuk tiap program.</p>
+      ${box(codes.length, table(['Kode Donatur','Nama pada Kode','Akun Pemilik','Program Diikuti','#Komitmen/Bln','Status','Aksi'], codes.map(u => { const a = accountOf(u), login = a.email || a.no_wa; return `<tr>
+        <td><b>${esc(u.kode_alias)}</b></td><td>${UI.masked ? hide : esc(u.nama_asli)}</td>
+        <td>${!login ? '<span class="badge gold">Belum punya akun</span>' : UI.masked ? hide : esc(a.nama_asli) + '<br><small class="muted">' + esc(a.no_wa || a.email) + '</small>'}</td>
+        <td>${progNames(u.id)}</td><td class="num">${rp(u.komitmen_bulanan)}</td><td>${status(u)}</td>
+        <td style="white-space:nowrap"><button class="btn sm" data-edit-donor="${esc(u.id)}">Edit</button>${toggle(u)}${u.pemilik_id || !login ? del(u) : ''}</td></tr>`; }), 'Belum ada Kode Donatur.'))}</div>`;
+    const list = accounts.slice().sort((a,b) => String(a.nama_asli).localeCompare(String(b.nama_asli)));
+    return bar + `<div class="card"><div class="row"><h2>Pengguna Aplikasi</h2><button class="btn primary sm" data-act="addUser">+ Tambah Pengguna</button></div>
       ${IS_LIVE ? '<p class="muted">Agar bisa login, buat akun dengan email yang sama di Supabase (Authentication).</p>' : ''}
-      <div class="freeze ${list.length > 5 ? 'limit' : ''}" data-rows="tbody tr">${table(['Kode Alias','Nama Asli','No. WA','Peran','Program Diikuti','#Komitmen/Bln','Status','Aksi'], list.map(u => `<tr>
-        <td><b>${esc(u.kode_alias || '-')}</b></td><td>${UI.masked ? hide : esc(u.nama_asli)}</td><td>${UI.masked ? hide : esc(u.no_wa || '-')}</td>
+      ${box(list.length, table(['Nama','No. WA','Email','Peran','Kode Donatur','Status','Aksi'], list.map(u => `<tr>
+        <td><b>${UI.masked ? hide : esc(u.nama_asli)}</b></td><td>${UI.masked ? hide : esc(u.no_wa || '-')}</td><td>${UI.masked ? hide : esc(u.email || '-')}</td>
         <td>${u.roles.map(r => `<span class="badge">${ROLES[r]}</span>`).join(' ')}</td>
-        <td>${S.members.filter(m => m.user_id === u.id).map(m => esc(S.programs.find(p => p.id === m.program_id)?.nama_santri)).join(', ') || '-'}</td>
-        <td class="num">${u.kode_alias ? rp(u.komitmen_bulanan) : '-'}</td>
-        <td><span class="badge ${u.status_aktif ? '' : 'red'}">${u.status_aktif ? 'Aktif' : 'Nonaktif'}</span></td>
-        <td style="white-space:nowrap"><button class="btn sm" data-edit-user="${esc(u.id)}">Edit User</button>
-          ${u.id === S.me.id ? '' : `<button class="btn sm" data-toggle-user="${esc(u.id)}">${u.status_aktif ? 'Nonaktifkan' : 'Aktifkan'}</button> <button class="btn sm danger" data-del-user="${esc(u.id)}">Hapus</button>`}</td></tr>`))}</div></div>`;
+        <td>${codesOf(u.id).map(c => `<button class="btn sm" data-edit-donor="${esc(c.id)}">${esc(c.kode_alias)}</button>`).join(' ') || '-'}</td>
+        <td>${status(u)}${u.email || u.no_wa ? '' : '<br><small class="muted">belum bisa login</small>'}</td>
+        <td style="white-space:nowrap"><button class="btn sm" data-edit-user="${esc(u.id)}">Edit</button>${toggle(u)}${del(u)}</td></tr>`)))}</div>`;
   }
 };
 
@@ -3280,35 +3453,72 @@ function programForm(p){
 const nextAlias = () => 'DOA ' + (Math.max(0, ...S.users.map(u => aliasNo(u)).filter(n => n < 9999)) + 1);
 function userForm(u, reg){
   if(!isAdmin()) return;
-  openForm(u ? 'Edit User' : 'Tambah User', [
+  openForm(u ? 'Edit Pengguna' : 'Tambah Pengguna', [
     {name:'nama_asli', label:'Nama Asli', value:u?.nama_asli ?? reg?.nama},
     {name:'email', label:'Email', type:'email', value:u?.email, required:false},
     {name:'no_wa', label:'No. WhatsApp', value:u?.no_wa ?? reg?.no_wa, required:false},
     ...(IS_LIVE ? [] : [{name:'pin', label:'PIN (minimal 6 karakter)', type:'password', value:u?.pin, required:!u}]),
     {name:'roles', label:'Peran (boleh lebih dari satu)', type:'checks', value:u?.roles ?? ['donatur'], options:Object.entries(ROLES)},
-    {name:'kode_alias', label:'Kode Alias (khusus Donatur; kosongkan untuk otomatis)', value:u && !u.roles.includes('donatur') ? '' : u?.kode_alias || nextAlias(), required:false},
-    {name:'komitmen_bulanan', label:'Komitmen Bulanan (Rp)', type:'number', value:u?.komitmen_bulanan ?? reg?.komitmen_bulanan ?? 100000},
     {name:'status_aktif', label:'Status', type:'select', value:u?.status_aktif ?? true, options:[[true,'Aktif'],[false,'Nonaktif (riwayat tetap tersimpan)']]},
-    {name:'programs', label:'Program Dai yang diikuti', type:'checks', value:u ? S.members.filter(m => m.user_id === u.id).map(m => m.program_id) : reg ? [reg.program_id] : [], options:programOptions()}
+    ...(u ? [] : [
+      {name:'komitmen_bulanan', label:'Komitmen Bulanan (Rp, untuk Donatur)', type:'number', value:reg?.komitmen_bulanan ?? 100000},
+      {name:'programs', label:'Program Dai yang diikuti', type:'checks', value:reg ? [reg.program_id] : [], options:programOptions()}])
   ], async v => {
     const {programs, ...row} = v;
     row.status_aktif = row.status_aktif === 'true';
-    row.kode_alias = row.kode_alias.toUpperCase().replace(/^DOA\s*/, 'DOA ');
     if(!row.roles.length) throw new Error('Pilih minimal satu peran.');
     /* alias DOA hanya untuk Donatur; bekas donatur yang punya riwayat setoran tetap memegang kodenya */
-    if(row.roles.includes('donatur')) row.kode_alias ||= u?.kode_alias || nextAlias();
+    if(row.roles.includes('donatur')) row.kode_alias = u?.kode_alias || (u && codesOf(u.id).length ? '' : nextAlias());
     else row.kode_alias = u?.kode_alias && S.donations.some(d => d.user_id === u.id) ? u.kode_alias : '';
     /* Donatur hasil migrasi belum punya kontak: tetap boleh diedit */
     if(!row.email && !row.no_wa && (!u || u.email || u.no_wa)) throw new Error('Isi email atau No. WA.');
     if(S.users.some(x => x.id !== u?.id && ((row.kode_alias && x.kode_alias === row.kode_alias) || (row.email && x.email === row.email) || (row.no_wa && x.no_wa === row.no_wa))))
-      throw new Error('Kode alias, email, atau No. WA sudah dipakai.');
+      throw new Error('Email atau No. WA sudah dipakai. Untuk kode tambahan, buka Daftar Donatur → Tambah Kode Donatur.');
     if(u && u.id === S.me.id && (!row.status_aktif || !row.roles.includes('admin'))) throw new Error('Anda tidak bisa mencabut akses Admin milik sendiri.');
     if(IS_LIVE){ row.kode_alias ||= null; row.email ||= null; row.no_wa ||= null; }
     else if((!u || row.pin) && row.pin.length < 6) throw new Error('PIN minimal 6 karakter.');
     const id = u?.id || (crypto.randomUUID ? crypto.randomUUID() : uid());
     await DB.save('users', {id, ...row}, !u);
-    await DB.setMembers('user_id', id, programs);
+    if(!u) await DB.setMembers('user_id', id, programs);
     if(reg) await DB.save('registrations', {id:reg.id, status:'DIPROSES'});
+  });
+}
+
+const cleanCode = v => String(v || '').trim().toUpperCase().replace(/^DOA\s*/, 'DOA ');
+/* Tambah / ubah Kode Donatur, termasuk memindahkan kode tanpa login ke sebuah akun */
+function donorForm(row, preset = {}){
+  if(!isAdmin()) return;
+  const own = row && !row.pemilik_id && (row.email || row.no_wa || row.id === S.me.id || S.users.some(x => x.pemilik_id === row.id));
+  const accounts = S.users.filter(u => !u.pemilik_id && (u.email || u.no_wa) && u.id !== row?.id)
+    .sort((a,b) => String(a.nama_asli).localeCompare(String(b.nama_asli)));
+  const options = accounts.map(a => [a.id, a.nama_asli + ' · ' + (a.no_wa || a.email)]);
+  if(!row && !accounts.length){ toast('Buat dulu akun pengguna yang punya email atau No. WA.'); return; }
+  openForm(row ? 'Edit Kode Donatur' : 'Tambah Kode Donatur', [
+    ...(own ? [] : [{name:'pemilik', label:'Akun Pemilik', type:'select', value:row?.pemilik_id ?? preset.pemilik ?? (row ? '' : options[0][0]), required:!row,
+      options: row ? [['','Belum punya akun']].concat(options) : options}]),
+    {name:'kode', label:'Kode Donatur', value:row?.kode_alias ?? nextAlias()},
+    {name:'nama', label:'Nama pada Kode tambahan (kosongkan = nama pemilik akun)', value:row?.nama_asli ?? '', required:false},
+    {name:'komitmen', label:'Komitmen Bulanan (Rp)', type:'number', value:row?.komitmen_bulanan ?? preset.komitmen ?? 100000},
+    {name:'status', label:'Status', type:'select', value:row?.status_aktif ?? true, options:[[true,'Aktif'],[false,'Nonaktif']]},
+    {name:'programs', label:'Program Dai yang diikuti kode ini', type:'checks', value:row ? S.members.filter(m => m.user_id === row.id).map(m => m.program_id) : preset.programs ?? [], options:programOptions()}
+  ], async v => {
+    const kode = cleanCode(v.kode), owner = own ? null : userById(v.pemilik);
+    if(!kode) throw new Error('Kode Donatur wajib diisi.');
+    /* akun yang belum punya kode memakai barisnya sendiri untuk kode pertamanya */
+    const first = !row && owner && !owner.kode_alias;
+    const id = row?.id || (first ? owner.id : newId());
+    if(S.users.some(x => x.id !== id && x.kode_alias === kode)) throw new Error('Kode Donatur ' + kode + ' sudah dipakai.');
+    const data = {id, kode_alias:kode, komitmen_bulanan:v.komitmen, status_aktif:v.status === 'true'};
+    if(first){ delete data.status_aktif; data.roles = [...new Set([...owner.roles, 'donatur'])]; }
+    else{
+      data.nama_asli = v.nama || owner?.nama_asli || row?.nama_asli || 'Belum diisi';
+      if(owner){ data.pemilik_id = owner.id; data.roles = ['donatur']; if(IS_LIVE){ data.email = null; data.no_wa = null; } }
+      else if(row?.pemilik_id) data.pemilik_id = null;
+    }
+    await DB.save('users', row || first ? data : {roles:['donatur'], ...data}, !row && !first);
+    if(owner && !first && !owner.roles.includes('donatur')) await DB.save('users', {id:owner.id, roles:[...owner.roles, 'donatur']});
+    await DB.setMembers('user_id', id, v.programs);
+    if(preset.reg) await DB.save('registrations', {id:preset.reg, status:'DIPROSES'});
   });
 }
 
@@ -3420,7 +3630,7 @@ document.addEventListener('input', ev => {
   if(t.classList.contains('waText')) t.parentElement.querySelector('.waLink').href = waUrl(t.dataset.phone, t.value);
 });
 document.addEventListener('click', ev => {
-  const ig = ev.target.closest('a.share[data-copy]'); if(ig) copyText(ig.dataset.copy);
+  const sh = ev.target.closest('a[data-share]'); if(sh && /^(ig|fb)$/.test(sh.dataset.share)) copyText($('#shareText').value);
   const b = ev.target.closest('[data-act=waCopy]');
   if(b) copyText(b.closest('.row').previousElementSibling.value);
 });
@@ -3496,7 +3706,7 @@ ${link}`;
     d.innerHTML = `<h2>Reminder Private: ${esc(who(u))}</h2>${picker}
       <div style="text-align:center">${qrSvg(p.nomor_va).replace('class="qr"','class="qr" style="margin:6px auto"')}<b>${esc(p.bank)} ${esc(p.nomor_va)}</b></div>
       ${UI.masked ? '<p class="muted">Mode privasi aktif: nama tidak ikut di pesan.</p>' : ''}
-      ${waBox(u.no_wa, text, '↗️ Kirim ke WA Donatur')}<div class="row" style="justify-content:flex-end;margin:0"><button class="btn" data-close>Tutup</button></div>`;
+      ${waBox(accountOf(u).no_wa, text, '↗️ Kirim ke WA Donatur')}<div class="row" style="justify-content:flex-end;margin:0"><button class="btn" data-close>Tutup</button></div>`;
   }
   if(!d.open) d.showModal();
   if($('#remindProg')) $('#remindProg').onchange = e => { e.stopPropagation(); reminderModal(userId, e.target.value); };
@@ -3532,6 +3742,7 @@ function payChanged(name){
     f.elements.nominal.value = f.querySelectorAll('[name=periode]:checked').length * fee || '';
   }else if(['user','program','jenis','campaign'].includes(name)){
     UI.pay[name] = f.elements[name].value;
+    if(name === 'user') UI.pay.program = undefined; /* program mengikuti kode yang dipilih */
     if(name !== 'campaign') render();
   }
 }
@@ -3550,7 +3761,7 @@ document.addEventListener('submit', async ev => {
     const user = fd.get('user'), program = fd.get('program'), tamu = user === 'jamaah' && jenis === 'khusus' && isTreasurer();
     const row = {user_id:tamu ? null : user, program_id:program, jenis, periode_bulan:periode, nominal, tanggal_transfer:fd.get('tanggal'),
       campaign_id: jenis === 'khusus' ? fd.get('campaign') || null : null,
-      bukti_url: await DB.upload(file, 'bukti-transfer/' + user), status:'MENUNGGU_VALIDASI', catatan_donatur:String(fd.get('catatan')).trim()};
+      bukti_url: await DB.upload(file, 'bukti-transfer/' + (isTreasurer() ? user : S.me.id)), status:'MENUNGGU_VALIDASI', catatan_donatur:String(fd.get('catatan')).trim()};
     await DB.save('donations', row);
     const text = `Assalamu'alaikum Bendahara, saya sudah transfer untuk program ${S.programs.find(p => p.id === program).nama_santri}.
 Kode: ${userById(user)?.kode_alias || 'Jamaah'}
@@ -3577,7 +3788,7 @@ Semoga menjadi amal jariyah yang terus mengalir, membawa keberkahan bagi keluarg
 Jazakumullahu khairan atas konfirmasi ${rp(d.nominal)} untuk program ${p.nama_santri} (${periodText(d)}).
 Mohon maaf, konfirmasi ini belum bisa kami setujui: ${reason}
 Mohon berkenan memperbaiki dan mengirim ulang lewat menu Konfirmasi Bayar.`;
-  waModal(reason === undefined ? 'Disetujui: kirim ucapan terima kasih' : 'Ditolak: kirim permintaan perbaikan', u?.no_wa, text, '', 'Kirim WA ke Donatur');
+  waModal(reason === undefined ? 'Disetujui: kirim ucapan terima kasih' : 'Ditolak: kirim permintaan perbaikan', accountOf(u)?.no_wa, text, '', 'Kirim WA ke Donatur');
 }
 async function setStatus(id, patch){
   const d = S.donations.find(x => x.id === id);
@@ -3646,6 +3857,8 @@ async function toggleUser(id){
 function deleteUser(id){
   const u = userById(id);
   if(!u || !isAdmin() || id === S.me.id) return;
+  const anak = S.users.filter(x => x.pemilik_id === id);
+  if(anak.length){ toast('Akun ini masih punya Kode Donatur ' + anak.map(x => x.kode_alias).join(', ') + '. Pindahkan atau hapus dulu di Daftar Donatur.'); return; }
   const riwayat = S.donations.filter(d => d.user_id === id || d.approved_by === id).length;
   const nama = esc(UI.masked ? (u.kode_alias || 'akun ini') : u.nama_asli);
   if(riwayat){
@@ -3673,8 +3886,52 @@ const HUB = {
   transfer:['Nomor VA, QR, dan cara bayar','M4 8h14l-4-4M20 16H6l4 4'],
   campaign:['Galang dana dan program dai','M4 10v4h3l9 5V5l-9 5zM19 9v6'],
   laporan:['Susun pesan laporan WhatsApp','M21 4 3 11l7 3 3 7zM10 14l5-5'],
-  kelola:['Atur akun, peran, dan alias','M16 20v-2a4 4 0 0 0-8 0v2M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 20v-2a3 3 0 0 0-2-3M4 20v-2a3 3 0 0 1 2-3']
+  kelola:['Akun, peran, dan Kode Donatur','M16 20v-2a4 4 0 0 0-8 0v2M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 20v-2a3 3 0 0 0-2-3M4 20v-2a3 3 0 0 1 2-3']
 };
+const SHARE_ICON = {
+  wa:'M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z',
+  ig:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5h.01',
+  fb:'M14 21v-8h3l.5-3.5H14V7.5c0-1 .5-1.8 2-1.8h1.7V2.8C17 2.6 16 2.5 15 2.5c-2.7 0-4.5 1.6-4.5 4.5v2.5H7.5V13h3v8',
+  mail:'M3 5h18v14H3zM3 7l9 6 9-6'
+};
+/* Draf ajakan hanya memuat nama program, capaian campaign, dan tautan jamaah; tidak ada data donatur */
+function campaignDraft(){
+  const names = scope().map(p => p.nama_santri).join(' dan ');
+  const camps = inScope(S.campaigns).filter(c => c.status === 'Aktif')
+    .map(c => `📌 ${c.judul}: terkumpul ${rp(collected(c))} dari ${rp(c.target_dana)}`).join('\n');
+  return `🌙 Mari Bersama Mencetak Calon Dai
+
+Assalamu'alaikum warahmatullahi wabarakatuh.
+
+Program Orang Tua Asuh BDI SPS PHM mendampingi ${names || 'para calon dai'} menempuh pendidikan.
+${camps ? '\n' + camps + '\n' : ''}
+Setiap dukungan, berapa pun, insya Allah menjadi amal jariyah yang terus mengalir.
+
+Info & donasi: ${PUBLIC_URL}#campaign
+
+Jazakumullahu khairan. 🤲`;
+}
+const SHARE_SUBJECT = 'Program Orang Tua Asuh BDI SPS PHM';
+function shareHref(k, text){
+  const e = encodeURIComponent;
+  return {wa:'https://wa.me/?text=' + e(text), ig:'https://www.instagram.com/',
+    fb:'https://www.facebook.com/sharer/sharer.php?u=' + e(PUBLIC_URL + '#campaign'),
+    mail:'mailto:?subject=' + e(SHARE_SUBJECT) + '&body=' + e(text)}[k];
+}
+function shareCard(){
+  const text = UI.share ?? campaignDraft();
+  const btn = (k, label) => `<a class="share ${k}" data-share="${k}" href="${esc(shareHref(k, text))}" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SHARE_ICON[k]}"/></svg></span>${label}</a>`;
+  const chips = `<span class="chans">${['wa','ig','fb','mail'].map(k => `<i class="share ${k}"><span>${ico(SHARE_ICON[k])}</span></i>`).join('')}</span>`;
+  return fancy('sharecard', 'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 10.5l6.8-4M8.6 13.5l6.8 4',
+    '🌿 Bagikan program ini', 'Sebarkan Kebaikan, Panen Pahala Kebaikan', `<span class="ajak">📲 <strong>Jadikan jari jemarimu sebagai jalan tersebarnya kebaikan.</strong> Satu kebaikan yang kamu bagikan hari ini, bisa menjadi sebab hadirnya manfaat yang terus mengalir esok hari.</span><span class="ajak ladang">Jangan biarkan dunia digital hanya menjadi tempat kita menghabiskan waktu. Jadikan ia ladang amal yang kita harapkan pahalanya di sisi Allah. 🤍</span>`, chips, `
+    <p>Betapa banyak jari jemari kita menghabiskan waktu di media sosial dan dunia online untuk hal-hal yang berlalu begitu saja. Kini, saatnya mengubah setiap sentuhan layar menjadi jalan kebaikan.</p>
+    <p>Sebarkan ilmu yang bermanfaat, bagikan nasihat yang mengingatkan, dan bantu lahirkan generasi dai melalui <b>Beasiswa Dai Masa Depan SPS</b>.</p>
+    <p class="muted">Draf ajakan sudah disiapkan. Ubah seperlunya, lalu pilih tujuan.</p>
+    <textarea id="shareText" rows="11" aria-label="Narasi campaign">${esc(text)}</textarea>
+    <div class="shares">${btn('wa','WhatsApp')}${btn('ig','Instagram')}${btn('fb','Facebook')}${btn('mail','Email')}</div>
+    <div class="row" style="margin:0;justify-content:space-between"><span class="muted">Instagram &amp; Facebook: teks tersalin, tinggal tempel.</span>
+      <span><button type="button" class="btn sm" data-act="shareReset">Draf awal</button> <button type="button" class="btn sm primary" data-act="shareCopy">Salin Teks</button></span></div>`, 'Bagikan Sekarang');
+}
 function hubFilters(){
   const mine = new Set(S.members.filter(m => m.user_id === S.me.id).map(m => m.program_id));
   const opt = (v, label, sel) => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(label)}</option>`;
@@ -3682,45 +3939,36 @@ function hubFilters(){
     ${S.programs.map(p => opt(p.id, p.nama_santri + (p.status_program === 'Aktif' ? '' : ' (Lulus)') + (mine.has(p.id) ? ' · diikuti' : ''), UI.program)).join('')}</select></label>
     <label>Masuk sebagai<select id="hubRole">${S.me.roles.map(r => opt(r, ROLES[r], UI.role)).join('')}</select></label></div>`;
 }
-const SHARE_ICON = {
-  wa:'M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z',
-  ig:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5h.01',
-  fb:'M14 21v-8h3l.5-3.5H14V7.5c0-1 .5-1.8 2-1.8h1.7V2.8C17 2.6 16 2.5 15 2.5c-2.7 0-4.5 1.6-4.5 4.5v2.5H7.5V13h3v8',
-  mail:'M3 5h18v14H3zM3 7l9 6 9-6'
-};
-/* Hanya berisi nama program dan tautan jamaah; tidak ada data donatur */
-function shareRow(){
-  const url = PUBLIC_URL + '#campaign', nama = scope().map(p => p.nama_santri).join(', ');
-  const teks = `Mari dukung Program Orang Tua Asuh Calon Dai${nama ? ' (' + nama + ')' : ''} BDI SPS PHM.`;
-  const enc = encodeURIComponent;
-  const btn = (k, label, href, extra = '') => `<a class="share ${k}" href="${esc(href)}" target="_blank" rel="noopener" ${extra}><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SHARE_ICON[k]}"/></svg></span>${label}</a>`;
-  return `<p class="sharetitle">Bagikan program</p><div class="shares">
-    ${btn('wa', 'WhatsApp', 'https://wa.me/?text=' + enc(teks + ' ' + url))}
-    ${btn('ig', 'Instagram', 'https://www.instagram.com/', `data-copy="${esc(teks + ' ' + url)}"`)}
-    ${btn('fb', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url))}
-    ${btn('mail', 'Email', 'mailto:?subject=' + enc('Program Orang Tua Asuh BDI SPS PHM') + '&body=' + enc(teks + '\n\n' + url))}
-  </div><p class="muted">Instagram: teks tersalin otomatis, tinggal tempel di postingan atau DM.</p>`;
+function portal(){
+  const list = tabs(), t = totals();
+  const main = list.some(x => x[0] === 'antrean') && t.antre ? 'antrean' : list.some(x => x[0] === 'konfirmasi') && UI.role === 'donatur' ? 'konfirmasi' : 'dashboard';
+  const name = UI.masked ? (myCodes()[0]?.kode_alias || ROLES[UI.role]) : S.me.nama_asli;
+  return `<div class="portal">
+    <section class="phero"><div class="pwrap">
+      <div class="ptop"><img src="${LOGO_PUTIH}" alt="BDI SPS"><span>Taawun Dai BDI SPS PHM</span><button type="button" class="pout" data-act="logout">Keluar</button></div>
+      <p class="salam">Assalamu'alaikum,</p><h1>${esc(name)}</h1>
+      <p class="who"><b>${esc(ROLES[UI.role].replace(/ \(.*\)/, ''))}</b> · ${UI.program === 'all' ? 'Semua Program' : esc(S.programs.find(p => p.id === UI.program)?.nama_santri)}</p>
+      <div class="pstats"><div><span>Saldo Akhir</span><b>${rp(t.saldo)}</b></div><div><span>Pemasukan</span><b>${rp(t.masuk)}</b></div><div><span>Pengeluaran</span><b>${rp(t.keluar)}</b></div></div>
+    </div></section>
+    <div class="pwrap pbody">
+      ${hubFilters()}
+      <h2>Mau membuka menu apa?</h2>
+      <div class="tiles">${list.map((x,i) => `<button type="button" class="tile ${x[0] === main ? 'main' : ''}" data-tab="${x[0]}" data-hubgo style="animation-delay:${i*45}ms">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HUB[x[0]][1]}"/></svg></span><b>${x[1]}</b><small>${HUB[x[0]][0]}</small><i aria-hidden="true">→</i></button>`).join('')}</div>
+      ${shareCard()}
+    </div></div>`;
 }
+/* Portal Home adalah halaman, bukan jendela pop-up */
 function openHub(){
   if(!S) return;
-  const d = $('#dlg'), list = tabs();
-  const main = list.some(t => t[0] === 'antrean') && totals().antre ? 'antrean' : list.some(t => t[0] === 'konfirmasi') && UI.role === 'donatur' ? 'konfirmasi' : 'dashboard';
-  const name = UI.masked ? (S.me.kode_alias || ROLES[UI.role]) : S.me.nama_asli;
-  d.className = 'hub';
-  d.innerHTML = `<div class="hubhead"><button type="button" class="x" data-close aria-label="Tutup">×</button>
-      <span>Assalamu'alaikum,</span><h2>${esc(name)}</h2>
-      </div>
-    <div class="hubbody">${hubFilters()}
-    <p>Mau membuka menu apa?</p><div class="tiles">${list.map((t,i) => `<button type="button" class="tile ${t[0] === main ? 'main' : ''}" data-tab="${t[0]}" data-hubgo ${t[0] === main ? 'autofocus' : ''} style="animation-delay:${i*35}ms">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HUB[t[0]][1]}"/></svg><b>${t[1]}</b><small>${HUB[t[0]][0]}</small></button>`).join('')}</div>${shareRow()}</div>`;
-  if(!d.open) d.showModal();
+  if($('#dlg').open) $('#dlg').close();
+  UI.home = true; render(); scrollTo(0,0);
 }
-$('#dlg').addEventListener('close', () => $('#dlg').className = '');
 
 function openDeepLink(){
-  if(S && guestHash()){ UI.tab = 'campaign'; render(); }
+  if(S && guestHash()){ UI.tab = 'campaign'; UI.home = false; render(); }
   const m = location.hash.match(/^#transfer-(.+)$/);
-  if(S && m && S.programs.some(p => p.id === m[1])){ UI.role = ['donatur','bendahara'].find(r => S.me.roles.includes(r)) || UI.role; UI.program = m[1]; UI.tab = 'transfer'; render(); }
+  if(S && m && S.programs.some(p => p.id === m[1])){ UI.role = ['donatur','bendahara'].find(r => S.me.roles.includes(r)) || UI.role; UI.program = m[1]; UI.tab = 'transfer'; UI.home = false; render(); }
 }
 
 /* ---------- Cetak A4 ---------- */
@@ -3784,17 +4032,21 @@ document.addEventListener('submit', async ev => {
   try{
     await DB.login(f.elements.user.value.trim(), f.elements.pin.value);
     const as = f.elements.as.value;
-    Object.assign(UI, {role:as || null, program:'all', tab:'dashboard', masked:false, matOpen:false, tplOpen:false, iurOpen:false, others:false, expOpen:false, akdOpen:false, cmpOpen:false, prgOpen:false, joinOpen:false, sub:'users', pay:{}});
+    Object.assign(UI, {role:as || null, program:'all', tab:'dashboard', masked:false, home:true, share:null, matOpen:false, tplOpen:false, iurOpen:false, others:false, expOpen:false, akdOpen:false, cmpOpen:false, prgOpen:false, joinOpen:false, sub:'users', pay:{}});
     await refresh();
     if(S && as && !S.me.roles.includes(as)) toast('Akun ini belum terdaftar sebagai ' + ROLES[as] + '. Ditampilkan sesuai peran akun.');
     openDeepLink();
-    if(S && !guestHash()) openHub();
   }catch(e){ toast(e.message); }
 });
 document.addEventListener('click', ev => {
   const m = document.querySelector('.menu[open]'); if(m && !m.contains(ev.target)) m.open = false;
 });
 document.addEventListener('input', ev => {
+  if(ev.target.id === 'shareText'){
+    UI.share = ev.target.value;
+    document.querySelectorAll('a[data-share]').forEach(a => a.href = shareHref(a.dataset.share, UI.share));
+    return;
+  }
   if(ev.target.type === 'date') ev.target.previousElementSibling.textContent = ev.target.value ? tgl(ev.target.value) : 'Pilih tanggal';
 });
 document.addEventListener('change', ev => {
@@ -3802,7 +4054,7 @@ document.addEventListener('change', ev => {
   if(id === 'programSel'){ if(value === '__new'){ render(); programForm(); return; } UI.program = value; }
   else if(id === 'roleSel') UI.role = value;
   else if(id === 'yearSel') UI.year = +value;
-  else if(id === 'hubProg' || id === 'hubRole'){ UI[id === 'hubProg' ? 'program' : 'role'] = value; render(); openHub(); $('#' + id).focus(); return; }
+  else if(id === 'hubProg' || id === 'hubRole'){ UI[id === 'hubProg' ? 'program' : 'role'] = value; UI.share = null; render(); $('#' + id).focus(); return; }
   else if(ev.target.closest('#payForm')){ payChanged(ev.target.name); return; }
   else if(id === 'printMode'){ showReport(value === 'internal'); return; }
   else return;
@@ -3814,7 +4066,6 @@ document.addEventListener('click', async ev => {
   if('close' in d){ $('#dlg').close(); return; }
   if(d.act === 'register'){ registerForm(); return; }
   if(d.act === 'hub'){ /* tombol Home & menu */ document.querySelector('.menu').open = false; openHub(); return; }
-  if('hubgo' in d) $('#dlg').close();
   if(d.fold){ UI[d.fold] = !UI[d.fold]; render(); $(`[data-fold="${d.fold}"]`).focus(); return; }
   if(d.field){ const t = $('#tplText'); t.setRangeText('{' + d.field + '}', t.selectionStart, t.selectionEnd, 'end'); t.focus(); return; }
   if(d.act === 'tplSave'){ saveTemplate($('#tplText').value); return; }
@@ -3823,6 +4074,7 @@ document.addEventListener('click', async ev => {
   if(d.act === 'forgot'){ forgotForm(); return; }
   if(d.act === 'checkReg'){ checkRegForm(); return; }
   if(d.act === 'guest'){ GUEST = true; render(); return; }
+  if(d.act === 'donasi'){ goDonate(); return; }
   if(d.act === 'guestExit'){ GUEST = false; if(guestHash()) try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} render(); return; }
   if(d.act === 'print'){ showReport(false); return; }
   if(d.act === 'printClose'){ closeReport(); return; }
@@ -3834,14 +4086,28 @@ document.addEventListener('click', async ev => {
   if(d.reject){ reject(d.reject); return; }
   if(d.join){ joinCampaign(d.join); return; }
   if(d.campaign){ campaignForm(S.campaigns.find(c => c.id === d.campaign)); return; }
+  if(d.act === 'shareCopy'){ copyText($('#shareText').value); return; }
+  if(d.act === 'shareReset'){
+    UI.share = null; const box = $('#shareText'); box.value = campaignDraft();
+    document.querySelectorAll('a[data-share]').forEach(a => a.href = shareHref(a.dataset.share, box.value)); return;
+  }
+  if(d.editDonor){ donorForm(userById(d.editDonor)); return; }
+  if(d.act === 'addDonor'){ donorForm(); return; }
   if(d.delUser){ deleteUser(d.delUser); return; }
   if(d.toggleUser){ toggleUser(d.toggleUser); return; }
-  if(d.regUser){ userForm(null, S.registrations.find(r => r.id === d.regUser)); return; }
+  if(d.regUser){
+    const r = S.registrations.find(x => x.id === d.regUser), wa = waPhone(r.no_wa);
+    const a = S.users.find(u => !u.pemilik_id && u.no_wa && waPhone(u.no_wa) === wa);
+    /* nomor sudah punya akun: cukup tambah Kode Donatur */
+    if(a) donorForm(null, {pemilik:a.id, komitmen:r.komitmen_bulanan, programs:[r.program_id], reg:r.id});
+    else userForm(null, r);
+    return;
+  }
   if(d.regReject){ rejectRegistration(d.regReject); return; }
   if(d.act === 'addCampaign'){ campaignForm(); return; }
   if(d.act === 'addProgram'){ programForm(); return; }
   if(d.demo){ const f = $('#loginForm'); f.elements.user.value = d.demo; f.elements.pin.value = '123456'; f.requestSubmit(); return; }
-  if(d.tab){ UI.tab = d.tab; render(); }
+  if(d.tab){ UI.tab = d.tab; UI.home = false; render(); if('hubgo' in d) scrollTo(0,0); }
   else if(d.bank){ UI.bank = d.bank; render(); }
   else if(d.open){ UI.program = d.open; UI.tab = 'matriks'; render(); }
   else if(d.copy) copyText(d.copy);
@@ -3867,10 +4133,7 @@ document.addEventListener('click', async ev => {
   else if(d.act === 'addUser') userForm();
 });
 window.addEventListener('hashchange', () => { if(!S){ GUEST = guestHash(); render(); } });
-refresh().then(openDeepLink).then(handleRecovery).then(() => {
-  /* sesi masih tersimpan: tampilkan Portal Home, kecuali datang dari tautan khusus */
-  if(S && !guestHash() && !/^#transfer-/.test(location.hash) && !$('#dlg').open) openHub();
-});
+refresh().then(openDeepLink).then(handleRecovery);
 </script>
 </body>
 </html>
