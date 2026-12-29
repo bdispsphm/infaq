@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taawun Dai BDI SPS PHM</title>
+<title>Taawun Dai Masa Depan - BDI SPS PHM</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FAF9F6;--card:#FFFFFF;--green:#065F46;--dark:#062C22;--gold:#B45309;--gold2:#D4AF37;--text:#1F2937;--muted:#6B7280;--line:#E7E5DE;--soft:#ECF5F1;--red:#B91C1C}
@@ -277,6 +277,14 @@ a.btn{text-decoration:none;display:inline-block}
 .or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px}
 .or::before,.or::after{content:'';flex:1;border-top:1px solid var(--line)}
 .head .btn.ghost{background:transparent;color:#fff;border-color:#2F6B59;border-radius:99px}
+/* Info peran di form login: di kanan pada layar lebar, di bawah kolom pada layar sempit */
+.cek{position:relative}
+#roleInfo:not(:empty){border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:10px 12px;margin-bottom:10px;font-size:12.5px;animation:foldin .25s ease}
+#roleInfo b{display:block;margin-bottom:4px}
+#roleInfo .badge{background:#fff;margin:0 4px 4px 0}
+#roleInfo.belum:not(:empty){background:#FEF3C7;border-color:#D4A72C}
+@media (min-width:900px){#roleInfo:not(:empty){position:absolute;left:calc(100% + 42px);top:0;width:210px;box-shadow:0 10px 30px rgba(6,44,34,.3)}}
+#loginForm .btn.sorot{outline:3px solid #D4A72C;outline-offset:3px;background:#FEF3C7}
 /* Ringkasan */
 .hero{background:linear-gradient(135deg,var(--dark),var(--green));color:#fff;border:0;padding:20px}
 .hero span{font-size:12.5px;color:#BEE3D4}
@@ -2823,6 +2831,14 @@ const LocalDB = {
     if(d.users.some(u => u.status_aktif && cocok(u, u.nama_asli))) return 'terdaftar';
     return d.registrations.some(r => r.status === 'BARU' && cocok(r, r.nama)) ? 'menunggu' : 'tidak';
   },
+  async lookupRole(v){
+    const d = this.data(), k = v.toLowerCase(), wa = /^\+?[\d\s-]+$/.test(k) ? waPhone(k) : '';
+    const cocok = (x, nm) => String(nm).trim().toLowerCase() === k || String(x.email || '').toLowerCase() === k || !!(wa && x.no_wa && waPhone(x.no_wa) === wa);
+    const hits = d.users.filter(u => cocok(u, u.nama_asli)), aktif = hits.filter(u => u.status_aktif);
+    if(aktif.length) return {status:'terdaftar', roles:[...new Set(aktif.flatMap(u => u.roles))]};
+    if(hits.length) return {status:'nonaktif'};
+    return {status:d.registrations.some(r => r.status === 'BARU' && cocok(r, r.nama)) ? 'menunggu' : 'tidak'};
+  },
   async recover(){},
   async setPassword(){},
   async setMembers(filterKey, id, others){
@@ -2931,6 +2947,7 @@ const SupaDB = {
   async register(row){ await this.req('/rest/v1/taawun_registrations', {method:'POST', body:row, headers:{Prefer:'return=minimal'}}); },
   async publicCampaigns(){ return this.req('/rest/v1/rpc/taawun_campaign_publik', {method:'POST', body:{}}); },
   async checkRegistration(nama, kontak){ return this.req('/rest/v1/rpc/taawun_cek_daftar', {method:'POST', body:{p_nama:nama, p_kontak:kontak}}); },
+  async lookupRole(v){ return this.req('/rest/v1/rpc/taawun_cek_peran', {method:'POST', body:{p_id:v}}); },
   async recover(email){
     try{ await this.req('/auth/v1/recover?redirect_to=' + encodeURIComponent(PUBLIC_URL), {method:'POST', body:{email}}); }
     catch(e){
@@ -3014,10 +3031,11 @@ function renderLogin(){
       .map(a => `<button type="button" class="btn sm" data-demo="${a[0]}" style="margin:0 4px 6px 0">${a[1]}</button>`).join('')}</div>`;
   $('#app').innerHTML = `<div class="login"><form class="card" id="loginForm">
     <img src="${LOGO_NORMAL}" alt="Logo BDI SPS PT Pertamina Hulu Mahakam">
-    <h1 style="text-align:center">Taawun Dai BDI SPS PHM</h1>
-    <p class="muted" style="text-align:center;margin-bottom:18px">Program Orang Tua Asuh Calon Dai</p>
+    <h1 style="text-align:center">Taawun Dai Masa Depan - BDI SPS PHM</h1>
+    <p class="muted" style="text-align:center;margin-bottom:18px">Program Orang Tua Asuh Calon Dai Masa Depan</p>
+    <div class="cek"><label>Email, No. WhatsApp, atau Nama Lengkap<input name="user" required autocomplete="username"></label>
+      <div id="roleInfo" role="status"></div></div>
     <label>Masuk sebagai<select name="as"><option value="">Otomatis (sesuai akun)</option>${Object.entries(ROLES).map(([v,t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></label>
-    <label>Email, No. WhatsApp, atau Nama Lengkap<input name="user" required autocomplete="username"></label>
     <label for="loginPin">${IS_LIVE ? 'Password' : 'PIN / Password'}</label>
     <div class="pw"><input id="loginPin" name="pin" type="password" required autocomplete="current-password">
       <button type="button" data-act="showPin" aria-pressed="false" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path class="coret" d="M4 4l16 16"/></svg></button></div>
@@ -3034,7 +3052,7 @@ const guestHash = () => /^#campaign$/.test(location.hash);
 let GUEST = guestHash();
 async function renderGuest(){
   const bar = body => { $('#app').innerHTML = `<header><div class="head"><img src="${LOGO_PUTIH}" alt="BDI SPS">
-    <div class="title"><h1>Taawun Dai BDI SPS PHM</h1><span class="muted">Campaign untuk Jamaah</span></div>
+    <div class="title"><h1>Taawun Dai Masa Depan - BDI SPS PHM</h1><span class="muted">Campaign untuk Jamaah</span></div>
     <button class="btn ghost" data-act="guestExit">Masuk</button></div></header><main style="max-width:560px">${body}</main>${previewBadge()}`; };
   if(UI.guestDonate) return guestDonatePage(bar);
   const info = programInfo() + programRules() + appeals();
@@ -3076,7 +3094,7 @@ function forgotEmail(){
     return () => toast(IS_LIVE ? 'Jika email terdaftar, tautan reset akan dikirim. Tidak masuk? Pilih reset lewat WhatsApp.' : 'Preview: email tidak benar-benar dikirim.');
   }, 'Kirim Tautan Reset', false);
 }
-const forgotText = (nama, wa) => `Assalamu'alaikum Admin, saya lupa password aplikasi Taawun Dai BDI SPS PHM.
+const forgotText = (nama, wa) => `Assalamu'alaikum Admin, saya lupa password aplikasi Taawun Dai Masa Depan - BDI SPS PHM.
 Nama: ${nama}
 No. WhatsApp terdaftar: ${wa}
 Mohon bantu reset password akun saya. Jazakumullahu khairan.`;
@@ -3111,6 +3129,33 @@ function checkRegForm(){
     return () => infoBox('Hasil Pengecekan', msg);
   }, 'Cek', false);
 }
+/* Begitu kolom login terisi: tampilkan peran; bila belum terdaftar, arahkan ke tombol daftar */
+async function cekPeran(input){
+  const v = input.value.trim(), box = $('#roleInfo');
+  if(!(/^\S+@\S+\.\S+$/.test(v) || /^\+?[\d\s-]{10,}$/.test(v) || /^(?=.*[a-z])[^@]{3,}$/i.test(v))) return;
+  let r;
+  try{ r = await DB.lookupRole(v); }catch(e){ return; }
+  if(!input.isConnected || input.value.trim() !== v || !r) return;
+  box.className = r.status === 'terdaftar' ? '' : 'belum';
+  box.innerHTML = r.status === 'terdaftar' ? '<b>Anda terdaftar sebagai</b>' + r.roles.map(x => `<span class="badge">${esc(ROLES[x] || x)}</span>`).join('')
+    : r.status === 'menunggu' ? '<b>Menunggu persetujuan</b>Pendaftaran Anda sedang diperiksa Admin.'
+    : r.status === 'nonaktif' ? '<b>Akun nonaktif</b>Silakan hubungi Admin.'
+    : '<b>Belum terdaftar</b>Periksa penulisan, atau daftar lewat tombol di bawah.';
+  if(r.status !== 'tidak') return;
+  setTimeout(() => {
+    const btn = $('#loginForm [data-act="register"]');
+    if(!btn || input.value.trim() !== v || $('#loginPin').value) return;
+    btn.classList.add('sorot');
+    btn.scrollIntoView({block:'center', behavior:'smooth'});
+    btn.focus({preventScroll:true});
+  }, 200);
+}
+document.addEventListener('change', e => { if(e.target.matches('#loginForm input[name=user]')) cekPeran(e.target); });
+document.addEventListener('input', e => {
+  if(!e.target.matches('#loginForm input[name=user]')) return;
+  $('#roleInfo').textContent = '';
+  $('#loginForm [data-act="register"]').classList.remove('sorot');
+});
 function infoBox(title, msg){
   const d = $('#dlg');
   d.innerHTML = `<h2>${esc(title)}</h2><p style="margin-bottom:14px">${esc(msg)}</p><div class="row" style="justify-content:flex-end;margin:0"><button class="btn primary" data-close>Tutup</button></div>`;
@@ -3159,7 +3204,7 @@ function render(){
   $('#app').innerHTML = `
   <header><div class="head">
     <img src="${LOGO_PUTIH}" alt="BDI SPS">
-    <div class="title"><h1>Taawun Dai BDI SPS PHM</h1>
+    <div class="title"><h1>Taawun Dai Masa Depan - BDI SPS PHM</h1>
       <span class="muted">${UI.role === 'donatur' ? esc((S.me.nama_asli || '') + (myCodes().length ? ' (' + myCodes().map(u => u.kode_alias).join(', ') + ')' : '')) : !UI.masked ? esc(S.me.nama_asli) : esc(S.me.kode_alias || 'Nama disamarkan')}
       · <b class="as">${esc(ROLES[UI.role].replace(/ \(.*\)/, ''))}</b> · ${UI.program === 'all' ? 'Semua Program' : esc(S.programs.find(p => p.id === UI.program)?.nama_santri)}</span></div>
     <details class="menu"><summary aria-label="Menu"><span aria-hidden="true">☰</span><em> Menu</em></summary><div class="panel">
@@ -4074,7 +4119,7 @@ function portal(){
   const name = UI.masked ? (myCodes()[0]?.kode_alias || ROLES[UI.role]) : S.me.nama_asli;
   return `<div class="portal">
     <section class="phero"><div class="pwrap">
-      <div class="ptop"><img src="${LOGO_PUTIH}" alt="BDI SPS"><span>Taawun Dai BDI SPS PHM</span><button type="button" class="pout" data-act="logout">Keluar</button></div>
+      <div class="ptop"><img src="${LOGO_PUTIH}" alt="BDI SPS"><span>Taawun Dai Masa Depan - BDI SPS PHM</span><button type="button" class="pout" data-act="logout">Keluar</button></div>
       <div class="idline"><span class="salam">Assalamu'alaikum,</span><h1>${esc(name)}</h1>
       <p class="who">· <b>${esc(ROLES[UI.role].replace(/ \(.*\)/, ''))}</b> · ${UI.program === 'all' ? 'Semua Program' : esc(S.programs.find(p => p.id === UI.program)?.nama_santri)}</p></div>
       <div class="pstats"><div><span>Saldo Akhir</span><b>${rp(t.saldo)}</b></div><div><span>Pemasukan</span><b>${rp(t.masuk)}</b></div><div><span>Pengeluaran</span><b>${rp(t.keluar)}</b></div></div>
