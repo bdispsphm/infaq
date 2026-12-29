@@ -277,14 +277,42 @@ a.btn{text-decoration:none;display:inline-block}
 .or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px}
 .or::before,.or::after{content:'';flex:1;border-top:1px solid var(--line)}
 .head .btn.ghost{background:transparent;color:#fff;border-color:#2F6B59;border-radius:99px}
-/* Info peran di form login: di kanan pada layar lebar, di bawah kolom pada layar sempit */
-.cek{position:relative}
-#roleInfo:not(:empty){border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:10px 12px;margin-bottom:10px;font-size:12.5px;animation:foldin .25s ease}
-#roleInfo b{display:block;margin-bottom:4px}
-#roleInfo .badge{background:#fff;margin:0 4px 4px 0}
-#roleInfo.belum:not(:empty){background:#FEF3C7;border-color:#D4A72C}
-@media (min-width:900px){#roleInfo:not(:empty){position:absolute;left:calc(100% + 42px);top:0;width:210px;box-shadow:0 10px 30px rgba(6,44,34,.3)}}
+/* Halaman login */
+.login{padding:24px 12px}
+#loginForm.card{max-width:440px;padding:0;overflow:hidden;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.lhead{text-align:center;padding:22px 20px 20px;background:linear-gradient(155deg,#065F46,#062C22);color:#fff;border-bottom:4px solid #D4AF37}
+#loginForm .lhead img{width:170px;margin:0 auto 14px;background:#fff;border-radius:14px;padding:8px 12px}
+#loginForm .lhead h1{font-size:clamp(17px,5.6vw,27px);line-height:1.3;font-weight:800;text-wrap:balance}
+#loginForm label.kol{margin:0}
+@media (max-width:559px){#loginForm .lhead{padding:18px 12px 16px}#loginForm .lhead img{width:140px}}
+.lhead h1 span{display:block}
+.lhead h1 span+span{color:#FCD34D;letter-spacing:.14em;font-size:.82em;margin-top:2px}
+.lhead p{font-size:15px;line-height:1.5;color:#DCF1E8;margin:10px auto 0;max-width:340px}
+.lbody{padding:22px 24px 24px}
+.lgrid>.lbl{margin:0 0 6px;font-size:14.5px}
+#loginForm input,#loginForm select{height:50px;font-size:16px;border-width:1.5px;border-radius:12px;padding:10px 13px;margin:0 0 16px;background:#FCFCFA}
+#loginForm input:focus,#loginForm select:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(6,95,70,.14);outline:0;background:#fff}
+#loginForm label{font-size:14.5px}
+#loginForm label select,#loginForm .pw input{margin-top:6px}
+#loginForm .pw{margin-bottom:16px}
+#loginForm .pw input{margin:0;padding-right:46px}
+#loginForm .btn{min-height:50px;font-size:15.5px;border-radius:12px}
+#loginForm .btn.sm{min-height:0;font-size:12.5px;border-radius:9px}
+#loginForm .link{font-size:14px}
+#loginForm .or{font-size:13px}
+#roleInfo:empty{display:none}
+#roleInfo{border:1.5px solid #9CCBB8;border-radius:16px;background:var(--soft);margin-bottom:16px;overflow:hidden;box-shadow:0 8px 22px rgba(6,95,70,.14);animation:foldin .25s ease}
+#roleInfo .rhead{display:flex;gap:12px;align-items:center;padding:12px 14px;background:linear-gradient(135deg,#065F46,#062C22);color:#fff}
+#roleInfo .rhead i{flex:none;width:36px;height:36px;border-radius:50%;background:#FCD34D;color:#062C22;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:18px}
+#roleInfo .rhead small{display:block;font-size:12.5px;color:#BEE3D4}
+#roleInfo .rhead strong{display:block;font-size:15px;line-height:1.4;color:#FCD34D}
+#roleInfo .rbody{padding:12px 14px 14px}
+#roleInfo .rbody label{margin:0;color:var(--dark);font-weight:700}
+#loginForm #roleInfo select{margin:8px 0 0;border:2px solid var(--gold2);background:#fff;font-weight:700;color:var(--green);cursor:pointer}
+#roleInfo.belum{background:#FEF3C7;border-color:#D4A72C;box-shadow:none;padding:12px 14px;font-size:13.5px;line-height:1.5}
+#roleInfo.belum b{display:block;margin-bottom:2px;font-size:14.5px}
 #loginForm .btn.sorot{outline:3px solid #D4A72C;outline-offset:3px;background:#FEF3C7}
+@media (min-width:560px){.lbody{padding:26px 30px 28px}}
 /* Ringkasan */
 .hero{background:linear-gradient(135deg,var(--dark),var(--green));color:#fff;border:0;padding:20px}
 .hero span{font-size:12.5px;color:#BEE3D4}
@@ -3030,20 +3058,20 @@ function renderLogin(){
     ${[['admin@demo.test','Admin'],['bendahara@demo.test','Bendahara'],['doa1@demo.test','Multi-role (semua peran)'],['doa2@demo.test','Donatur']]
       .map(a => `<button type="button" class="btn sm" data-demo="${a[0]}" style="margin:0 4px 6px 0">${a[1]}</button>`).join('')}</div>`;
   $('#app').innerHTML = `<div class="login"><form class="card" id="loginForm">
-    <img src="${LOGO_NORMAL}" alt="Logo BDI SPS PT Pertamina Hulu Mahakam">
-    <h1 style="text-align:center">Taawun Dai Masa Depan - BDI SPS PHM</h1>
-    <p class="muted" style="text-align:center;margin-bottom:18px">Program Orang Tua Asuh Calon Dai Masa Depan</p>
-    <div class="cek"><label>Email, No. WhatsApp, atau Nama Lengkap<input name="user" required autocomplete="username"></label>
-      <div id="roleInfo" role="status"></div></div>
-    <label>Masuk sebagai<select name="as"><option value="">Otomatis (sesuai akun)</option>${Object.entries(ROLES).map(([v,t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></label>
-    <label for="loginPin">${IS_LIVE ? 'Password' : 'PIN / Password'}</label>
+    <div class="lhead"><img src="${LOGO_NORMAL}" alt="Logo BDI SPS PT Pertamina Hulu Mahakam">
+    <h1><span>Beasiswa DAI MASA DEPAN</span> <span>BDI SPS PHM</span></h1>
+    <p>Taawun Program Orang Tua Asuh Calon Dai Masa Depan</p></div>
+    <div class="lbody"><div class="lgrid"><label class="lbl" for="loginUser">Email, No. WhatsApp, atau Nama Lengkap</label>
+      <input class="kol" id="loginUser" name="user" required autocomplete="username">
+      <div id="roleInfo" role="status">${ROLE_HINT}</div>
+      <div class="kol"><label for="loginPin" style="margin:0 0 6px">${IS_LIVE ? 'Password' : 'PIN / Password'}</label>
     <div class="pw"><input id="loginPin" name="pin" type="password" required autocomplete="current-password">
-      <button type="button" data-act="showPin" aria-pressed="false" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path class="coret" d="M4 4l16 16"/></svg></button></div>
+      <button type="button" data-act="showPin" aria-pressed="false" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path class="coret" d="M4 4l16 16"/></svg></button></div></div></div>
     <button class="btn primary" style="width:100%">Masuk</button>
     <div class="links"><button type="button" class="link" data-act="forgot">Lupa password?</button><button type="button" class="link" data-act="checkReg">Cek pendaftaran saya</button></div>
     <div class="or"><span>atau</span></div>
     <button type="button" class="btn gold" data-act="guest" style="width:100%">Masuk sebagai Jamaah (Campaign)</button>
-    <button type="button" class="btn" data-act="register" style="width:100%;margin-top:8px">Daftar Menjadi Orang Tua Asuh</button>${demo}
+    <button type="button" class="btn" data-act="register" style="width:100%;margin-top:10px">Daftar Menjadi Orang Tua Asuh</button>${demo}</div>
   </form></div>${previewBadge()}`;
 }
 
@@ -3129,19 +3157,32 @@ function checkRegForm(){
     return () => infoBox('Hasil Pengecekan', msg);
   }, 'Cek', false);
 }
-/* Begitu kolom login terisi: tampilkan peran; bila belum terdaftar, arahkan ke tombol daftar */
-async function cekPeran(input){
+/* Panel peran: info terdaftar sebagai apa, dan pilihan mau masuk sebagai apa bila perannya lebih dari satu */
+function tampilPeran(box, r){
+  box.className = r.status === 'terdaftar' ? '' : 'belum';
+  if(r.status !== 'terdaftar'){
+    box.innerHTML = r.status === 'menunggu' ? '<b>Menunggu persetujuan</b>Pendaftaran Anda sedang diperiksa Admin.'
+      : r.status === 'nonaktif' ? '<b>Akun nonaktif</b>Silakan hubungi Admin.'
+      : '<b>Belum terdaftar</b>Periksa penulisan, atau daftar lewat tombol di bawah.';
+    return;
+  }
+  const roles = Object.keys(ROLES).filter(x => (r.roles || []).includes(x));
+  if(!roles.length){ box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="rhead"><i aria-hidden="true">✓</i><div><small>Saat ini Anda terdaftar sebagai</small><strong>${roles.map(x => esc(ROLES[x])).join(' · ')}</strong></div></div>`
+    + (roles.length > 1 ? `<div class="rbody"><label>Anda mau masuk sebagai apa?<select name="as">${roles.map(x => `<option value="${x}">${esc(ROLES[x])}</option>`).join('')}</select></label></div>`
+      : `<input type="hidden" name="as" value="${roles[0]}">`);
+}
+/* Selagi mengetik: tampilkan panel peran; setelah selesai dan belum terdaftar, arahkan ke tombol daftar */
+const ROLE_HINT = '';
+let roleTimer;
+async function cekPeran(input, selesai){
   const v = input.value.trim(), box = $('#roleInfo');
   if(!(/^\S+@\S+\.\S+$/.test(v) || /^\+?[\d\s-]{10,}$/.test(v) || /^(?=.*[a-z])[^@]{3,}$/i.test(v))) return;
   let r;
   try{ r = await DB.lookupRole(v); }catch(e){ return; }
   if(!input.isConnected || input.value.trim() !== v || !r) return;
-  box.className = r.status === 'terdaftar' ? '' : 'belum';
-  box.innerHTML = r.status === 'terdaftar' ? '<b>Anda terdaftar sebagai</b>' + r.roles.map(x => `<span class="badge">${esc(ROLES[x] || x)}</span>`).join('')
-    : r.status === 'menunggu' ? '<b>Menunggu persetujuan</b>Pendaftaran Anda sedang diperiksa Admin.'
-    : r.status === 'nonaktif' ? '<b>Akun nonaktif</b>Silakan hubungi Admin.'
-    : '<b>Belum terdaftar</b>Periksa penulisan, atau daftar lewat tombol di bawah.';
-  if(r.status !== 'tidak') return;
+  if(box.dataset.v !== v){ box.dataset.v = v; tampilPeran(box, r); }
+  if(r.status !== 'tidak' || !selesai) return;
   setTimeout(() => {
     const btn = $('#loginForm [data-act="register"]');
     if(!btn || input.value.trim() !== v || $('#loginPin').value) return;
@@ -3150,11 +3191,15 @@ async function cekPeran(input){
     btn.focus({preventScroll:true});
   }, 200);
 }
-document.addEventListener('change', e => { if(e.target.matches('#loginForm input[name=user]')) cekPeran(e.target); });
+document.addEventListener('change', e => { if(!e.target.matches('#loginForm input[name=user]')) return; clearTimeout(roleTimer); cekPeran(e.target, true); });
 document.addEventListener('input', e => {
   if(!e.target.matches('#loginForm input[name=user]')) return;
-  $('#roleInfo').textContent = '';
+  $('#roleInfo').className = '';
+  delete $('#roleInfo').dataset.v;
+  $('#roleInfo').innerHTML = ROLE_HINT;
   $('#loginForm [data-act="register"]').classList.remove('sorot');
+  clearTimeout(roleTimer);
+  roleTimer = setTimeout(cekPeran, 600, e.target);
 });
 function infoBox(title, msg){
   const d = $('#dlg');
@@ -4205,7 +4250,7 @@ document.addEventListener('submit', async ev => {
   const f = ev.target;
   try{
     await DB.login(f.elements.user.value.trim(), f.elements.pin.value);
-    const as = f.elements.as.value;
+    const as = f.elements.as ? f.elements.as.value : '';
     Object.assign(UI, {role:as || null, program:'all', tab:'dashboard', masked:false, home:true, share:null, matOpen:false, tplOpen:false, iurOpen:false, others:false, expOpen:false, akdOpen:false, cmpOpen:false, prgOpen:false, joinOpen:false, sub:'users', pay:{}});
     await refresh();
     if(S && as && !S.me.roles.includes(as)) toast('Akun ini belum terdaftar sebagai ' + ROLES[as] + '. Ditampilkan sesuai peran akun.');
@@ -4290,7 +4335,7 @@ document.addEventListener('click', async ev => {
   if(d.regReject){ rejectRegistration(d.regReject); return; }
   if(d.act === 'addCampaign'){ campaignForm(); return; }
   if(d.act === 'addProgram'){ programForm(); return; }
-  if(d.demo){ const f = $('#loginForm'); f.elements.user.value = d.demo; f.elements.pin.value = '123456'; f.requestSubmit(); return; }
+  if(d.demo){ const f = $('#loginForm'); clearTimeout(roleTimer); $('#roleInfo').innerHTML = ''; f.elements.user.value = d.demo; f.elements.pin.value = '123456'; f.requestSubmit(); return; }
   if(d.tab){ UI.tab = d.tab; UI.home = false; render(); if('hubgo' in d) scrollTo(0,0); }
   else if(d.bank){ UI.bank = d.bank; render(); }
   else if(d.open){ UI.program = d.open; UI.tab = 'matriks'; render(); }
